@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1200" width="1600" height="1200" preserveAspectRatio="xMidYMid slice" role="img">
+<title>A single golden domino standing at the start of a long curving row of dominoes on a wooden floor in soft light.</title>
+<defs>
+<linearGradient id="wall" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8efe7"/><stop offset="1" stop-color="#f6edd5"/></linearGradient>
+<linearGradient id="floor" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c98a63"/><stop offset=".5" stop-color="#c98a63"/><stop offset="1" stop-color="#ad572b"/></linearGradient>
+<linearGradient id="haze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3e4cb" stop-opacity=".75"/><stop offset=".45" stop-color="#f3e4cb" stop-opacity="0"/></linearGradient>
+<radialGradient id="lt" cx="1640" cy="200" r="1300" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff4dc" stop-opacity=".95"/><stop offset=".45" stop-color="#fff4dc" stop-opacity=".3"/><stop offset="1" stop-color="#fff4dc" stop-opacity="0"/></radialGradient>
+<linearGradient id="fc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbf8f2"/><stop offset="1" stop-color="#f3e4cb"/></linearGradient>
+<linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e0b866"/><stop offset="1" stop-color="#c99a45"/></linearGradient>
+<filter id="bl" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="5"/></filter>
+<filter id="gr" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="41"/><feColorMatrix values="0 0 0 0 .08 0 0 0 0 .13 0 0 0 0 .22 0 0 0 .8 0"/></filter>
+<g id="d">
+<path d="M0,0 L104,0 L-50,54 L-176,50Z" fill="#142238" opacity=".2" filter="url(#bl)"/>
+<path d="M0,-200 L18,-210 L120,-210 L100,-200Z" fill="#fff4dc"/>
+<path d="M100,-200 L120,-210 L120,-10 L100,0Z" fill="#fff4dc"/>
+<rect x="0" y="-200" width="100" height="200" rx="5" fill="url(#fc)"/>
+<path d="M12,-100 H88" stroke="#a3ad97" stroke-width="3" stroke-linecap="round"/>
+</g>
+</defs>
+<rect width="1600" height="470" fill="url(#wall)"/>
+<path d="M1010,0 H1330 L1300,410 H1040Z" fill="#fff4dc" opacity=".5"/>
+<path d="M1170,0 V410 M1022,190 H1318" stroke="#e8efe7" stroke-width="14"/>
+<rect x="0" y="410" width="1600" height="44" fill="#fbf8f2"/>
+<rect x="0" y="450" width="1600" height="8" fill="#a3ad97" opacity=".5"/>
+<rect x="0" y="456" width="1600" height="744" fill="url(#floor)"/>
+<g stroke="#ad572b" stroke-width="3" opacity=".35"><path d="M800,456 L-700,1200 M800,456 L-200,1200 M800,456 L300,1200 M800,456 L800,1200 M800,456 L1300,1200 M800,456 L1800,1200 M800,456 L2300,1200 M800,456 L-1400,1200 M800,456 L3000,1200"/></g>
+<g stroke="#142238" stroke-width="2" opacity=".16"><path d="M120,800 L450,800 M700,620 L900,620 M1040,960 L1560,960 M500,540 L650,540 M1240,700 L1600,700 M-20,1060 L420,1060"/></g>
+<rect x="0" y="456" width="1600" height="744" fill="url(#haze)"/>
+<path d="M1600,520 L980,548 L520,760 L1600,930Z" fill="#fff4dc" opacity=".32"/>
+<path d="M1600,690 L770,640 L740,656 L1600,726Z" fill="#c98a63" opacity=".3"/>
+<rect width="1600" height="1200" fill="url(#lt)"/>
+<g opacity=".7">
+<use href="#d" transform="translate(1050,494) scale(.2)"/>
+<use href="#d" transform="translate(1098,501) scale(.22)"/>
+<use href="#d" transform="translate(1148,510) scale(.245)"/>
+<use href="#d" transform="translate(1198,521) scale(.275)"/>
+</g>
+<g opacity=".86">
+<use href="#d" transform="translate(1244,535) scale(.31)"/>
+<use href="#d" transform="translate(1282,553) scale(.36)"/>
+<use href="#d" transform="translate(1304,576) scale(.42)"/>
+<use href="#d" transform="translate(1302,604) scale(.49)"/>
+</g>
+<use href="#d" transform="translate(1272,636) scale(.57)"/>
+<use href="#d" transform="translate(1212,674) scale(.67)"/>
+<use href="#d" transform="translate(1124,720) scale(.79)"/>
+<use href="#d" transform="translate(1006,776) scale(.93)"/>
+<use href="#d" transform="translate(856,846) scale(1.1)"/>
+<use href="#d" transform="translate(664,934) scale(1.32)"/>
+<g transform="translate(330,1070) scale(1.78)">
+<path d="M0,0 L104,0 L-50,54 L-176,50Z" fill="#142238" opacity=".26" filter="url(#bl)"/>
+<path d="M0,-200 L18,-210 L120,-210 L100,-200Z" fill="#fff4dc"/>
+<path d="M100,-200 L120,-210 L120,-10 L100,0Z" fill="#e0b866"/>
+<path d="M100,-200 L120,-210 L120,-10 L100,0Z" fill="#fff4dc" opacity=".55"/>
+<rect x="0" y="-200" width="100" height="200" rx="5" fill="url(#gd)"/>
+<path d="M12,-100 H88" stroke="#ad572b" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+<path d="M8,-192 H92" stroke="#fff4dc" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+</g>
+<rect width="1600" height="1200" filter="url(#gr)" opacity=".05"/>
+</svg>

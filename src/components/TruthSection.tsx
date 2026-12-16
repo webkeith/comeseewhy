@@ -11,7 +11,6 @@ export function TruthSection() {
       <div className="container">
         <SectionHeader
           id="truth-title"
-          eyebrow={truth.eyebrow}
           title={truth.headline}
           intro={truth.body.map((p) => (
             <p key={p}>{p}</p>

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1200" width="1600" height="1200" preserveAspectRatio="xMidYMid slice" role="img">
+<title>An empty wooden pew in a small sunlit country church, with the door standing slightly open onto a bright garden.</title>
+<defs>
+<linearGradient id="wall" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbf8f2"/><stop offset=".6" stop-color="#f3e4cb"/><stop offset="1" stop-color="#c98a63"/></linearGradient>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e7edf3"/><stop offset=".6" stop-color="#f6edd5"/><stop offset="1" stop-color="#e0b866"/></linearGradient>
+<radialGradient id="door" cx="300" cy="640" r="760" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff4dc" stop-opacity=".95"/><stop offset=".3" stop-color="#e0b866" stop-opacity=".4"/><stop offset="1" stop-color="#e0b866" stop-opacity="0"/></radialGradient>
+<linearGradient id="floor" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e0b866"/><stop offset=".4" stop-color="#c98a63"/><stop offset="1" stop-color="#ad572b"/></linearGradient>
+<linearGradient id="pew" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c98a63"/><stop offset="1" stop-color="#ad572b"/></linearGradient>
+<linearGradient id="pewend" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e0b866"/><stop offset=".3" stop-color="#ad572b"/><stop offset="1" stop-color="#1f3150"/></linearGradient>
+<linearGradient id="shaft" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff4dc" stop-opacity=".7"/><stop offset="1" stop-color="#fff4dc" stop-opacity=".04"/></linearGradient>
+<linearGradient id="leaf" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ad572b"/><stop offset="1" stop-color="#1f3150"/></linearGradient>
+<filter id="gr" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="39"/><feColorMatrix values="0 0 0 0 .08 0 0 0 0 .13 0 0 0 0 .22 0 0 0 .9 0"/></filter>
+</defs>
+<rect width="1600" height="1200" fill="url(#wall)"/>
+<path d="M0 0H1600V70H0Z" fill="#ad572b"/><path d="M0 70H1600V90H0Z" fill="#142238" opacity=".3"/>
+<g fill="#ad572b"><path d="M560 0h44v840h-44z" opacity=".5"/><path d="M1060 0h44v840h-44z" opacity=".5"/></g>
+<g>
+<path d="M720 660V330C720 250 770 200 830 200C890 200 940 250 940 330V660Z" fill="#f5eee1"/>
+<path d="M744 640V334C744 268 784 226 830 226C876 226 916 268 916 334V640Z" fill="url(#sky)"/>
+<path d="M744 560C800 540 860 556 916 540V640H744Z" fill="#a3ad97"/><path d="M744 600C810 586 870 600 916 590V640H744Z" fill="#5d7b66"/>
+<path d="M822 226h16v414h-16zM744 420h172v14H744z" fill="#f5eee1"/>
+<path d="M1220 660V330C1220 250 1270 200 1330 200C1390 200 1440 250 1440 330V660Z" fill="#f5eee1"/>
+<path d="M1244 640V334C1244 268 1284 226 1330 226C1376 226 1416 268 1416 334V640Z" fill="url(#sky)"/>
+<path d="M1244 550C1300 534 1360 552 1416 536V640H1244Z" fill="#a3ad97"/><path d="M1244 596C1310 582 1370 598 1416 586V640H1244Z" fill="#5d7b66"/>
+<path d="M1322 226h16v414h-16zM1244 420h172v14h-172z" fill="#f5eee1"/>
+<path d="M700 660H960V684H700ZM1200 660H1460V684H1200Z" fill="#fbf8f2"/><path d="M700 684H960V694H700ZM1200 684H1460V694H1200Z" fill="#c98a63" opacity=".6"/>
+</g>
+<path d="M0 840H1600V1200H0Z" fill="url(#floor)"/>
+<path d="M0 800H1600V840H0Z" fill="#c98a63"/><path d="M0 800H1600V808H0Z" fill="#fff4dc" opacity=".5"/>
+<g stroke="#142238" stroke-opacity=".16" stroke-width="3"><path d="M0 900H1600M0 980H1600M0 1080H1600"/><path d="M300 840L180 900M700 840L660 900M1100 840L1140 900M1500 840L1620 900M400 900L260 980M900 900L920 980M1300 900L1400 980M200 980L0 1080M600 980L540 1080M1040 980L1100 1080M1460 980L1600 1070M380 1080L260 1200M820 1080L840 1200M1280 1080L1400 1200"/></g>
+<path d="M744 226L916 226L560 1200H120Z" fill="url(#shaft)" opacity=".55"/>
+<path d="M1244 226L1416 226L1160 1200H760Z" fill="url(#shaft)" opacity=".55"/>
+<g>
+<path d="M150 840V420C150 330 220 280 300 280C380 280 450 330 450 420V840Z" fill="#ad572b"/>
+<path d="M180 840V424C180 350 236 310 300 310C364 310 420 350 420 424V840Z" fill="url(#sky)"/>
+<path d="M180 620C240 600 300 620 360 604C390 596 410 602 420 600V840H180Z" fill="#a3ad97"/>
+<path d="M180 680C260 660 340 684 420 664V840H180Z" fill="#5d7b66"/>
+<g fill="#3b634d"><path d="M220 700C210 660 240 630 270 644C300 630 326 664 314 700Z"/><path d="M180 760C200 730 240 730 256 760C280 740 310 750 316 780H180Z"/></g>
+<path d="M250 840C262 790 280 750 300 720H350C366 760 380 800 392 840Z" fill="#f6edd5"/>
+<g fill="#fbf8f2"><circle cx="210" cy="744" r="7"/><circle cx="238" cy="730" r="6"/><circle cx="196" cy="720" r="5"/></g><g fill="#c98a63"><circle cx="270" cy="756" r="6"/><circle cx="226" cy="764" r="5"/></g>
+<circle cx="330" cy="470" r="40" fill="#fff4dc"/>
+<path d="M330 320C376 326 412 370 420 424V840L330 866Z" fill="url(#leaf)"/>
+<path d="M330 320C336 322 340 324 344 326V862L330 866Z" fill="#e0b866" opacity=".8"/>
+<g fill="none" stroke="#142238" stroke-opacity=".25" stroke-width="4"><path d="M356 440V580L400 574V450ZM356 620V800L400 790V616Z"/></g>
+<circle cx="352" cy="610" r="8" fill="#c99a45"/>
+</g>
+<rect width="1600" height="1200" fill="url(#door)" opacity=".55"/>
+<path d="M180 840L330 866L420 840L760 1200H40Z" fill="#fff4dc" opacity=".45"/>
+<g opacity=".75">
+<path d="M760 700H1600V790H760Z" fill="#c98a63"/><path d="M760 690H1600V706H760Z" fill="#f3e4cb"/>
+<path d="M730 650C730 630 790 630 790 650V850H730Z" fill="#ad572b"/><path d="M730 650C730 630 760 630 770 640C750 640 744 650 744 660V850H730Z" fill="#e0b866"/>
+<path d="M760 790H1600V850H760Z" fill="#ad572b"/>
+</g>
+<g>
+<path d="M560 1140C800 1110 1300 1110 1600 1130V1200H520Z" fill="#142238" opacity=".3"/>
+<path d="M640 790H1600V1010H640Z" fill="url(#pew)"/>
+<path d="M640 776H1600V800H640Z" fill="#e0b866"/><path d="M640 776H1600V784H640Z" fill="#fff4dc" opacity=".7"/>
+<g stroke="#142238" stroke-opacity=".15" stroke-width="4"><path d="M640 870H1600M640 940H1600"/></g>
+<path d="M640 1010H1600V1050H640Z" fill="#c98a63"/><path d="M640 1010H1600V1020H640Z" fill="#fff4dc" opacity=".5"/>
+<path d="M640 1050H1600V1100H640Z" fill="#ad572b"/><path d="M640 1050H1600V1100H640Z" fill="#142238" opacity=".4"/>
+<path d="M1040 800L1220 800L1100 1010L880 1010Z" fill="#fff4dc" opacity=".28"/>
+<path d="M560 1150V760C560 700 590 670 624 670C660 670 690 700 690 760V1150Z" fill="url(#pewend)"/>
+<path d="M590 1100V770C590 730 606 710 624 710C644 710 660 730 660 770V1100Z" fill="none" stroke="#142238" stroke-opacity=".25" stroke-width="5"/>
+<path d="M560 1150V760C560 700 590 670 624 670C600 682 574 706 574 760V1150Z" fill="#fff4dc" opacity=".6"/>
+<path d="M540 1150H710V1176H540Z" fill="#142238"/>
+<g><path d="M1300 996L1440 990L1444 1010L1304 1016Z" fill="#1f3150"/><path d="M1304 1016L1444 1010V1016L1306 1022Z" fill="#fbf8f2"/><path d="M1300 996L1440 990L1441 996L1301 1002Z" fill="#5d7b66"/></g>
+</g>
+<rect width="1600" height="1200" filter="url(#gr)" opacity=".05"/>
+</svg>

@@ -14,7 +14,6 @@ export function HopeSection() {
         </figure>
 
         <div className={styles.copy}>
-          <p className="eyebrow">{hope.eyebrow}</p>
           <h2 id="hope-title" className={styles.title}>
             {hope.headline}
           </h2>

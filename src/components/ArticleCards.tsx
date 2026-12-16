@@ -11,7 +11,6 @@ export function ArticleCards() {
       <div className="container">
         <SectionHeader
           id="blog-title"
-          eyebrow="Read"
           title={articles.headline}
           action={
             <Button href={articles.all.href} variant="text" arrow>

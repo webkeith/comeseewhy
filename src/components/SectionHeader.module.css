@@ -9,7 +9,6 @@
 }
 
 .title {
-  margin-block-start: var(--space-4);
   font-size: var(--text-h2);
 }
 

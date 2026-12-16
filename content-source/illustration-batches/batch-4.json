@@ -1,0 +1,178 @@
+[
+ {
+  "slot": "hero:/hope",
+  "file": "public/images/generated/hero-hope.svg",
+  "kind": "hero",
+  "viewBox": "0 0 1600 1200",
+  "subject": "two adults sitting together on a bench overlooking a soft misty valley at sunrise, one hand resting on the other's shoulder, seen from behind",
+  "page": "/hope"
+ },
+ {
+  "slot": "hero:/follow-jesus",
+  "file": "public/images/generated/hero-follow-jesus.svg",
+  "kind": "hero",
+  "viewBox": "0 0 1600 1200",
+  "subject": "a person walking along a quiet sunlit forest path at dawn, seen from behind, a small worn Bible in one hand",
+  "page": "/follow-jesus"
+ },
+ {
+  "slot": "hero:/learn/bible-reliability",
+  "file": "public/images/generated/hero-learn-bible-reliability.svg",
+  "kind": "hero",
+  "viewBox": "0 0 1600 1200",
+  "subject": "rows of old manuscripts and a modern Bible on a library table under a reading lamp",
+  "page": "/learn/bible-reliability"
+ },
+ {
+  "slot": "hero:/learn/big-bang-and-creation",
+  "file": "public/images/generated/hero-learn-big-bang-and-creation.svg",
+  "kind": "hero",
+  "viewBox": "0 0 1600 1200",
+  "subject": "a colourful nebula seen through an observatory dome opening at night",
+  "page": "/learn/big-bang-and-creation"
+ },
+ {
+  "slot": "hero:/learn/christian-hypocrisy",
+  "file": "public/images/generated/hero-learn-christian-hypocrisy.svg",
+  "kind": "hero",
+  "viewBox": "0 0 1600 1200",
+  "subject": "a cracked stained-glass window with sunlight still shining through it",
+  "page": "/learn/christian-hypocrisy"
+ },
+ {
+  "slot": "hero:/learn/dna-information",
+  "file": "public/images/generated/hero-learn-dna-information.svg",
+  "kind": "hero",
+  "viewBox": "0 0 1600 1200",
+  "subject": "a soft-focus laboratory bench with a DNA model, notebook and microscope in warm light",
+  "page": "/learn/dna-information"
+ },
+ {
+  "slot": "hero:/learn/empty-tomb",
+  "file": "public/images/generated/hero-learn-empty-tomb.svg",
+  "kind": "hero",
+  "viewBox": "0 0 1600 1200",
+  "subject": "an empty rock-hewn tomb with the stone rolled away and folded linen inside, morning light",
+  "page": "/learn/empty-tomb"
+ },
+ {
+  "slot": "hero:/learn/fine-tuning-universe",
+  "file": "public/images/generated/hero-learn-fine-tuning-universe.svg",
+  "kind": "hero",
+  "viewBox": "0 0 1600 1200",
+  "subject": "a precision instrument dial set beside a starry sky photograph on a desk",
+  "page": "/learn/fine-tuning-universe"
+ },
+ {
+  "slot": "hero:/learn/james-resurrection-evidence",
+  "file": "public/images/generated/hero-learn-james-resurrection-evidence.svg",
+  "kind": "hero",
+  "viewBox": "0 0 1600 1200",
+  "subject": "a carpenter's workbench with simple tools in an old stone workshop, morning light",
+  "page": "/learn/james-resurrection-evidence"
+ },
+ {
+  "slot": "hero:/learn/moral-argument",
+  "file": "public/images/generated/hero-learn-moral-argument.svg",
+  "kind": "hero",
+  "viewBox": "0 0 1600 1200",
+  "subject": "a hand helping another person up a rocky trail, warm backlight",
+  "page": "/learn/moral-argument"
+ },
+ {
+  "slot": "hero:/learn/origin-of-life-abiogenesis",
+  "file": "public/images/generated/hero-learn-origin-of-life-abiogenesis.svg",
+  "kind": "hero",
+  "viewBox": "0 0 1600 1200",
+  "subject": "tide pools on a rocky shore at sunrise reflecting the sky",
+  "page": "/learn/origin-of-life-abiogenesis"
+ },
+ {
+  "slot": "hero:/learn/science-and-christianity",
+  "file": "public/images/generated/hero-learn-science-and-christianity.svg",
+  "kind": "hero",
+  "viewBox": "0 0 1600 1200",
+  "subject": "an astronomer's desk with a star chart, telescope eyepiece and an open Bible",
+  "page": "/learn/science-and-christianity"
+ },
+ {
+  "slot": "hero:/learn/textual-variants",
+  "file": "public/images/generated/hero-learn-textual-variants.svg",
+  "kind": "hero",
+  "viewBox": "0 0 1600 1200",
+  "subject": "two manuscript pages laid side by side under a magnifier with highlighted lines",
+  "page": "/learn/textual-variants"
+ },
+ {
+  "slot": "hero:/learn/what-is-prayer",
+  "file": "public/images/generated/hero-learn-what-is-prayer.svg",
+  "kind": "hero",
+  "viewBox": "0 0 1600 1200",
+  "subject": "folded hands resting on an open Bible beside a window at dawn",
+  "page": "/learn/what-is-prayer"
+ },
+ {
+  "slot": "hero:/learn/what-is-the-trinity",
+  "file": "public/images/generated/hero-learn-what-is-the-trinity.svg",
+  "kind": "hero",
+  "viewBox": "0 0 1600 1200",
+  "subject": "three gentle streams meeting into one river in a sunlit valley",
+  "page": "/learn/what-is-the-trinity"
+ },
+ {
+  "slot": "hero:/learn/why-does-god-allow-suffering",
+  "file": "public/images/generated/hero-learn-why-does-god-allow-suffering.svg",
+  "kind": "hero",
+  "viewBox": "0 0 1600 1200",
+  "subject": "a person sitting on a rock looking out at a storm clearing over the sea",
+  "page": "/learn/why-does-god-allow-suffering"
+ },
+ {
+  "slot": "hero:/hope/betrayal",
+  "file": "public/images/generated/hero-hope-betrayal.svg",
+  "kind": "hero",
+  "viewBox": "0 0 1600 1200",
+  "subject": "a cracked ceramic cup mended with gold seams on a wooden table beside an open Bible",
+  "page": "/hope/betrayal"
+ },
+ {
+  "slot": "hero:/hope/doubt",
+  "file": "public/images/generated/hero-hope-doubt.svg",
+  "kind": "hero",
+  "viewBox": "0 0 1600 1200",
+  "subject": "a person on a hillside path looking toward a horizon where fog is lifting",
+  "page": "/hope/doubt"
+ },
+ {
+  "slot": "hero:/hope/feeling-unforgivable",
+  "file": "public/images/generated/hero-hope-feeling-unforgivable.svg",
+  "kind": "hero",
+  "viewBox": "0 0 1600 1200",
+  "subject": "hands cupping water from a clear stream, sunlight catching the drops",
+  "page": "/hope/feeling-unforgivable"
+ },
+ {
+  "slot": "hero:/hope/guilt",
+  "file": "public/images/generated/hero-hope-guilt.svg",
+  "kind": "hero",
+  "viewBox": "0 0 1600 1200",
+  "subject": "a person kneeling in a quiet chapel with sunlight falling across the floor, seen from behind",
+  "page": "/hope/guilt"
+ },
+ {
+  "slot": "hero:/hope/parenting-stress",
+  "file": "public/images/generated/hero-hope-parenting-stress.svg",
+  "kind": "hero",
+  "viewBox": "0 0 1600 1200",
+  "subject": "a parent sitting on the floor of a sunlit playroom with a small child leaning against them, seen from behind",
+  "page": "/hope/parenting-stress"
+ },
+ {
+  "slot": "hero:/hope/worry",
+  "file": "public/images/generated/hero-hope-worry.svg",
+  "kind": "hero",
+  "viewBox": "0 0 1600 1200",
+  "subject": "a sparrow perched on a weathered fence post in a wildflower field, morning light",
+  "page": "/hope/worry"
+ }
+]

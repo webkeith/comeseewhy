@@ -1,0 +1,58 @@
+.band {
+  --band-bg: var(--color-surface);
+  padding-block: clamp(3.5rem, 2.5rem + 4vw, 6rem);
+  background: var(--band-bg);
+}
+
+.band[data-tone="ivory"] {
+  --band-bg: var(--ivory);
+}
+
+.band[data-tone="sage"] {
+  --band-bg: var(--tint-sage);
+}
+
+.band[data-tone="mist"] {
+  --band-bg: var(--tint-mist);
+}
+
+.band[data-tone="oat"] {
+  --band-bg: var(--tint-oat);
+}
+
+.band[data-tone="blush"] {
+  --band-bg: var(--tint-blush);
+}
+
+.band[data-tone="navy"] {
+  --band-bg: var(--navy-900);
+  color: var(--color-on-inverse-muted);
+}
+
+.band[data-tone="navy"] .inner > :is(h2, h3, h4) {
+  color: var(--color-on-inverse);
+}
+
+.band[data-tone="navy"] .inner > :global(.eyebrow) {
+  color: var(--color-highlight-on-inverse);
+}
+
+.band[data-tone="navy"] :focus-visible {
+  outline-color: var(--gold-300);
+}
+
+.band[data-tone="navy"] .inner > :is(p, ul, ol) {
+  color: var(--color-on-inverse-muted);
+}
+
+.band[data-tone="navy"] .inner > :is(p, ul, ol) a {
+  color: var(--gold-300);
+}
+
+.inner > :global(*:last-child) {
+  margin-block-end: 0;
+}
+
+.inner > h2:first-of-type {
+  max-inline-size: 24ch;
+}

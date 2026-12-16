@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" preserveAspectRatio="xMidYMid slice" role="img">
+<title>A pair of walking shoes on a dirt path that leads toward a sunrise over gentle hills.</title>
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e7edf3"/><stop offset=".45" stop-color="#f6edd5"/><stop offset=".7" stop-color="#f3e4cb"/></linearGradient>
+<radialGradient id="sun" cx="1130" cy="436" r="600" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff4dc"/><stop offset=".14" stop-color="#fff4dc" stop-opacity=".9"/><stop offset=".4" stop-color="#e0b866" stop-opacity=".6"/><stop offset="1" stop-color="#e0b866" stop-opacity="0"/></radialGradient>
+<linearGradient id="h3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a3ad97"/><stop offset=".5" stop-color="#5d7b66"/></linearGradient>
+<linearGradient id="fg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d7b66"/><stop offset=".3" stop-color="#3b634d"/><stop offset="1" stop-color="#3b634d"/></linearGradient>
+<linearGradient id="pth" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6edd5"/><stop offset=".45" stop-color="#f3e4cb"/><stop offset="1" stop-color="#c98a63"/></linearGradient>
+<linearGradient id="dk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#142238" stop-opacity="0"/><stop offset="1" stop-color="#142238" stop-opacity=".42"/></linearGradient>
+<filter id="bl" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="9"/></filter>
+<filter id="gr" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .08 0 0 0 0 .13 0 0 0 0 .22 0 0 0 .8 0"/></filter>
+<g id="shoe">
+<path d="M6,98 Q4,115 24,117 L252,117 Q281,115 278,96 L270,88 L12,90Z" fill="#fbf8f2"/>
+<path d="M10,105 L277,103" stroke="#a3ad97" stroke-width="3" opacity=".7"/>
+<path d="M14,92 Q6,60 16,30 Q22,12 42,14 Q62,16 72,34 Q88,26 104,32 Q146,58 200,62 Q252,66 272,90 Q200,97 14,92Z" fill="#ad572b"/>
+<path d="M214,64 Q254,68 272,90 Q240,94 206,93 Q198,76 214,64Z" fill="#c98a63"/>
+<path d="M14,92 Q8,64 14,38 Q36,44 42,92Z" fill="#1f3150" opacity=".75"/>
+<path d="M16,30 Q22,12 42,14 Q62,16 72,34 Q44,24 16,30Z" fill="#142238" opacity=".6"/>
+<path d="M72,34 Q88,26 104,32 Q140,54 186,60 Q130,58 84,46Z" fill="#c98a63" opacity=".7"/>
+<path d="M98,36 L112,55 M120,43 L133,62 M143,51 L155,67 M166,56 L176,70" stroke="#fbf8f2" stroke-width="5" stroke-linecap="round"/>
+<path d="M110,40 Q160,60 236,66" fill="none" stroke="#fff4dc" stroke-width="3" opacity=".35" stroke-linecap="round"/>
+</g>
+</defs>
+<rect width="1600" height="1000" fill="url(#sky)"/>
+<path d="M0,214 Q240,190 520,212 T1010,204 Q1060,214 1000,226 Q620,246 300,238 T0,246Z" fill="#fbf8f2" opacity=".6"/>
+<path d="M900,300 Q1160,280 1440,296 T1600,290 V316 Q1300,330 1020,322 Q900,318 900,300Z" fill="#fbf8f2" opacity=".55"/>
+<rect width="1600" height="1000" fill="url(#sun)"/>
+<circle cx="1130" cy="440" r="60" fill="#fff4dc"/>
+<path d="M0,492 Q200,436 420,470 T860,452 T1250,474 T1600,440 V1000 H0Z" fill="#a3ad97" opacity=".4"/>
+<path d="M0,548 Q260,476 520,524 T1000,504 Q1130,474 1280,508 T1600,492 V1000 H0Z" fill="#a3ad97" opacity=".85"/>
+<path d="M1000,504 Q1130,474 1280,508" fill="none" stroke="#fff4dc" stroke-width="4" opacity=".7"/>
+<g fill="#5d7b66" opacity=".55"><ellipse cx="300" cy="512" rx="34" ry="22"/><ellipse cx="338" cy="518" rx="24" ry="16"/><ellipse cx="770" cy="508" rx="28" ry="18"/><ellipse cx="1430" cy="500" rx="36" ry="22"/><ellipse cx="1470" cy="506" rx="22" ry="14"/></g>
+<path d="M0,606 Q300,540 640,590 T1150,560 T1600,582 V1000 H0Z" fill="url(#h3)"/>
+<path d="M1126,566 C1108,602 1040,642 958,690 L1014,690 C1080,640 1142,602 1148,566Z" fill="#f3e4cb" opacity=".85"/>
+<g fill="#3b634d" opacity=".7"><ellipse cx="180" cy="590" rx="46" ry="30"/><ellipse cx="232" cy="596" rx="30" ry="20"/><rect x="176" y="600" width="6" height="26"/><ellipse cx="1380" cy="572" rx="40" ry="28"/><rect x="1377" y="584" width="6" height="24"/></g>
+<path d="M0,704 Q380,622 800,672 T1600,652 V1000 H0Z" fill="url(#fg)"/>
+<path d="M0,704 Q380,622 800,672 T1600,652" fill="none" stroke="#e0b866" stroke-width="3" opacity=".45"/>
+<path d="M960,684 C900,742 640,792 420,880 C340,914 262,960 200,1000 L1040,1000 C900,930 876,850 958,772 C1010,726 1022,702 1014,686Z" fill="url(#pth)"/>
+<path d="M972,700 C930,760 760,820 640,900 C600,930 580,966 570,1000 L700,1000 C720,930 800,850 900,780 C960,738 990,716 992,700Z" fill="#fff4dc" opacity=".4"/>
+<g fill="#ad572b" opacity=".28"><ellipse cx="520" cy="930" rx="26" ry="6"/><ellipse cx="860" cy="880" rx="20" ry="5"/><ellipse cx="760" cy="965" rx="30" ry="6"/><ellipse cx="900" cy="760" rx="12" ry="3"/><ellipse cx="400" cy="968" rx="22" ry="5"/></g>
+<ellipse cx="640" cy="886" rx="280" ry="22" fill="#142238" opacity=".32" filter="url(#bl)"/>
+<use href="#shoe" transform="translate(630,724) scale(1.06)"/>
+<use href="#shoe" transform="translate(470,742) scale(1.26)"/>
+<rect width="1600" height="1000" fill="url(#dk)"/>
+<g fill="none" stroke="#3b634d" stroke-width="5" stroke-linecap="round"><path d="M110,1000 Q112,940 90,900 M124,1000 Q132,930 158,896 M140,1000 Q140,950 128,918 M1240,1000 Q1236,930 1206,890 M1258,1000 Q1264,936 1296,902 M1276,1000 Q1274,950 1262,920 M1460,1000 Q1458,950 1436,918 M1476,1000 Q1484,944 1508,916"/></g>
+<g fill="none" stroke="#142238" stroke-width="5" stroke-linecap="round" opacity=".55"><path d="M40,1000 Q44,946 26,912 M58,1000 Q64,950 84,924 M1360,1000 Q1356,950 1340,926 M1376,1000 Q1384,956 1400,934"/></g>
+<g fill="#e0b866"><circle cx="90" cy="898" r="7"/><circle cx="158" cy="894" r="6"/><circle cx="1206" cy="888" r="7"/><circle cx="1296" cy="900" r="6"/><circle cx="1508" cy="914" r="6"/></g>
+<g fill="#fbf8f2"><circle cx="128" cy="916" r="5"/><circle cx="1262" cy="918" r="5"/><circle cx="1436" cy="916" r="6"/></g>
+<path d="M360,330 q14,-14 28,0 q14,-12 28,2 M440,372 q10,-10 20,0 q10,-9 20,1" fill="none" stroke="#1f3150" stroke-width="3" stroke-linecap="round" opacity=".45"/>
+<rect width="1600" height="1000" filter="url(#gr)" opacity=".05"/>
+</svg>

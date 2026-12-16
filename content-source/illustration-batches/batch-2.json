@@ -1,0 +1,178 @@
+[
+ {
+  "slot": "card:/start:I want to follow Jesus.",
+  "file": "public/images/generated/card-start-i-want-to-follow-jesus.svg",
+  "kind": "card",
+  "viewBox": "0 0 1600 1000",
+  "subject": "a pair of walking shoes on a dirt path that leads toward a sunrise over gentle hills",
+  "page": "/start"
+ },
+ {
+  "slot": "card:/resources:Study Bibles",
+  "file": "public/images/generated/card-resources-study-bibles.svg",
+  "kind": "card",
+  "viewBox": "0 0 1600 1000",
+  "subject": "a study Bible open with handwritten margin notes, a ruler, coloured pencils and a cross-reference index, overhead view",
+  "page": "/resources"
+ },
+ {
+  "slot": "hero:/learn/beginning-of-universe",
+  "file": "public/images/generated/hero-learn-beginning-of-universe.svg",
+  "kind": "hero",
+  "viewBox": "0 0 1600 1200",
+  "subject": "a vast starfield over a dark desert horizon with a faint band of the Milky Way, a lone observer with a telescope",
+  "page": "/learn/beginning-of-universe"
+ },
+ {
+  "slot": "hero:/learn/biblical-canon",
+  "file": "public/images/generated/hero-learn-biblical-canon.svg",
+  "kind": "hero",
+  "viewBox": "0 0 1600 1200",
+  "subject": "a row of ancient bound codices and scrolls on a stone shelf in soft museum light",
+  "page": "/learn/biblical-canon"
+ },
+ {
+  "slot": "hero:/learn/can-god-forgive-me",
+  "file": "public/images/generated/hero-learn-can-god-forgive-me.svg",
+  "kind": "hero",
+  "viewBox": "0 0 1600 1200",
+  "subject": "a person sitting on church steps at sunrise, head bowed, light breaking over the rooftops",
+  "page": "/learn/can-god-forgive-me"
+ },
+ {
+  "slot": "hero:/learn/contingency-argument",
+  "file": "public/images/generated/hero-learn-contingency-argument.svg",
+  "kind": "hero",
+  "viewBox": "0 0 1600 1200",
+  "subject": "a single domino at the start of a long curving row on a wooden floor, soft light",
+  "page": "/learn/contingency-argument"
+ },
+ {
+  "slot": "hero:/learn/does-science-explain-away-god",
+  "file": "public/images/generated/hero-learn-does-science-explain-away-god.svg",
+  "kind": "hero",
+  "viewBox": "0 0 1600 1200",
+  "subject": "a scientist's notebook, a telescope and an open Bible together on a desk by a window",
+  "page": "/learn/does-science-explain-away-god"
+ },
+ {
+  "slot": "hero:/learn/evolution-and-christianity",
+  "file": "public/images/generated/hero-learn-evolution-and-christianity.svg",
+  "kind": "hero",
+  "viewBox": "0 0 1600 1200",
+  "subject": "fossils and an open Bible on a naturalist's field table beside a hand lens",
+  "page": "/learn/evolution-and-christianity"
+ },
+ {
+  "slot": "hero:/learn/gospel-dating",
+  "file": "public/images/generated/hero-learn-gospel-dating.svg",
+  "kind": "hero",
+  "viewBox": "0 0 1600 1200",
+  "subject": "a historian's desk with a timeline chart, old maps and a magnifying glass",
+  "page": "/learn/gospel-dating"
+ },
+ {
+  "slot": "hero:/learn/jesus-history",
+  "file": "public/images/generated/hero-learn-jesus-history.svg",
+  "kind": "hero",
+  "viewBox": "0 0 1600 1200",
+  "subject": "an old map of first-century Judea and Galilee spread on a table with a compass",
+  "page": "/learn/jesus-history"
+ },
+ {
+  "slot": "hero:/learn/new-testament-manuscripts",
+  "file": "public/images/generated/hero-learn-new-testament-manuscripts.svg",
+  "kind": "hero",
+  "viewBox": "0 0 1600 1200",
+  "subject": "close-up of an ancient Greek manuscript page under conservation lighting",
+  "page": "/learn/new-testament-manuscripts"
+ },
+ {
+  "slot": "hero:/learn/resurrection-account-contradictions",
+  "file": "public/images/generated/hero-learn-resurrection-account-contradictions.svg",
+  "kind": "hero",
+  "viewBox": "0 0 1600 1200",
+  "subject": "four notebooks arranged together with different handwriting describing the same scene",
+  "page": "/learn/resurrection-account-contradictions"
+ },
+ {
+  "slot": "hero:/learn/science-faith",
+  "file": "public/images/generated/hero-learn-science-faith.svg",
+  "kind": "hero",
+  "viewBox": "0 0 1600 1200",
+  "subject": "a microscope and an open Bible sharing a sunlit desk",
+  "page": "/learn/science-faith"
+ },
+ {
+  "slot": "hero:/learn/what-is-faith",
+  "file": "public/images/generated/hero-learn-what-is-faith.svg",
+  "kind": "hero",
+  "viewBox": "0 0 1600 1200",
+  "subject": "a person stepping onto a sturdy wooden footbridge across a misty stream",
+  "page": "/learn/what-is-faith"
+ },
+ {
+  "slot": "hero:/learn/what-is-salvation",
+  "file": "public/images/generated/hero-learn-what-is-salvation.svg",
+  "kind": "hero",
+  "viewBox": "0 0 1600 1200",
+  "subject": "a lifebuoy hanging on a weathered dock at sunrise",
+  "page": "/learn/what-is-salvation"
+ },
+ {
+  "slot": "hero:/learn/who-is-jesus",
+  "file": "public/images/generated/hero-learn-who-is-jesus.svg",
+  "kind": "hero",
+  "viewBox": "0 0 1600 1200",
+  "subject": "a crown of thorns resting on rough wood beside an open Bible in warm light",
+  "page": "/learn/who-is-jesus"
+ },
+ {
+  "slot": "hero:/hope/anger",
+  "file": "public/images/generated/hero-hope-anger.svg",
+  "kind": "hero",
+  "viewBox": "0 0 1600 1200",
+  "subject": "a person standing at the edge of a calm lake at dawn, shoulders relaxed, ripples settling on the water",
+  "page": "/hope/anger"
+ },
+ {
+  "slot": "hero:/hope/depression",
+  "file": "public/images/generated/hero-hope-depression.svg",
+  "kind": "hero",
+  "viewBox": "0 0 1600 1200",
+  "subject": "rain on a window with a soft break of sunlight behind clouds, a blanket and a mug on the sill",
+  "page": "/hope/depression"
+ },
+ {
+  "slot": "hero:/hope/fear-of-death",
+  "file": "public/images/generated/hero-hope-fear-of-death.svg",
+  "kind": "hero",
+  "viewBox": "0 0 1600 1200",
+  "subject": "an empty garden tomb opening into bright morning light, spring flowers at the entrance",
+  "page": "/hope/fear-of-death"
+ },
+ {
+  "slot": "hero:/hope/forgiveness",
+  "file": "public/images/generated/hero-hope-forgiveness.svg",
+  "kind": "hero",
+  "viewBox": "0 0 1600 1200",
+  "subject": "two hands clasped in a warm handshake over a wooden table, soft window light",
+  "page": "/hope/forgiveness"
+ },
+ {
+  "slot": "hero:/hope/loss",
+  "file": "public/images/generated/hero-hope-loss.svg",
+  "kind": "hero",
+  "viewBox": "0 0 1600 1200",
+  "subject": "an empty swing beneath an old tree at sunrise, long soft shadows",
+  "page": "/hope/loss"
+ },
+ {
+  "slot": "hero:/hope/shame",
+  "file": "public/images/generated/hero-hope-shame.svg",
+  "kind": "hero",
+  "viewBox": "0 0 1600 1200",
+  "subject": "a person stepping out of a shadowed doorway into warm sunlight, seen from behind",
+  "page": "/hope/shame"
+ }
+]

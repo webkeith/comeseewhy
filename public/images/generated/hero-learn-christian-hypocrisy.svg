@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1200" width="1600" height="1200" preserveAspectRatio="xMidYMid slice" role="img">
+<title>A cracked stained-glass window in a stone wall, with warm sunlight still streaming through it onto the floor.</title>
+<defs>
+<linearGradient id="wall" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f3150"/><stop offset="1" stop-color="#142238"/></linearGradient>
+<radialGradient id="glow" cx="540" cy="460" r="900" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff4dc" stop-opacity=".75"/><stop offset=".3" stop-color="#e0b866" stop-opacity=".35"/><stop offset=".7" stop-color="#c98a63" stop-opacity=".1"/><stop offset="1" stop-color="#c98a63" stop-opacity="0"/></radialGradient>
+<radialGradient id="pane" cx="540" cy="340" r="560" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff4dc" stop-opacity=".95"/><stop offset=".35" stop-color="#fff4dc" stop-opacity=".35"/><stop offset="1" stop-color="#fff4dc" stop-opacity="0"/></radialGradient>
+<linearGradient id="beam" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff4dc" stop-opacity=".5"/><stop offset="1" stop-color="#e0b866" stop-opacity=".04"/></linearGradient>
+<linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f3150"/><stop offset="1" stop-color="#142238"/></linearGradient>
+<clipPath id="arch"><path d="M330 900V420C330 250 450 150 540 110C630 150 750 250 750 420V900Z"/></clipPath>
+<filter id="b" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="16"/></filter>
+<filter id="g" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="6"/><feColorMatrix values="0 0 0 0 .97 0 0 0 0 .95 0 0 0 0 .91 0 0 0 .9 0"/></filter>
+</defs>
+<rect width="1600" height="1200" fill="url(#wall)"/>
+<g fill="none" stroke="#e7edf3" stroke-width="3" opacity=".08"><path d="M0 150H1600M0 330H1600M0 510H1600M0 690H1600M0 870H1600"/><path d="M140 0V150M900 0V150M1280 0V150M60 150V330M860 150V330M1160 150V330M1480 150V330M180 330V510M940 330V510M1300 330V510M90 510V690M880 510V690M1200 510V690M1500 510V690M200 690V870M960 690V870M1340 690V870M100 870V990M900 870V990M1240 870V990"/></g>
+<rect width="1600" height="1200" fill="url(#glow)"/>
+<path d="M0 990H1600V1200H0Z" fill="url(#floor)"/>
+<path d="M0 990H1600" stroke="#e7edf3" stroke-width="3" opacity=".12"/>
+<path d="M290 930V420C290 220 440 100 540 62C640 100 790 220 790 420V930Z" fill="#a3ad97"/>
+<path d="M290 930V420C290 220 440 100 540 62" fill="none" stroke="#142238" stroke-width="10" opacity=".3"/>
+<g clip-path="url(#arch)">
+<rect x="320" y="100" width="440" height="810" fill="#e0b866"/>
+<path d="M330 100H750V520H330Z" fill="#e7edf3"/>
+<path d="M540 110L330 420V520H750V420Z" fill="#f6edd5"/>
+<circle cx="540" cy="340" r="182" fill="#c98a63"/>
+<circle cx="540" cy="340" r="150" fill="none" stroke="#3b634d" stroke-width="64" stroke-dasharray="78.5 78.5"/>
+<circle cx="540" cy="340" r="150" fill="none" stroke="#c99a45" stroke-width="64" stroke-dasharray="78.5 78.5" stroke-dashoffset="78.5"/>
+<circle cx="540" cy="340" r="104" fill="#f6edd5"/>
+<circle cx="540" cy="340" r="78" fill="none" stroke="#ad572b" stroke-width="40" stroke-dasharray="61.3 61.3"/>
+<circle cx="540" cy="340" r="46" fill="#fff4dc"/>
+<g><rect x="330" y="520" width="140" height="96" fill="#5d7b66"/><rect x="470" y="520" width="140" height="96" fill="#e0b866"/><rect x="610" y="520" width="140" height="96" fill="#ad572b"/><rect x="330" y="616" width="140" height="96" fill="#f6edd5"/><rect x="470" y="616" width="140" height="96" fill="#c98a63"/><rect x="610" y="616" width="140" height="96" fill="#e7edf3"/><rect x="330" y="712" width="140" height="96" fill="#c99a45"/><rect x="470" y="712" width="140" height="96" fill="#a3ad97"/><rect x="610" y="712" width="140" height="96" fill="#5d7b66"/><rect x="330" y="808" width="140" height="96" fill="#ad572b"/><rect x="470" y="808" width="140" height="96" fill="#e7edf3"/><rect x="610" y="808" width="140" height="96" fill="#e0b866"/></g>
+<g fill="none" stroke="#142238" stroke-width="7"><path d="M470 520V900M610 520V900M330 520H750M330 616H750M330 712H750M330 808H750"/><circle cx="540" cy="340" r="182"/><circle cx="540" cy="340" r="104"/><circle cx="540" cy="340" r="46"/><path d="M540 110V158M330 420L372 396M750 420L708 396M400 520L440 470M680 520L640 470M400 568L470 616L400 664M680 568L610 616L680 664M470 760L540 712L610 760L540 808Z"/></g>
+<rect x="320" y="100" width="440" height="810" fill="url(#pane)"/>
+<path d="M566 430L604 452L590 520L548 498Z" fill="#fff4dc"/>
+<g fill="none" stroke="#142238" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M652 160L614 262L644 336L566 430L590 520L506 650L524 756L452 896"/><path d="M566 430L474 470L424 560L350 590"/><path d="M590 520L676 596L700 700L746 740"/><path d="M614 262L530 236L490 170"/><path d="M506 650L420 690"/></g>
+<g fill="none" stroke="#fff4dc" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" opacity=".95"><path d="M657 162L619 262L649 336L571 432L595 520L511 650L529 756L457 896"/><path d="M567 435L476 475L427 564"/><path d="M594 525L680 600L704 702"/></g>
+</g>
+<path d="M330 900V420C330 250 450 150 540 110C630 150 750 250 750 420V900Z" fill="none" stroke="#142238" stroke-width="12"/>
+<path d="M262 930H818V972H262Z" fill="#a3ad97"/><path d="M262 930H818V942H262Z" fill="#e8efe7" opacity=".6"/>
+<path d="M760 250L1600 640V1200H1200L760 900Z" fill="url(#beam)" opacity=".38"/>
+<path d="M566 430L604 452L1500 1200H1380Z" fill="#fff4dc" opacity=".3"/>
+<g filter="url(#b)" opacity=".75"><path d="M900 1010L1200 1010L1420 1170L1060 1170Z" fill="#e0b866"/><path d="M980 1030L1080 1030L1200 1110L1080 1110Z" fill="#ad572b"/><path d="M1130 1040L1240 1040L1380 1130L1250 1130Z" fill="#5d7b66"/><path d="M1040 1100L1160 1100L1260 1160L1120 1160Z" fill="#fff4dc"/></g>
+<g fill="#142238"><path d="M1230 860H1600V900H1230Z"/><path d="M1250 760H1600V800H1250Z"/><rect x="1250" y="760" width="26" height="300" rx="6"/><rect x="1560" y="760" width="26" height="300" rx="6"/></g>
+<path d="M1250 760H1600" stroke="#e0b866" stroke-width="5" opacity=".7"/><path d="M1230 860H1600" stroke="#e0b866" stroke-width="4" opacity=".5"/>
+<rect width="1600" height="1200" filter="url(#g)" opacity=".04"/>
+</svg>

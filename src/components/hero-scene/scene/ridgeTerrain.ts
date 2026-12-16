@@ -23,6 +23,7 @@ const fragmentShader = /* glsl */ `
   uniform float uDawn;
   uniform float uRimStrength;
   uniform float uHazeAmount;
+  uniform float uNight;
   varying float vDown;
   varying float vX;
 
@@ -32,6 +33,7 @@ const fragmentShader = /* glsl */ `
     float reach = exp(-pow((vX - uSunX) * 0.85, 2.0));
     col = mix(col, uRim, edge * reach * uRimStrength * uDawn);
     col = mix(col, uHaze, uHazeAmount * (1.0 - smoothstep(0.0, 0.35, vDown)) * (0.6 + 0.4 * uDawn));
+    col = mix(col, col * vec3(0.32, 0.36, 0.48), uNight);
     gl_FragColor = vec4(col, 1.0);
     #include <colorspace_fragment>
   }
@@ -41,7 +43,7 @@ type RidgeMesh = { mesh: Mesh; material: ShaderMaterial; parallax: number };
 
 export type RidgeTerrain = {
   group: Group;
-  update: (sunX: number, dawn: number, time: number) => void;
+  update: (sunX: number, dawn: number, time: number, options?: { lift?: number; night?: number }) => void;
   dispose: () => void;
 };
 
@@ -81,6 +83,7 @@ export function createRidgeTerrain(segments: number): RidgeTerrain {
     const material = new ShaderMaterial({
       vertexShader,
       fragmentShader,
+      transparent: true,
       depthWrite: false,
       depthTest: false,
       uniforms: {
@@ -92,6 +95,7 @@ export function createRidgeTerrain(segments: number): RidgeTerrain {
         uDawn: { value: 0 },
         uRimStrength: { value: [0.55, 0.5, 0.42, 0.3][index] },
         uHazeAmount: { value: [0.3, 0.22, 0.12, 0.04][index] },
+        uNight: { value: 0 },
       },
     });
     const mesh = new Mesh(buildRidgeGeometry(sampleRidge(layer, segments)), material);
@@ -103,9 +107,12 @@ export function createRidgeTerrain(segments: number): RidgeTerrain {
 
   return {
     group,
-    update(sunX, dawn, time) {
+    update(sunX, dawn, time, options = {}) {
+      const { lift = 0, night = 0 } = options;
       for (const ridge of ridges) {
         ridge.mesh.position.x = Math.sin(time * 0.045) * ridge.parallax * 4;
+        ridge.mesh.position.y = -lift * ridge.parallax * 5;
+        ridge.material.uniforms.uNight.value = night;
         ridge.material.uniforms.uSunX.value = sunX;
         ridge.material.uniforms.uDawn.value = dawn;
       }

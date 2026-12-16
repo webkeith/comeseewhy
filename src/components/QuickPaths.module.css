@@ -15,22 +15,22 @@
 
 .item {
   --tone: var(--green-600);
-  --tone-soft: var(--green-50);
+  --tone-soft: var(--tint-sage);
 }
 
 .item[data-tone="navy"] {
   --tone: var(--navy-900);
-  --tone-soft: #e6e9ef;
+  --tone-soft: var(--tint-mist);
 }
 
 .item[data-tone="terracotta"] {
   --tone: var(--terracotta-700);
-  --tone-soft: #f6e5da;
+  --tone-soft: var(--tint-blush);
 }
 
 .item[data-tone="gold"] {
   --tone: var(--gold-700);
-  --tone-soft: #f5ead2;
+  --tone-soft: var(--tint-butter);
 }
 
 .link {
@@ -45,9 +45,9 @@
   block-size: 100%;
   min-block-size: 88px;
   padding: var(--space-4) var(--space-5) var(--space-4) var(--space-4);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  background: rgb(255 255 255 / 0.92);
+  border: 1px solid var(--color-border-soft);
+  border-radius: var(--radius-lg);
+  background: rgb(251 248 242 / 0.94);
   box-shadow: var(--shadow-1);
   text-decoration: none;
   transition:
@@ -72,8 +72,9 @@
   place-items: center;
   inline-size: 48px;
   block-size: 48px;
-  border-radius: 14px;
+  border-radius: 16px;
   background: var(--tone-soft);
+  box-shadow: var(--shadow-inset);
   color: var(--tone);
 }
 

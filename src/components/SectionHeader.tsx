@@ -3,7 +3,6 @@ import styles from "./SectionHeader.module.css";
 
 type Props = {
   id: string;
-  eyebrow?: string;
   title: ReactNode;
   intro?: ReactNode;
   action?: ReactNode;
@@ -11,11 +10,10 @@ type Props = {
   align?: "split" | "stack";
 };
 
-export function SectionHeader({ id, eyebrow, title, intro, action, tone = "default", align = "split" }: Props) {
+export function SectionHeader({ id, title, intro, action, tone = "default", align = "split" }: Props) {
   return (
     <div className={`${styles.header} ${styles[align]} ${tone === "inverse" ? styles.inverse : ""}`}>
       <div className={styles.text}>
-        {eyebrow && <p className="eyebrow">{eyebrow}</p>}
         <h2 id={id} className={styles.title}>
           {title}
         </h2>

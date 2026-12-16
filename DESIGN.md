@@ -1,10 +1,22 @@
-# Come See Why — Design System (v2)
+# Come See Why — Design System (v3, Soft UI + calming tints)
 
 Source: UI/UX Pro Max (`--design-system`, dials variance 4 · motion 3 · density 3) + Modern Web Guidance, reconciled with the brand brief.
 
 ## Direction
 - Product type: Church / Religious Organization → **Accessible & Ethical + Soft UI Evolution**, secondary **Minimalism**; texture cues from **Nature Distilled** (warm earth tones, faint grain).
 - Overrides of tool output: purple palette → brand palette; Inter/Playfair → Fraunces/Work Sans (brief); testimonial-carousel pattern → transparency pattern (no published testimonies exist).
+
+## v3 calming tints (brand colours stay as ink/accents)
+| Tint | Hex | Used for | Navy text | Muted text |
+| --- | --- | --- | --- | --- |
+| cream | `#fbf8f2` | raised cards | 15.1:1 | 7.2:1 |
+| sage | `#e8efe7` | Hope section, hope chips | 13.6:1 | 6.5:1 |
+| mist | `#e7edf3` | Learn section | 13.5:1 | 6.5:1 |
+| oat | `#f5eee1` | Gospel section | 13.8:1 | 6.6:1 |
+| blush | `#f6e7de` | Testimonies section | 13.2:1 | 6.4:1 |
+| butter | `#f6edd5` | step numbers, status pills | 13.7:1 | 6.6:1 |
+
+Soft UI Evolution: multi-layer soft shadows with a 1px inner highlight (`--shadow-1/2`), inset wells (`--shadow-inset`) for icons and step numbers, radius 14 / 22px, 200–300ms transitions, cards lift 3px on hover (off for reduced motion).
 
 ## Tokens (`src/app/globals.css`, `@layer tokens`)
 | Role | Value | Contrast |
@@ -34,3 +46,15 @@ Radius 10 / 16 / 24 / pill. Shadows: `--shadow-1` rest, `--shadow-2` hover. Moti
 - **scroll-entry-exit-effects**: `.reveal` uses `animation-timeline: view()` inside `@supports` + `prefers-reduced-motion: no-preference`; decorative, so no JS fallback.
 - **search-hidden-content**: extra hope topics in native `<details>` (find-in-page works).
 - **optimize-image-priority**: no image is the LCP (hero headline is text); all content images lazy-load.
+
+## Refinement pass (Impeccable polish)
+- No kicker labels above headings; headings carry the section on their own. The label text stays in `site.ts` / `pages.json`.
+- No decorative numbering: story chapters use dots; numbers stay only where order matters (Gospel steps, reading plan).
+- No one-sided accent bars: Scripture quotes are butter-tinted with a full gold hairline; text cards use an oat tint.
+- One authored motion moment (the scroll-driven dawn story). Blanket per-section fade-ins removed.
+- No decorative blur: only the sticky header keeps backdrop blur.
+- Homepage "Start with what brought you here" is a ruled list beside a sticky heading, not a second card grid.
+- Browser surfaces themed: selection, caret, accent colour, scrollbar, underline offset.
+
+## Homepage hero (reading by lamplight)
+Deep navy ground lit by one warm lamp. Ivory Fraunces headline with a gold italic last line. The open book carries the site's own welcome copy on the right page and the five visitor questions on the left. Gold is used for the lens rim, word underlines and links; sage for the ribbon and the active state. No frame, badges, strips or leader lines. A single margin note beside the book lists the three marked words (hope, questions, Jesus); the active one opens with the site's one-line explanation and a link to its path.

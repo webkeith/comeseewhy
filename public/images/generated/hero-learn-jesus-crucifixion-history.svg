@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1200" width="1600" height="1200" preserveAspectRatio="xMidYMid slice" role="img">
+<title>A rough, empty wooden cross stands in silhouette on a hilltop beneath heavy dark clouds that are breaking open into warm light.</title>
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#142238"/><stop offset=".35" stop-color="#1f3150"/><stop offset=".55" stop-color="#c98a63"/><stop offset=".68" stop-color="#e0b866"/><stop offset=".8" stop-color="#f6edd5"/></linearGradient>
+<radialGradient id="sun" cx="980" cy="700" r="760" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff4dc"/><stop offset=".14" stop-color="#fff4dc" stop-opacity=".95"/><stop offset=".42" stop-color="#e0b866" stop-opacity=".55"/><stop offset=".75" stop-color="#c98a63" stop-opacity=".18"/><stop offset="1" stop-color="#c98a63" stop-opacity="0"/></radialGradient>
+<linearGradient id="c1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#142238"/><stop offset="1" stop-color="#1f3150"/></linearGradient>
+<linearGradient id="c2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f3150"/><stop offset=".75" stop-color="#1f3150"/><stop offset="1" stop-color="#c98a63"/></linearGradient>
+<linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f3150"/><stop offset="1" stop-color="#142238"/></linearGradient>
+<filter id="gr" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="23"/><feColorMatrix values="0 0 0 0 .08 0 0 0 0 .13 0 0 0 0 .22 0 0 0 .9 0"/></filter>
+</defs>
+<rect width="1600" height="1200" fill="url(#sky)"/>
+<rect width="1600" height="1200" fill="url(#sun)"/>
+<g fill="#fff4dc" opacity=".13"><path d="M980 700L560 -40H720Z"/><path d="M980 700L900 -40H1040Z"/><path d="M980 700L1240 -40H1420Z"/><path d="M980 700L1700 160V320Z"/><path d="M980 700L-100 300V440Z"/><path d="M980 700L260 -40H380Z"/></g>
+<path d="M0 0H1600V300C1500 340 1420 300 1330 330C1260 354 1200 320 1130 344C1050 372 980 330 900 356C800 388 720 340 620 370C520 400 440 350 340 384C220 424 110 380 0 420Z" fill="url(#c2)"/>
+<path d="M0 420C110 380 220 424 340 384C440 350 520 400 620 370C720 340 800 388 900 356C980 330 1050 372 1130 344C1200 320 1260 354 1330 330C1420 300 1500 340 1600 300V326C1500 362 1420 324 1330 352C1260 374 1200 342 1130 364C1050 390 980 350 900 376C800 406 720 360 620 388C520 416 440 370 340 402C220 440 110 398 0 440Z" fill="#e0b866" opacity=".7"/>
+<path d="M0 0H1600V190C1480 230 1380 190 1260 220C1140 250 1040 204 920 236C800 268 700 220 580 250C440 286 320 240 200 270C120 290 60 280 0 290Z" fill="url(#c1)"/>
+<path d="M0 290C60 280 120 290 200 270C320 240 440 286 580 250C700 220 800 268 920 236C1040 204 1140 250 1260 220C1380 190 1480 230 1600 190V204C1480 244 1380 204 1260 234C1140 264 1040 218 920 250C800 282 700 234 580 264C440 300 320 254 200 284C120 304 60 294 0 304Z" fill="#c98a63" opacity=".6"/>
+<path d="M0 470C100 440 200 470 320 450C420 434 500 460 560 490C460 520 300 530 180 516C100 508 40 520 0 526Z" fill="#1f3150" opacity=".85"/>
+<path d="M0 526C40 520 100 508 180 516C300 530 460 520 560 490C470 536 300 548 180 532C100 524 40 536 0 540Z" fill="#e0b866" opacity=".7"/>
+<path d="M1240 430C1340 410 1440 440 1600 410V500C1500 520 1380 500 1300 476C1270 466 1250 450 1240 430Z" fill="#1f3150" opacity=".85"/>
+<path d="M1240 430C1250 450 1270 466 1300 476C1380 500 1500 520 1600 500V514C1500 534 1380 514 1300 490C1264 478 1246 456 1240 430Z" fill="#e0b866" opacity=".7"/>
+<path d="M640 590C740 574 860 592 960 580C900 606 740 612 640 590ZM1100 610C1200 596 1320 612 1420 600C1340 628 1200 630 1100 610Z" fill="#fff4dc" opacity=".7"/>
+<path d="M0 760C140 730 280 756 420 738C560 720 700 750 860 734C1040 716 1240 750 1600 720V900H0Z" fill="#c98a63" opacity=".75"/>
+<path d="M0 800C180 776 360 806 560 786C760 768 900 800 1100 780C1300 762 1460 790 1600 776V1200H0Z" fill="#5d7b66"/>
+<path d="M0 800C180 776 360 806 560 786C760 768 900 800 1100 780C1000 800 800 812 600 816C380 822 180 820 0 840Z" fill="#e0b866" opacity=".4"/>
+<path d="M0 1010C160 960 320 950 480 920C640 890 760 820 900 790C980 772 1060 760 1140 764C1240 770 1320 810 1420 850C1500 880 1560 900 1600 910V1200H0Z" fill="url(#hill)"/>
+<path d="M480 920C640 890 760 820 900 790C980 772 1060 760 1140 764C1240 770 1320 810 1420 850C1320 826 1240 800 1140 792C1060 786 980 796 900 816C780 846 660 900 480 920Z" fill="#e0b866" opacity=".75"/>
+<g>
+<path d="M1108 770L1100 420L1104 300L1124 296L1146 302L1150 420L1146 770Z" fill="#142238"/>
+<path d="M936 470L940 436L1100 426L1300 414L1316 420L1312 452L1150 462L950 474Z" fill="#142238"/>
+<path d="M1108 770L1100 420L1104 300L1112 298L1110 420L1118 770Z" fill="#e0b866" opacity=".8"/>
+<path d="M936 470L940 436L1100 426L1104 432L948 444L946 472Z" fill="#e0b866" opacity=".6"/>
+<path d="M1146 302L1150 420L1146 770L1140 770L1142 420L1138 300Z" fill="#c98a63" opacity=".5"/>
+<g stroke="#c98a63" stroke-width="6" stroke-linecap="round" opacity=".85"><path d="M1096 418L1154 468M1098 466L1152 420M1094 442L1156 444"/></g>
+<g stroke="#1f3150" stroke-width="3" opacity=".9"><path d="M1124 500V700M1132 330V400M980 452L1080 446M1180 440L1290 434"/></g>
+<path d="M1086 776C1096 756 1110 750 1128 752C1146 750 1160 758 1170 776Z" fill="#142238"/>
+<g fill="#142238"><path d="M1060 780C1066 764 1084 762 1090 778ZM1164 778C1172 762 1190 764 1196 780Z"/></g>
+</g>
+<path d="M0 1080C200 1040 420 1050 640 1010C820 978 980 990 1160 1010C1340 1030 1480 1060 1600 1050V1200H0Z" fill="#142238"/>
+<g stroke="#1f3150" stroke-width="5" fill="none" stroke-linecap="round"><path d="M200 1070C204 1040 196 1016 186 1000M220 1066C226 1036 240 1016 256 1004M240 1064C240 1040 250 1020 262 1030M700 1004C704 976 698 956 688 940M720 1002C726 974 740 956 756 946M1360 1036C1364 1008 1356 986 1346 972M1380 1038C1386 1010 1400 992 1416 982"/></g>
+<g fill="#1f3150"><path d="M420 1050C430 1020 470 1010 500 1030C520 1040 524 1052 520 1060Z"/><path d="M1220 1024C1230 1000 1264 996 1284 1014C1296 1024 1296 1032 1292 1038Z"/></g>
+<rect width="1600" height="1200" filter="url(#gr)" opacity=".05"/>
+</svg>

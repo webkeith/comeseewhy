@@ -1,0 +1,178 @@
+[
+ {
+  "slot": "card:/start:I want something practical to help me get started.",
+  "file": "public/images/generated/card-start-i-want-something-practical-to-help-me-get-started.svg",
+  "kind": "card",
+  "viewBox": "0 0 1600 1000",
+  "subject": "a tidy desk with a reading plan checklist, an open Bible, a pencil and a small plant, morning window light",
+  "page": "/start"
+ },
+ {
+  "slot": "card:/resources:Bibles for Kids & Teens",
+  "file": "public/images/generated/card-resources-bibles-for-kids-teens.svg",
+  "kind": "card",
+  "viewBox": "0 0 1600 1000",
+  "subject": "a parent and a young teen reading a colourful children's Bible together on a sofa, seen from behind, no readable text on the cover",
+  "page": "/resources"
+ },
+ {
+  "slot": "hero:/learn/bible-contradictions",
+  "file": "public/images/generated/hero-learn-bible-contradictions.svg",
+  "kind": "hero",
+  "viewBox": "0 0 1600 1200",
+  "subject": "two Gospel accounts open side by side on a desk with sticky tabs and a notebook comparing passages",
+  "page": "/learn/bible-contradictions"
+ },
+ {
+  "slot": "hero:/learn/biblical-inspiration",
+  "file": "public/images/generated/hero-learn-biblical-inspiration.svg",
+  "kind": "hero",
+  "viewBox": "0 0 1600 1200",
+  "subject": "an old scroll unrolled on a wooden desk with a quill and an oil lamp, warm light",
+  "page": "/learn/biblical-inspiration"
+ },
+ {
+  "slot": "hero:/learn/can-universe-cause-itself",
+  "file": "public/images/generated/hero-learn-can-universe-cause-itself.svg",
+  "kind": "hero",
+  "viewBox": "0 0 1600 1200",
+  "subject": "the night sky over a mountain ridge with star trails circling the pole star",
+  "page": "/learn/can-universe-cause-itself"
+ },
+ {
+  "slot": "hero:/learn/did-jesus-exist",
+  "file": "public/images/generated/hero-learn-did-jesus-exist.svg",
+  "kind": "hero",
+  "viewBox": "0 0 1600 1200",
+  "subject": "a weathered first-century stone road in Galilee leading toward the Sea of Galilee at sunrise",
+  "page": "/learn/did-jesus-exist"
+ },
+ {
+  "slot": "hero:/learn/early-christian-creeds",
+  "file": "public/images/generated/hero-learn-early-christian-creeds.svg",
+  "kind": "hero",
+  "viewBox": "0 0 1600 1200",
+  "subject": "an ancient papyrus fragment with Greek script under museum glass, soft light",
+  "page": "/learn/early-christian-creeds"
+ },
+ {
+  "slot": "hero:/learn/faith-basics",
+  "file": "public/images/generated/hero-learn-faith-basics.svg",
+  "kind": "hero",
+  "viewBox": "0 0 1600 1200",
+  "subject": "a small circle of chairs in a sunlit room with open Bibles on the seats",
+  "page": "/learn/faith-basics"
+ },
+ {
+  "slot": "hero:/learn/hallucination-theory-resurrection",
+  "file": "public/images/generated/hero-learn-hallucination-theory-resurrection.svg",
+  "kind": "hero",
+  "viewBox": "0 0 1600 1200",
+  "subject": "a group of friends gathered on a lakeshore at dawn around a small fire, seen from behind",
+  "page": "/learn/hallucination-theory-resurrection"
+ },
+ {
+  "slot": "hero:/learn/legend-theory-resurrection",
+  "file": "public/images/generated/hero-learn-legend-theory-resurrection.svg",
+  "kind": "hero",
+  "viewBox": "0 0 1600 1200",
+  "subject": "a stack of ancient letters tied with twine beside an oil lamp",
+  "page": "/learn/legend-theory-resurrection"
+ },
+ {
+  "slot": "hero:/learn/non-christian-sources-jesus",
+  "file": "public/images/generated/hero-learn-non-christian-sources-jesus.svg",
+  "kind": "hero",
+  "viewBox": "0 0 1600 1200",
+  "subject": "a Roman scroll and a historian's wax tablet on a marble ledge",
+  "page": "/learn/non-christian-sources-jesus"
+ },
+ {
+  "slot": "hero:/learn/resurrection-appearances",
+  "file": "public/images/generated/hero-learn-resurrection-appearances.svg",
+  "kind": "hero",
+  "viewBox": "0 0 1600 1200",
+  "subject": "a beach at dawn with footprints in the sand leading toward a small fire",
+  "page": "/learn/resurrection-appearances"
+ },
+ {
+  "slot": "hero:/learn/swoon-theory",
+  "file": "public/images/generated/hero-learn-swoon-theory.svg",
+  "kind": "hero",
+  "viewBox": "0 0 1600 1200",
+  "subject": "folded linen cloths resting on a stone ledge inside a tomb lit by morning sun",
+  "page": "/learn/swoon-theory"
+ },
+ {
+  "slot": "hero:/learn/what-is-grace",
+  "file": "public/images/generated/hero-learn-what-is-grace.svg",
+  "kind": "hero",
+  "viewBox": "0 0 1600 1200",
+  "subject": "open hands receiving morning sunlight",
+  "page": "/learn/what-is-grace"
+ },
+ {
+  "slot": "hero:/learn/what-is-sin",
+  "file": "public/images/generated/hero-learn-what-is-sin.svg",
+  "kind": "hero",
+  "viewBox": "0 0 1600 1200",
+  "subject": "a dark cracked earth landscape with a single green sprout breaking through",
+  "page": "/learn/what-is-sin"
+ },
+ {
+  "slot": "hero:/learn/why-did-jesus-die",
+  "file": "public/images/generated/hero-learn-why-did-jesus-die.svg",
+  "kind": "hero",
+  "viewBox": "0 0 1600 1200",
+  "subject": "a wooden cross on a hill at sunrise with light breaking behind it",
+  "page": "/learn/why-did-jesus-die"
+ },
+ {
+  "slot": "hero:/hope/anxiety",
+  "file": "public/images/generated/hero-hope-anxiety.svg",
+  "kind": "hero",
+  "viewBox": "0 0 1600 1200",
+  "subject": "a person sitting on a bed at dawn, hands folded in prayer, soft window light and a cup of tea",
+  "page": "/hope/anxiety"
+ },
+ {
+  "slot": "hero:/hope/divorce",
+  "file": "public/images/generated/hero-hope-divorce.svg",
+  "kind": "hero",
+  "viewBox": "0 0 1600 1200",
+  "subject": "a single wedding ring resting on an open Bible beside a window, gentle morning light",
+  "page": "/hope/divorce"
+ },
+ {
+  "slot": "hero:/hope/feeling-abandoned-by-god",
+  "file": "public/images/generated/hero-hope-feeling-abandoned-by-god.svg",
+  "kind": "hero",
+  "viewBox": "0 0 1600 1200",
+  "subject": "a lone tree on a wide plain under a starry pre-dawn sky with the first light on the horizon",
+  "page": "/hope/feeling-abandoned-by-god"
+ },
+ {
+  "slot": "hero:/hope/grief",
+  "file": "public/images/generated/hero-hope-grief.svg",
+  "kind": "hero",
+  "viewBox": "0 0 1600 1200",
+  "subject": "a bouquet of white wildflowers resting on a garden bench, early morning mist",
+  "page": "/hope/grief"
+ },
+ {
+  "slot": "hero:/hope/marriage",
+  "file": "public/images/generated/hero-hope-marriage.svg",
+  "kind": "hero",
+  "viewBox": "0 0 1600 1200",
+  "subject": "an older couple's hands intertwined on a kitchen table beside two mugs",
+  "page": "/hope/marriage"
+ },
+ {
+  "slot": "hero:/hope/temptation",
+  "file": "public/images/generated/hero-hope-temptation.svg",
+  "kind": "hero",
+  "viewBox": "0 0 1600 1200",
+  "subject": "a narrow path splitting at a fork in a meadow, one way bathed in morning light",
+  "page": "/hope/temptation"
+ }
+]

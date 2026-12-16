@@ -7,10 +7,10 @@ export function ClosingInvitation() {
     <section className={styles.section} aria-labelledby="closing-title">
       <div className="container">
         <div className={`${styles.card} reveal`}>
-          <p className={styles.eyebrow}>{closing.eyebrow}</p>
           <h2 id="closing-title" className={styles.title}>
             {closing.headline}
           </h2>
+          <p className={styles.eyebrow}>{closing.eyebrow}</p>
           <p className={styles.body}>{closing.body}</p>
           <div className={styles.actions}>
             {closing.actions.map((action, i) => (

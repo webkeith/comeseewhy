@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1200" width="1600" height="1200" preserveAspectRatio="xMidYMid slice" role="img">
+<title>A group of friends in simple robes, seen from behind, sitting together around a small fire on a lakeshore at dawn.</title>
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e7edf3"/><stop offset=".6" stop-color="#f6edd5"/><stop offset="1" stop-color="#e0b866"/></linearGradient>
+<radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff4dc"/><stop offset=".3" stop-color="#fff4dc" stop-opacity=".75"/><stop offset="1" stop-color="#e0b866" stop-opacity="0"/></radialGradient>
+<radialGradient id="fire" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff4dc" stop-opacity=".95"/><stop offset=".3" stop-color="#e0b866" stop-opacity=".6"/><stop offset="1" stop-color="#c98a63" stop-opacity="0"/></radialGradient>
+<linearGradient id="lake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6edd5"/><stop offset="1" stop-color="#e7edf3"/></linearGradient>
+<linearGradient id="sand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3e4cb"/><stop offset="1" stop-color="#c98a63"/></linearGradient>
+<filter id="gr" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="8"/><feColorMatrix values="0 0 0 0 .08 0 0 0 0 .13 0 0 0 0 .22 0 0 0 .9 0"/></filter>
+<g id="p"><path d="M-100,8 C-116,-50 -100,-124 -72,-160 C-58,-180 -34,-190 -12,-192 L12,-192 C34,-190 58,-180 72,-160 C100,-124 116,-50 100,8 Q0,34 -100,8Z"/><path d="M-72,-160 C-100,-124 -116,-50 -100,8 Q-70,17 -36,21 C-62,-40 -52,-120 -12,-192 C-34,-190 -58,-180 -72,-160Z" fill="#142238" opacity=".16"/><path d="M72,-160 C92,-134 104,-90 106,-50" fill="none" stroke="#e0b866" stroke-width="7" stroke-linecap="round" opacity=".7"/></g>
+<g id="h"><path d="M-42,-226 C-48,-190 -34,-172 0,-166 C34,-172 48,-190 42,-226Z"/><circle cy="-228" r="40"/><path d="M14,-266 A40,40 0 0 1 40,-226" fill="none" stroke="#e0b866" stroke-width="6" stroke-linecap="round" opacity=".7"/></g>
+</defs>
+<rect width="1600" height="1200" fill="url(#sky)"/>
+<circle cx="430" cy="470" r="520" fill="url(#sun)"/>
+<circle cx="430" cy="470" r="58" fill="#fff4dc"/>
+<path d="M700,210 C900,196 1100,220 1400,204 L1400,226 C1100,238 900,226 700,230Z M0,300 C160,290 300,306 460,296 L460,314 C300,322 160,314 0,318Z" fill="#fbf8f2" opacity=".6"/>
+<path d="M0,480 C180,450 320,470 460,474 C620,478 760,440 920,450 C1100,462 1240,430 1400,440 C1480,446 1550,438 1600,440 L1600,560 L0,560Z" fill="#e8efe7"/>
+<path d="M700,500 C900,470 1100,480 1280,462 C1400,450 1520,470 1600,460 L1600,560 L700,560Z" fill="#a3ad97" opacity=".6"/>
+<rect y="530" width="1600" height="260" fill="url(#lake)"/>
+<path d="M360,532 L500,532 L620,790 L240,790Z" fill="#fff4dc" opacity=".8"/>
+<path d="M260,570 h260 M320,606 h300 M200,646 h240 M380,690 h320 M860,580 h200 M1100,620 h260 M900,676 h180 M1300,700 h220 M60,720 h160" stroke="#fbf8f2" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+<path d="M1220,540 C1340,500 1480,500 1600,480 L1600,620 C1480,600 1340,590 1220,560Z" fill="#5d7b66" opacity=".8"/>
+<path d="M0,800 C200,750 420,790 640,770 C900,746 1200,720 1600,690 L1600,1200 L0,1200Z" fill="url(#sand)"/>
+<path d="M0,800 C200,750 420,790 640,770 C900,746 1200,720 1600,690" fill="none" stroke="#fbf8f2" stroke-width="10" opacity=".8"/>
+<path d="M0,830 C220,786 420,822 660,800 C900,778 1200,752 1600,724" fill="none" stroke="#fff4dc" stroke-width="5" opacity=".5"/>
+<ellipse cx="270" cy="842" rx="170" ry="16" fill="#142238" opacity=".15"/>
+<path d="M120,790 C200,840 330,846 430,800 L416,780 C330,800 210,800 132,772Z" fill="#1f3150"/>
+<path d="M132,772 C210,800 330,800 416,780 L410,772 C330,788 210,786 140,762Z" fill="#c98a63"/>
+<path d="M268,790 V610" stroke="#1f3150" stroke-width="6"/><path d="M268,620 C320,650 340,720 344,760 L268,770Z" fill="#fbf8f2" opacity=".9"/>
+<path d="M0,1010 C300,960 700,1000 1000,980 C1240,966 1440,990 1600,970" fill="none" stroke="#ad572b" stroke-width="4" opacity=".18"/>
+<ellipse cx="1090" cy="900" rx="520" ry="300" fill="url(#fire)"/>
+<g transform="translate(880,900) scale(.74)"><use href="#p" fill="#3b634d"/><use href="#h" fill="#f3e4cb"/></g>
+<g transform="translate(1310,896) scale(-.74,.74)"><use href="#p" fill="#c98a63"/><use href="#h" fill="#1f3150"/></g>
+<ellipse cx="1090" cy="950" rx="130" ry="22" fill="#142238" opacity=".22"/>
+<g fill="#a3ad97"><ellipse cx="1004" cy="946" rx="26" ry="16"/><ellipse cx="1176" cy="946" rx="26" ry="16"/><ellipse cx="1040" cy="962" rx="24" ry="14"/><ellipse cx="1140" cy="964" rx="26" ry="14"/><ellipse cx="1090" cy="968" rx="24" ry="13"/></g>
+<path d="M1030,944 L1150,916 M1036,914 L1146,946" stroke="#142238" stroke-width="16" stroke-linecap="round"/>
+<path d="M1090,936 C1040,900 1056,850 1080,810 C1086,840 1100,846 1104,820 C1136,860 1142,906 1090,936Z" fill="#ad572b"/>
+<path d="M1090,936 C1056,906 1070,870 1086,846 C1092,866 1104,872 1108,856 C1128,884 1126,914 1090,936Z" fill="#e0b866"/>
+<path d="M1090,934 C1074,916 1080,896 1090,880 C1102,896 1106,916 1090,934Z" fill="#fff4dc"/>
+<path d="M1090,800 C1070,760 1110,730 1092,690 C1080,660 1104,630 1096,600" stroke="#fbf8f2" stroke-width="12" stroke-linecap="round" fill="none" opacity=".35"/>
+<g transform="translate(720,1064) scale(1.02)"><use href="#p" fill="#1f3150"/><use href="#h" fill="#a3ad97"/></g>
+<path d="M986,1010 L1040,972" stroke="#ad572b" stroke-width="36" stroke-linecap="round"/><circle cx="1046" cy="966" r="17" fill="#c98a63"/>
+<g transform="translate(920,1124) scale(1.1)"><use href="#p" fill="#ad572b"/><use href="#h" fill="#142238"/></g>
+<g transform="translate(1270,1128) scale(-1.1,1.1)"><use href="#p" fill="#5d7b66"/><use href="#h" fill="#f3e4cb"/></g>
+<g transform="translate(1470,1060) scale(-1.02,1.02)"><use href="#p" fill="#a3ad97"/><use href="#h" fill="#142238"/></g>
+<ellipse cx="1000" cy="1170" rx="460" ry="40" fill="#142238" opacity=".12"/>
+<rect width="1600" height="1200" filter="url(#gr)" opacity=".05"/>
+</svg>

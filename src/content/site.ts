@@ -160,7 +160,7 @@ export type TruthCard = { title: string; body: string; href: string; image: Imag
 const truthImage = (file: string): ImageAsset => ({ src: `${CDN}/${file}`, alt: "", width: 800, height: 600 });
 
 export const truth = {
-  eyebrow: "Explore Truth",
+  eyebrow: "Learn",
   headline: "We trust Jesus. Your questions are welcome.",
   body: [
     "We believe God made us, Scripture is His Word, and Jesus rose from the dead. We also believe your questions deserve thoughtful answers.",
@@ -283,4 +283,57 @@ export const footer = {
     { label: "How Lumen Works", href: "/how-lumen-works" },
   ] satisfies Link[],
   copyright: `© ${new Date().getFullYear()} Come See Why. All rights reserved.`,
+};
+
+export type StoryChapter = { id: string; marker: string; title: string; heading: string; body: string; cta: Link };
+
+export const story = {
+  label: "Hope in the risen Jesus",
+  chapters: [
+    {
+      id: "story-hope",
+      marker: "01",
+      title: "Find hope.",
+      heading: "Whatever brought you here, you don't have to pretend you're fine.",
+      body: "Find Scripture, practical next steps, and hope in Jesus for what you are facing.",
+      cta: { label: "Find Hope", href: "/hope" },
+    },
+    {
+      id: "story-truth",
+      marker: "02",
+      title: "Explore truth.",
+      heading: "We trust Jesus. Your questions are welcome.",
+      body: "Bring your questions about God, Jesus, the Resurrection, the Bible, and science. Explore the reasons for the faith we share.",
+      cta: { label: "Explore the Evidence", href: "/learn" },
+    },
+    {
+      id: "story-jesus",
+      marker: "03",
+      title: "Meet Jesus.",
+      heading: "Jesus is alive. His invitation is for you.",
+      body: "Discover the good news: Jesus died for our sins, rose again, and invites us into new life with Him.",
+      cta: { label: "Understand the Gospel", href: "/gospel" },
+    },
+  ] satisfies StoryChapter[],
+};
+
+export type BookCallout = { id: string; word: string; body: string; cta: Link };
+
+export const bookHero = {
+  noteLabel: "Words marked on the page",
+  pageLabel: "On the open book",
+  page: {
+    label: "Come See Why",
+    title: "Hope in the risen Jesus",
+    paragraphs: [
+      "Whatever brought you here—questions, pain, or a fresh start—you’re welcome here.",
+      "Our {A}hope is in Jesus Christ, God the Son, who died for our sins and rose from the dead. Explore His Word, bring your {B}questions, and take one honest step at a time.",
+      "You don’t have to have it all figured out. Come See Why plants seeds. {C}Jesus changes hearts.",
+    ],
+  },
+  callouts: [
+    { id: "A", word: "Hope", body: "Find Scripture, practical next steps, and hope in Jesus for what you are facing.", cta: { label: "Find Hope", href: "/hope" } },
+    { id: "B", word: "Questions", body: "Bring your questions about God, Jesus, the Resurrection, the Bible, and science.", cta: { label: "Explore the Evidence", href: "/learn" } },
+    { id: "C", word: "Jesus", body: "Jesus died for our sins, rose again, and invites us into new life with Him.", cta: { label: "Understand the Gospel", href: "/gospel" } },
+  ] satisfies BookCallout[],
 };

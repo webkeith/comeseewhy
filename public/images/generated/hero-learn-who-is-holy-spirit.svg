@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1200" width="1600" height="1200" preserveAspectRatio="xMidYMid slice" role="img">
+<title>Wind sweeps through a wide field of tall grass at sunrise, bending every blade the same way and lifting seeds into the light.</title>
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e7edf3"/><stop offset=".3" stop-color="#f6edd5"/><stop offset=".52" stop-color="#e0b866"/><stop offset=".6" stop-color="#c98a63"/></linearGradient>
+<radialGradient id="sun" cx="430" cy="600" r="720" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff4dc"/><stop offset=".1" stop-color="#fff4dc" stop-opacity=".95"/><stop offset=".4" stop-color="#e0b866" stop-opacity=".5"/><stop offset="1" stop-color="#e0b866" stop-opacity="0"/></radialGradient>
+<linearGradient id="l1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0b866"/><stop offset="1" stop-color="#a3ad97"/></linearGradient>
+<linearGradient id="l2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a3ad97"/><stop offset="1" stop-color="#5d7b66"/></linearGradient>
+<linearGradient id="l3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d7b66"/><stop offset="1" stop-color="#3b634d"/></linearGradient>
+<linearGradient id="l4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b634d"/><stop offset="1" stop-color="#142238"/></linearGradient>
+<g id="b"><path d="M0 0C4-60 30-120 80-150C44-110 22-60 14 0Z"/><path d="M14 0C22-80 60-150 124-176C76-134 46-70 30 0Z"/><path d="M30 0C40-50 70-100 118-116C84-86 60-44 46 0Z"/><path d="M46 0C58-90 100-170 170-200C116-150 80-80 64 0Z"/><path d="M64 0C74-60 104-110 150-130C114-98 92-50 80 0Z"/><path d="M-16 0C-10-70 14-130 60-164C30-116 12-60 0 0Z"/><path d="M80 0C92-70 126-128 180-152C138-116 110-60 98 0Z"/></g>
+<g id="r"><use href="#b" x="-40"/><use href="#b" x="50" transform="scale(1 1.15)"/><use href="#b" x="140"/><use href="#b" x="236" transform="scale(1 .9)"/><use href="#b" x="320" transform="scale(1 1.2)"/><use href="#b" x="416"/><use href="#b" x="500" transform="scale(1 1.1)"/><use href="#b" x="596" transform="scale(1 .85)"/><use href="#b" x="680"/><use href="#b" x="770" transform="scale(1 1.2)"/><use href="#b" x="866"/><use href="#b" x="950" transform="scale(1 .9)"/><use href="#b" x="1040" transform="scale(1 1.15)"/><use href="#b" x="1136"/><use href="#b" x="1220" transform="scale(1 1.1)"/><use href="#b" x="1310" transform="scale(1 .85)"/><use href="#b" x="1400"/><use href="#b" x="1490" transform="scale(1 1.2)"/><use href="#b" x="1580"/></g>
+<g id="s"><path d="M0 0C10-120 50-230 130-300" fill="none" stroke-width="5" stroke-linecap="round"/><path d="M130-300C150-330 190-346 230-340C200-320 170-300 140-286Z" stroke="none"/></g>
+<filter id="gr" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="35"/><feColorMatrix values="0 0 0 0 .08 0 0 0 0 .13 0 0 0 0 .22 0 0 0 .9 0"/></filter>
+</defs>
+<rect width="1600" height="1200" fill="url(#sky)"/>
+<path d="M720 190C880 170 1060 198 1240 180C1360 168 1480 184 1580 176C1460 216 1240 212 1060 224C900 232 780 216 720 190Z" fill="#fbf8f2" opacity=".6"/>
+<path d="M40 330C200 300 340 350 520 316C700 284 820 340 1000 310C820 360 700 330 520 360C340 390 200 350 40 330Z" fill="#fbf8f2" opacity=".45"/>
+<rect width="1600" height="1200" fill="url(#sun)"/>
+<circle cx="430" cy="600" r="58" fill="#fff4dc"/>
+<path d="M0 620C140 590 280 616 420 600C580 582 720 620 880 600C1060 578 1300 614 1600 590V760H0Z" fill="#e7edf3"/>
+<path d="M0 668C200 640 420 670 640 650C880 630 1140 666 1600 642V800H0Z" fill="#a3ad97" opacity=".8"/>
+<g fill="none" stroke="#fbf8f2" stroke-linecap="round" opacity=".75"><path d="M120 470C320 430 480 500 680 456C800 430 880 450 900 480C912 500 890 516 870 506" stroke-width="5"/><path d="M620 540C800 506 960 560 1140 524C1240 504 1300 520 1310 544C1316 560 1298 570 1284 562" stroke-width="4"/><path d="M900 400C1080 366 1220 420 1400 384C1480 368 1530 380 1540 400" stroke-width="4"/><path d="M60 560C200 540 300 566 420 548" stroke-width="3"/></g>
+<path d="M0 730C200 700 400 740 620 716C860 690 1100 740 1600 706V1200H0Z" fill="url(#l1)"/>
+<use href="#r" transform="translate(0 740) scale(1 .42)" fill="#e0b866"/>
+<use href="#r" transform="translate(-30 760) scale(1 .46)" fill="#a3ad97"/>
+<path d="M0 760C300 740 700 770 1000 750C1200 738 1400 756 1600 746V1200H0Z" fill="url(#l2)"/>
+<path d="M0 800C200 770 380 800 560 780C700 766 800 786 900 780C700 820 400 830 0 836Z" fill="#fff4dc" opacity=".35"/>
+<use href="#r" transform="translate(-60 860) scale(1.1 .7)" fill="#a3ad97"/>
+<use href="#r" transform="translate(-10 880) scale(1.1 .74)" fill="#5d7b66"/>
+<path d="M0 880C300 860 700 890 1000 870C1200 858 1400 876 1600 866V1200H0Z" fill="url(#l3)"/>
+<g stroke="#c99a45" fill="#e0b866"><use href="#s" transform="translate(250 900) scale(.7)"/><use href="#s" transform="translate(700 890) scale(.6)"/><use href="#s" transform="translate(1180 900) scale(.75)"/><use href="#s" transform="translate(1420 890) scale(.6)"/></g>
+<use href="#r" transform="translate(-90 1030) scale(1.3 1)" fill="#5d7b66"/>
+<use href="#r" transform="translate(-20 1050) scale(1.3 1.05)" fill="#3b634d"/>
+<path d="M0 1050C300 1030 700 1060 1000 1040C1200 1028 1400 1046 1600 1036V1200H0Z" fill="url(#l4)"/>
+<g stroke="#c99a45" fill="#e0b866"><use href="#s" transform="translate(120 1090)"/><use href="#s" transform="translate(520 1070) scale(.9)"/><use href="#s" transform="translate(960 1090) scale(1.05)"/><use href="#s" transform="translate(1330 1080) scale(.95)"/></g>
+<use href="#r" transform="translate(-140 1230) scale(1.6 1.3)" fill="#3b634d"/>
+<use href="#r" transform="translate(-40 1260) scale(1.6 1.3)" fill="#142238"/>
+<g fill="#fff4dc"><ellipse cx="620" cy="700" rx="8" ry="3" transform="rotate(-20 620 700)"/><ellipse cx="760" cy="640" rx="7" ry="3" transform="rotate(-24 760 640)"/><ellipse cx="900" cy="690" rx="8" ry="3" transform="rotate(-16 900 690)"/><ellipse cx="1040" cy="610" rx="7" ry="3" transform="rotate(-26 1040 610)"/><ellipse cx="1180" cy="660" rx="8" ry="3" transform="rotate(-18 1180 660)"/><ellipse cx="1320" cy="580" rx="6" ry="2.5" transform="rotate(-28 1320 580)"/><ellipse cx="1440" cy="630" rx="7" ry="3" transform="rotate(-20 1440 630)"/><ellipse cx="520" cy="760" rx="7" ry="3" transform="rotate(-18 520 760)"/><ellipse cx="1100" cy="760" rx="8" ry="3" transform="rotate(-14 1100 760)"/><ellipse cx="1500" cy="520" rx="6" ry="2.5" transform="rotate(-30 1500 520)"/><ellipse cx="840" cy="560" rx="6" ry="2.5" transform="rotate(-26 840 560)"/></g>
+<rect width="1600" height="1200" filter="url(#gr)" opacity=".05"/>
+</svg>

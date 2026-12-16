@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1200" width="1600" height="1200" preserveAspectRatio="xMidYMid slice" role="img">
+<title>Three gentle streams wind down from separate hills and join into a single bright river flowing through a sunlit green valley.</title>
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e7edf3"/><stop offset=".3" stop-color="#f6edd5"/><stop offset=".5" stop-color="#e0b866"/></linearGradient>
+<radialGradient id="sun" cx="1180" cy="330" r="760" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff4dc"/><stop offset=".12" stop-color="#fff4dc" stop-opacity=".95"/><stop offset=".42" stop-color="#e0b866" stop-opacity=".4"/><stop offset="1" stop-color="#e0b866" stop-opacity="0"/></radialGradient>
+<linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff4dc"/><stop offset=".45" stop-color="#e7edf3"/><stop offset="1" stop-color="#fbf8f2"/></linearGradient>
+<linearGradient id="m1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a3ad97"/><stop offset="1" stop-color="#5d7b66"/></linearGradient>
+<linearGradient id="m2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d7b66"/><stop offset="1" stop-color="#3b634d"/></linearGradient>
+<linearGradient id="m3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b634d"/><stop offset="1" stop-color="#142238"/></linearGradient>
+<filter id="b"><feGaussianBlur stdDeviation="14"/></filter>
+<filter id="g" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="19"/><feColorMatrix values="0 0 0 0 .08 0 0 0 0 .13 0 0 0 0 .22 0 0 0 .9 0"/></filter>
+</defs>
+<rect width="1600" height="1200" fill="url(#sky)"/>
+<rect width="1600" height="1200" fill="url(#sun)"/>
+<circle cx="1180" cy="330" r="60" fill="#fff4dc"/>
+<g fill="#fbf8f2" opacity=".65"><path d="M200 170C290 146 420 152 490 176C410 190 280 192 200 170Z"/><path d="M700 110C770 94 860 98 910 114C850 124 760 126 700 110Z"/></g>
+<path d="M0 470L150 380L270 430L420 330L560 420L700 360L860 440L1040 380L1220 450L1400 390L1600 460V1200H0Z" fill="#a3ad97" opacity=".3"/>
+<path d="M0 520C120 440 240 430 360 500C480 440 640 400 800 470C960 420 1120 440 1240 510C1360 450 1500 450 1600 500V1200H0Z" fill="#a3ad97" opacity=".55"/>
+<path d="M0 560C400 530 1200 540 1600 520V640H0Z" fill="#fbf8f2" opacity=".45" filter="url(#b)"/>
+<path d="M0 590C100 520 200 500 300 540C400 580 480 600 560 590C660 520 760 470 860 500C940 524 1000 580 1080 596C1180 560 1300 520 1400 540C1480 556 1540 590 1600 600V1200H0Z" fill="url(#m1)"/>
+<g fill="#5d7b66" opacity=".7"><ellipse cx="140" cy="548" rx="40" ry="26"/><ellipse cx="190" cy="556" rx="30" ry="20"/><ellipse cx="940" cy="520" rx="34" ry="22"/><ellipse cx="1480" cy="560" rx="38" ry="24"/><ellipse cx="640" cy="548" rx="28" ry="18"/></g>
+<path d="M0 720C200 660 400 690 560 740C680 770 780 790 860 780C980 760 1100 700 1260 680C1400 664 1520 690 1600 700V1200H0Z" fill="url(#m2)"/>
+<g fill="url(#water)">
+<path d="M290 530C340 600 430 640 530 700C610 745 690 772 740 800L780 762C710 732 620 700 550 664C450 616 350 584 300 526Z"/>
+<path d="M848 498C820 560 860 610 826 670C800 716 780 744 760 772L812 782C824 742 846 706 866 666C900 606 860 556 860 498Z"/>
+<path d="M1390 540C1280 590 1180 620 1080 670C980 720 890 752 800 776L790 818C900 802 1010 762 1100 712C1190 662 1290 624 1396 552Z"/>
+<path d="M728 772C690 850 600 930 520 1020C460 1090 420 1150 400 1200H1010C990 1120 950 1040 908 960C866 880 836 830 820 772Z"/>
+</g>
+<g fill="none" stroke="#3b634d" stroke-width="6" opacity=".55" stroke-linecap="round"><path d="M290 530C340 600 430 640 530 700C610 745 690 772 728 790C690 860 600 930 520 1020C460 1090 420 1150 400 1200"/><path d="M1396 552C1290 624 1190 662 1100 712C1010 762 900 802 822 800C840 840 866 880 908 960C950 1040 990 1120 1010 1200"/><path d="M780 762C710 732 620 700 550 664M860 498C860 556 900 606 866 666C846 706 824 742 812 770M800 776C890 752 980 720 1080 670"/></g>
+<g fill="none" stroke="#fff4dc" stroke-width="5" stroke-linecap="round" opacity=".95"><path d="M740 860C720 900 690 940 650 980M800 880C820 930 840 970 856 1010M700 1040C660 1090 630 1130 610 1170M860 1070C880 1110 890 1150 896 1180M770 960C770 1000 764 1040 750 1080M420 620C460 644 500 662 540 684M1240 630C1200 650 1160 668 1120 690M846 600C846 630 836 654 822 680"/></g>
+<g fill="#3b634d"><ellipse cx="330" cy="700" rx="60" ry="40"/><ellipse cx="400" cy="716" rx="44" ry="30"/><ellipse cx="1300" cy="690" rx="56" ry="38"/><ellipse cx="1370" cy="704" rx="40" ry="28"/><ellipse cx="1000" cy="640" rx="36" ry="24" opacity=".8"/><ellipse cx="680" cy="650" rx="34" ry="22" opacity=".8"/></g>
+<g fill="#e0b866" opacity=".5"><ellipse cx="312" cy="684" rx="30" ry="14"/><ellipse cx="1320" cy="674" rx="28" ry="13"/></g>
+<path d="M0 900C140 850 300 870 420 930C480 960 500 1000 470 1060C440 1110 420 1160 410 1200H0Z" fill="url(#m3)"/>
+<path d="M1600 880C1440 840 1240 860 1080 920C980 960 960 1010 990 1070C1010 1120 1020 1160 1024 1200H1600Z" fill="url(#m3)"/>
+<path d="M0 900C140 850 300 870 420 930" fill="none" stroke="#e0b866" stroke-width="4" opacity=".5"/><path d="M1600 880C1440 840 1240 860 1080 920" fill="none" stroke="#e0b866" stroke-width="4" opacity=".5"/>
+<g fill="none" stroke="#5d7b66" stroke-width="7" stroke-linecap="round"><path d="M440 1100C436 1050 420 1010 396 990M470 1120C472 1060 484 1020 506 996M1010 1110C1016 1060 1034 1024 1060 1004M990 1140C984 1090 968 1056 944 1040M120 1000C124 960 138 934 160 916M150 1004C150 968 144 944 130 926M1380 990C1384 950 1398 924 1420 906M1410 994C1414 962 1426 940 1446 928"/></g>
+<g fill="#fbf8f2"><circle cx="160" cy="912" r="8"/><circle cx="128" cy="922" r="7"/><circle cx="1422" cy="902" r="8"/><circle cx="1448" cy="924" r="7"/><circle cx="240" cy="980" r="6"/><circle cx="1260" cy="970" r="6"/></g>
+<g fill="#e0b866"><circle cx="300" cy="1040" r="7"/><circle cx="70" cy="1070" r="6"/><circle cx="1500" cy="1040" r="7"/><circle cx="1200" cy="1080" r="6"/><circle cx="160" cy="912" r="3"/><circle cx="1422" cy="902" r="3"/></g>
+<rect width="1600" height="1200" filter="url(#g)" opacity=".05"/>
+</svg>

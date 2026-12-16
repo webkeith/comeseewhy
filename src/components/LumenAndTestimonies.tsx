@@ -16,12 +16,28 @@ function Status({ children, tone }: { children: string; tone: "inverse" | "defau
 
 export function LumenAndTestimonies() {
   return (
-    <section className={styles.section} aria-label="Lumen and testimonies">
+    <section className={styles.section} id="testimonies" aria-label="Testimonies and Lumen">
       <div className={`container ${styles.grid}`}>
+        <article className={`${styles.testimonies} reveal`} aria-labelledby="testimonies-title">
+          <div className={styles.media}>
+            <Image src={testimonies.image.src} alt={testimonies.image.alt} fill sizes="(min-width: 900px) 40vw, 92vw" />
+          </div>
+          <div className={styles.testimoniesBody}>
+            <Status tone="default">{testimonies.eyebrow}</Status>
+            <h2 id="testimonies-title" className={styles.title}>
+              {testimonies.headline}
+            </h2>
+            <p className={styles.body}>{testimonies.body}</p>
+            <div className={styles.actions}>
+              <Button href={testimonies.cta.href} variant="text" arrow>
+                {testimonies.cta.label}
+              </Button>
+            </div>
+          </div>
+        </article>
         <article className={`${styles.lumen} reveal`} aria-labelledby="lumen-title">
           <div className={styles.meta}>
-            <p className="eyebrow">{lumen.eyebrow}</p>
-            <Status tone="inverse">{lumen.status}</Status>
+            <Status tone="inverse">{`Lumen · ${lumen.status}`}</Status>
           </div>
           <h2 id="lumen-title" className={styles.title}>
             {lumen.headline}
@@ -45,23 +61,6 @@ export function LumenAndTestimonies() {
           </div>
         </article>
 
-        <article className={`${styles.testimonies} reveal`} aria-labelledby="testimonies-title">
-          <div className={styles.media}>
-            <Image src={testimonies.image.src} alt={testimonies.image.alt} fill sizes="(min-width: 900px) 40vw, 92vw" />
-          </div>
-          <div className={styles.testimoniesBody}>
-            <Status tone="default">{testimonies.eyebrow}</Status>
-            <h2 id="testimonies-title" className={styles.title}>
-              {testimonies.headline}
-            </h2>
-            <p className={styles.body}>{testimonies.body}</p>
-            <div className={styles.actions}>
-              <Button href={testimonies.cta.href} variant="text" arrow>
-                {testimonies.cta.label}
-              </Button>
-            </div>
-          </div>
-        </article>
       </div>
     </section>
   );

@@ -15,13 +15,24 @@
     --terracotta-700: #9a4a22;
     --gold-500: #c99a45;
     --gold-300: #e0b866;
-    --gold-700: #8a6421;
+    --gold-700: #7a5719;
     --sand: #f3e4cb;
 
+    --tint-cream: #fbf8f2;
+    --tint-sage: #e8efe7;
+    --tint-mist: #e7edf3;
+    --tint-oat: #f5eee1;
+    --tint-blush: #f6e7de;
+    --tint-butter: #f6edd5;
+
     --color-background: var(--ivory);
+    --color-border-soft: rgb(20 34 56 / 0.07);
     --color-surface: var(--white);
-    --color-surface-sage: var(--green-50);
-    --color-surface-sand: var(--sand);
+    --color-surface-sage: var(--tint-sage);
+    --color-surface-sand: var(--tint-blush);
+    --color-surface-mist: var(--tint-mist);
+    --color-surface-oat: var(--tint-oat);
+    --color-surface-raised: var(--tint-cream);
     --color-surface-inverse: var(--navy-900);
     --color-primary: var(--navy-900);
     --color-primary-hover: var(--navy-700);
@@ -67,16 +78,18 @@
     --measure: 68ch;
 
     --radius-sm: 10px;
-    --radius-md: 16px;
-    --radius-lg: 24px;
+    --radius-md: 14px;
+    --radius-lg: 22px;
     --radius-pill: 999px;
 
-    --shadow-1: 0 1px 2px rgb(20 34 56 / 0.06), 0 2px 8px -2px rgb(20 34 56 / 0.06);
-    --shadow-2: 0 2px 4px rgb(20 34 56 / 0.05), 0 18px 40px -18px rgb(20 34 56 / 0.28);
+    --shadow-1: inset 0 1px 0 rgb(255 255 255 / 0.75), 0 1px 2px rgb(20 34 56 / 0.05), 0 6px 18px -8px rgb(20 34 56 / 0.12);
+    --shadow-2: inset 0 1px 0 rgb(255 255 255 / 0.8), 0 2px 4px rgb(20 34 56 / 0.05), 0 18px 36px -16px rgb(20 34 56 / 0.22);
+    --shadow-inset: inset 0 2px 6px rgb(20 34 56 / 0.06), inset 0 -1px 0 rgb(255 255 255 / 0.7);
 
     --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
     --dur-fast: 160ms;
     --dur-base: 240ms;
+    --dur-slow: 300ms;
 
     --header-h: 72px;
     --z-header: 40;
@@ -125,6 +138,9 @@
     -webkit-text-size-adjust: 100%;
     scroll-padding-top: calc(var(--header-h) + var(--space-4));
     color-scheme: light;
+    accent-color: var(--navy-900);
+    caret-color: var(--terracotta-500);
+    scrollbar-color: rgb(20 34 56 / 0.35) var(--ivory);
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -163,6 +179,7 @@
 
   a {
     color: inherit;
+    text-underline-offset: 0.2em;
   }
 
   a,
@@ -240,22 +257,6 @@
     inset-block-start: var(--space-4);
   }
 
-  @media (prefers-reduced-motion: no-preference) {
-    @supports ((animation-timeline: view()) and (animation-range: entry)) {
-      @keyframes reveal-up {
-        from {
-          opacity: 0;
-          translate: 0 16px;
-        }
-      }
-
-      .reveal {
-        animation: reveal-up auto var(--ease-out) backwards;
-        animation-timeline: view();
-        animation-range: entry 0% entry 40%;
-      }
-    }
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
