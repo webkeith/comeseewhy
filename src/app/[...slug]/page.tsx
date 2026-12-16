@@ -3,6 +3,14 @@ import { notFound } from "next/navigation";
 import { ArticleLayout } from "@/components/page/ArticleLayout";
 import { PageBands } from "@/components/page/PageBands";
 import { PageHero } from "@/components/page/PageHero";
+import { DocumentLayout } from "@/components/family/layouts/DocumentLayout";
+import { GospelLayout } from "@/components/family/layouts/GospelLayout";
+import { HopeHubLayout } from "@/components/family/layouts/HopeHubLayout";
+import { HopeTopicLayout } from "@/components/family/layouts/HopeTopicLayout";
+import { LearnArticleLayout } from "@/components/family/layouts/LearnArticleLayout";
+import { MissionLayout } from "@/components/family/layouts/MissionLayout";
+import { ResourcesLayout } from "@/components/family/layouts/ResourcesLayout";
+import { layoutFor } from "@/lib/layouts";
 import { allPages, getPage } from "@/lib/pages";
 
 type Params = { slug: string[] };
@@ -49,6 +57,26 @@ export default async function CrawledRoute({ params }: { params: Promise<Params>
     .sort((a, b) => Math.abs(pages.indexOf(a) - index) - Math.abs(pages.indexOf(b) - index))
     .slice(0, 6)
     .map((p) => ({ path: p.path, title: p.hero.title || p.title }));
+
+  const existing = page.jsonld.map((ld, i) => (
+    <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />
+  ));
+
+  const layout = layoutFor(page.path);
+  if (layout) {
+    return (
+      <>
+        {existing}
+        {layout === "hope-topic" && <HopeTopicLayout page={page} related={related} />}
+        {layout === "learn-article" && <LearnArticleLayout page={page} />}
+        {layout === "gospel" && <GospelLayout page={page} />}
+        {layout === "hope-hub" && <HopeHubLayout page={page} />}
+        {layout === "resources" && <ResourcesLayout page={page} />}
+        {layout === "mission" && <MissionLayout page={page} />}
+        {layout === "document" && <DocumentLayout page={page} />}
+      </>
+    );
+  }
 
   return (
     <>

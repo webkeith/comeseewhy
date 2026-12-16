@@ -1,0 +1,18 @@
+.chooser {
+  padding-block: var(--space-4) clamp(3rem, 2.4rem + 3vw, 5rem);
+}
+
+.chooser h2 {
+  margin-block-end: var(--space-5);
+  font-size: clamp(1.8rem, 1.45rem + 1.6vw, 2.75rem);
+  font-weight: 400;
+  line-height: 1.08;
+}
+
+.shelf {
+  scroll-margin-top: calc(var(--header-h) + var(--space-2));
+}
+
+.shelf + .shelf > section[data-tone="ivory"] > div {
+  border-block-start: 1px solid var(--color-border);
+}

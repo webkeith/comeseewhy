@@ -1,0 +1,96 @@
+.intro {
+  padding-block: clamp(2.5rem, 1.6rem + 4vw, 5rem) clamp(2rem, 1.4rem + 2.6vw, 3.5rem);
+}
+
+.inner {
+  display: grid;
+  justify-items: start;
+}
+
+.intro[data-width="reading"] .inner > * {
+  inline-size: 100%;
+  max-inline-size: var(--page-wide, 64rem);
+  margin-inline: auto;
+}
+
+.crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 0.6rem;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.crumbs li + li::before {
+  content: "/";
+  margin-inline-end: 0.6rem;
+  color: var(--gold-500);
+}
+
+.crumbs li {
+  display: flex;
+  align-items: center;
+  min-block-size: 40px;
+}
+
+.crumbs a {
+  text-decoration: none;
+}
+
+.crumbs a:hover {
+  color: var(--navy-900);
+  text-decoration: underline;
+  text-decoration-color: var(--gold-500);
+}
+
+.crumbs [aria-current] {
+  color: var(--navy-900);
+}
+
+.title {
+  max-inline-size: 22ch;
+  margin-block-start: var(--space-4);
+  font-size: clamp(2.35rem, 1.6rem + 3.2vw, 4rem);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-variation-settings: "SOFT" 60, "opsz" 144;
+}
+
+.lead,
+.statement {
+  max-inline-size: 62ch;
+  margin-block-start: var(--space-5);
+  font-size: var(--text-lg);
+  line-height: 1.6;
+  color: var(--navy-900);
+}
+
+.statement {
+  font-family: var(--font-heading);
+  font-size: clamp(1.3rem, 1.15rem + 0.7vw, 1.65rem);
+  font-style: italic;
+  line-height: 1.35;
+}
+
+.note {
+  max-inline-size: 62ch;
+  margin-block-start: var(--space-4);
+  font-size: var(--text-sm);
+  color: var(--green-600);
+  font-weight: 500;
+}
+
+.lead a,
+.note a {
+  color: inherit;
+  text-decoration-color: var(--gold-500);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-block-start: var(--space-6);
+}

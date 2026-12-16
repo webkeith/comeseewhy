@@ -20,8 +20,8 @@
   --band-bg: var(--tint-oat);
 }
 
-.band[data-tone="blush"] {
-  --band-bg: var(--tint-blush);
+.band[data-tone="butter"] {
+  --band-bg: var(--tint-butter);
 }
 
 .band[data-tone="navy"] {

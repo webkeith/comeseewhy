@@ -32,7 +32,7 @@
 }
 
 .hero[data-family="blog"] {
-  --hero-tint: var(--tint-blush);
+  --hero-tint: var(--tint-butter);
 }
 
 .inner {
@@ -106,7 +106,7 @@
 }
 
 .lead a {
-  color: var(--color-accent-text);
+  color: var(--green-600);
 }
 
 .note {

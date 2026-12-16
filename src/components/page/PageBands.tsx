@@ -2,7 +2,7 @@ import type { CrawledPage } from "@/lib/pages";
 import { Blocks } from "./Blocks";
 import styles from "./PageBands.module.css";
 
-const tones = ["white", "ivory", "sage", "mist", "oat", "blush"] as const;
+const tones = ["white", "ivory", "sage", "mist", "oat", "butter"] as const;
 
 export function PageBands({ page }: { page: CrawledPage }) {
   return (

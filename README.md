@@ -136,3 +136,23 @@ Copy and callouts live in `bookHero` in `src/content/site.ts`; wrap a word as `{
 - The underlined words are real `<button>`s positioned over the page. Hover or focus shows the matching callout and leader line; click pins it; Escape or a click elsewhere releases it.
 
 **Testing.** Desktop: the lens rests on "hope" with its note open. Move the mouse over the book and the lens follows; hover "hope", "questions" or "Jesus" to open that note, click to pin it, press Escape to release, and Tab through the three words to watch the lens travel to each. Touch: there is no following lens; tap a marked word and the lens settles on it and its note opens under the book. Reduced motion: the lens jumps. No WebGL or Save-Data: a flat paper page with the same words and note.
+
+## Subpage families (in review)
+
+Seven representative routes use new family layouts from `src/components/family/`; every other route still uses the previous `PageHero` + `ArticleLayout`/`PageBands` templates until the direction is approved. The route-to-layout map is `src/lib/layouts.ts`.
+
+| Family | Representative | Layout |
+|---|---|---|
+| Hope topic | `/hope/anxiety` | `layouts/HopeTopicLayout.tsx` |
+| Learn article | `/learn/empty-tomb` | `layouts/LearnArticleLayout.tsx` |
+| Guided sequence | `/gospel` | `layouts/GospelLayout.tsx` |
+| Wayfinding hub | `/hope` | `layouts/HopeHubLayout.tsx` |
+| Browse and read | `/resources` | `layouts/ResourcesLayout.tsx` |
+| Stories and mission | `/one-more-light` | `layouts/MissionLayout.tsx` |
+| Lumen document | `/how-lumen-works` | `layouts/DocumentLayout.tsx` |
+
+Shared pieces: `PageIntro`, `Prose`, `ContentsRail`, `ScriptureSpread`, `SupportNote`, `QuestionList`, `IndexRows`, `SplitSection`, `SectionBody`, `NextStep`. Structure is derived from the crawled blocks at render time (`src/lib/structure.ts`); copy, headings and URLs are unchanged. Structured data (`src/lib/structuredData.ts`): Article and BreadcrumbList on hope and learn articles, BreadcrumbList elsewhere when the crawled graph has none, FAQPage only where the page shows real questions and answers.
+
+## Search indexing (off by default)
+
+The build is set to noindex until launch: every page sends `<meta name="robots" content="noindex, nofollow">` and an `X-Robots-Tag: noindex, nofollow` header, `robots.txt` disallows all crawlers, and `sitemap.xml` is empty. To allow indexing at launch, set `NEXT_PUBLIC_ALLOW_INDEXING=true` in the production environment and rebuild.

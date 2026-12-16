@@ -1,0 +1,13 @@
+.body {
+  display: grid;
+  gap: var(--space-5);
+  min-inline-size: 0;
+}
+
+.body > * {
+  min-inline-size: 0;
+}
+
+.verse {
+  padding-block: var(--space-3);
+}

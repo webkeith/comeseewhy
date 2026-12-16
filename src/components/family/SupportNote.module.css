@@ -1,0 +1,19 @@
+.note {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-4);
+  padding: var(--space-5);
+  border: 1px solid rgb(59 99 77 / 0.28);
+  border-radius: 10px;
+  background: var(--tint-sage);
+  scroll-margin-top: calc(var(--header-h) + var(--space-5));
+}
+
+.icon {
+  margin-block-start: 0.2rem;
+  color: var(--green-600);
+}
+
+.body {
+  min-inline-size: 0;
+}

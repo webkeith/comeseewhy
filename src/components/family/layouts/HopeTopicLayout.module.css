@@ -1,0 +1,178 @@
+.page {
+  --page-col: 43rem;
+  --page-wide: 64rem;
+  padding-block-end: clamp(4rem, 3rem + 4vw, 7rem);
+}
+
+.flow {
+  display: grid;
+}
+
+.flow > * {
+  inline-size: 100%;
+  max-inline-size: var(--page-wide);
+  margin-inline: auto;
+}
+
+.flow > * {
+  min-inline-size: 0;
+}
+
+.column {
+  inline-size: 100%;
+  max-inline-size: var(--page-col);
+}
+
+.gap {
+  margin-block-start: var(--space-5);
+}
+
+.jumps {
+  margin-block-start: var(--space-5);
+}
+
+.jumps ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-6);
+}
+
+.jumps a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-block-size: 44px;
+  font-weight: 600;
+  color: var(--navy-900);
+  text-decoration: underline;
+  text-decoration-color: var(--gold-500);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.3em;
+}
+
+.jumps svg {
+  color: var(--gold-700);
+  rotate: 90deg;
+}
+
+.photo {
+  position: relative;
+  inline-size: 100%;
+  max-inline-size: var(--page-wide);
+  aspect-ratio: 16 / 9;
+  margin-block-start: var(--space-7);
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--tint-sage);
+}
+
+.photo img {
+  object-fit: cover;
+}
+
+.section {
+  margin-block-start: clamp(3.5rem, 2.8rem + 3vw, 5.5rem);
+}
+
+.h2 {
+  margin-block-end: var(--space-4);
+  font-size: clamp(1.7rem, 1.4rem + 1.3vw, 2.4rem);
+  font-weight: 400;
+  line-height: 1.12;
+  scroll-margin-top: calc(var(--header-h) + var(--space-5));
+}
+
+.passages {
+  display: grid;
+  gap: var(--space-8);
+  inline-size: 100%;
+  margin-block-start: var(--space-7);
+}
+
+.h3 {
+  max-inline-size: 34ch;
+  margin-block-end: var(--space-4);
+  font-size: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
+  font-weight: 500;
+  line-height: 1.25;
+  scroll-margin-top: calc(var(--header-h) + var(--space-5));
+}
+
+.section[data-kind="prayer"] .column {
+  padding: clamp(1.75rem, 1.2rem + 2.5vw, 3rem);
+  border: 1px solid rgb(201 154 69 / 0.4);
+  border-radius: 8px;
+  background: var(--tint-cream);
+}
+
+.section[data-kind="prayer"] p:last-child {
+  font-family: var(--font-heading);
+  font-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.35rem);
+  line-height: 1.6;
+  color: var(--navy-900);
+}
+
+.section[data-kind="sources"] {
+  padding-block-start: var(--space-6);
+}
+
+.section[data-kind="sources"] .column {
+  padding-block-start: var(--space-6);
+  border-block-start: 1px solid var(--color-border);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.section[data-kind="sources"] .h2 {
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.more {
+  padding-block: clamp(3rem, 2.4rem + 3vw, 5rem);
+  border-block-start: 1px solid rgb(59 99 77 / 0.2);
+  background: var(--tint-sage);
+}
+
+.moreInner {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.moreInner > * {
+  inline-size: 100%;
+  max-inline-size: 64rem;
+  margin-inline: auto;
+}
+
+.more h2 {
+  font-size: clamp(1.6rem, 1.35rem + 1vw, 2.1rem);
+  font-weight: 400;
+}
+
+.all {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-block-size: 44px;
+  font-weight: 600;
+  color: var(--navy-900);
+  text-decoration-color: var(--gold-500);
+  text-underline-offset: 0.3em;
+}
+
+@media (min-width: 760px) {
+  .photo {
+    aspect-ratio: 21 / 8;
+  }
+}
+
+.flow > .column {
+  max-inline-size: var(--page-wide);
+}
+
+.flow > .column > * {
+  max-inline-size: var(--page-col);
+}

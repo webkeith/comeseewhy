@@ -4,6 +4,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { site } from "@/content/site";
 import "./globals.css";
+import { allowIndexing } from "@/lib/indexing";
 
 const fraunces = localFont({
   src: [
@@ -26,6 +27,7 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.comeseewhy.com"
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  robots: allowIndexing ? { index: true, follow: true } : { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false, noimageindex: true } },
   title: { default: site.title, template: "%s | Come See Why" },
   description: site.description,
   applicationName: site.name,

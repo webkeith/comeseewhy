@@ -1,0 +1,109 @@
+.rail {
+  min-inline-size: 0;
+}
+
+.desktop {
+  display: none;
+}
+
+.mobile {
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--tint-cream);
+}
+
+.mobile summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-block-size: 52px;
+  padding-inline: var(--space-4);
+  font-weight: 600;
+  color: var(--navy-900);
+  list-style: none;
+}
+
+.mobile summary::-webkit-details-marker {
+  display: none;
+}
+
+.mobile summary svg {
+  transition: rotate var(--dur-base) var(--ease-out);
+}
+
+.mobile[open] summary svg {
+  rotate: 180deg;
+}
+
+.mobile .list {
+  padding: 0 var(--space-4) var(--space-3);
+}
+
+.label {
+  margin-block-end: var(--space-3);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--navy-900);
+}
+
+.list {
+  display: grid;
+}
+
+.list a {
+  display: flex;
+  gap: 0.6rem;
+  align-items: baseline;
+  min-block-size: 40px;
+  padding-block: 0.5rem;
+  font-size: var(--text-sm);
+  line-height: 1.4;
+  color: var(--color-text-muted);
+  text-decoration: none;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.list a::before {
+  content: "";
+  flex: none;
+  inline-size: 7px;
+  block-size: 7px;
+  border: 1.5px solid var(--gold-500);
+  border-radius: 50%;
+  translate: 0 -0.05em;
+  transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+}
+
+.list a:hover {
+  color: var(--navy-900);
+}
+
+.list a[aria-current] {
+  color: var(--navy-900);
+  font-weight: 600;
+}
+
+.list a[aria-current]::before {
+  border-color: var(--green-600);
+  background: var(--green-600);
+}
+
+.number {
+  font-variant-numeric: tabular-nums;
+  color: var(--gold-700);
+}
+
+@media (min-width: 1000px) {
+  .mobile {
+    display: none;
+  }
+
+  .desktop {
+    display: block;
+    position: sticky;
+    inset-block-start: calc(var(--header-h) + var(--space-6));
+    max-block-size: calc(100dvh - var(--header-h) - var(--space-8));
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+}

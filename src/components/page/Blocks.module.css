@@ -53,7 +53,7 @@
 .list a,
 .table a,
 .quote a {
-  color: var(--color-accent-text);
+  color: var(--green-600);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
 }
@@ -247,8 +247,8 @@
 }
 
 .cards-icon .card:nth-child(4n + 4) .cardIcon {
-  background: var(--tint-blush);
-  color: var(--terracotta-700);
+  background: var(--tint-butter);
+  color: var(--gold-700);
 }
 
 .cards-icon {
@@ -347,7 +347,7 @@
 }
 
 .card[data-linked]:hover .cardLink {
-  color: var(--color-accent-text);
+  color: var(--green-600);
 }
 
 .cardText {
