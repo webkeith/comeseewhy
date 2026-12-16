@@ -1,0 +1,35 @@
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  padding: 0 1.1rem;
+  border: 1px solid rgb(59 99 77 / 0.3);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-support);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out);
+}
+
+.link:hover {
+  background: var(--color-support);
+  border-color: var(--color-support);
+  color: var(--white);
+}
+
+@media (forced-colors: active) {
+  .link {
+    border-color: LinkText;
+  }
+}

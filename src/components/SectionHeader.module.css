@@ -1,0 +1,42 @@
+.header {
+  display: grid;
+  gap: var(--space-5);
+  margin-block-end: clamp(2.25rem, 5vw, 3.5rem);
+}
+
+.text {
+  max-inline-size: 44rem;
+}
+
+.title {
+  margin-block-start: var(--space-4);
+  font-size: var(--text-h2);
+}
+
+.intro {
+  display: grid;
+  gap: var(--space-4);
+  margin-block-start: var(--space-5);
+  max-inline-size: var(--measure);
+  font-size: var(--text-md);
+  color: var(--color-text-muted);
+}
+
+.inverse .title {
+  color: var(--color-on-inverse);
+}
+
+.inverse .intro {
+  color: var(--color-on-inverse-muted);
+}
+
+.inverse :global(.eyebrow) {
+  color: var(--color-highlight-on-inverse);
+}
+
+@media (min-width: 900px) {
+  .split {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+  }
+}

@@ -1,0 +1,137 @@
+.wrap {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.label {
+  font-size: var(--text-h3);
+  font-weight: 500;
+}
+
+.list {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.item {
+  --tone: var(--green-600);
+  --tone-soft: var(--green-50);
+}
+
+.item[data-tone="navy"] {
+  --tone: var(--navy-900);
+  --tone-soft: #e6e9ef;
+}
+
+.item[data-tone="terracotta"] {
+  --tone: var(--terracotta-700);
+  --tone-soft: #f6e5da;
+}
+
+.item[data-tone="gold"] {
+  --tone: var(--gold-700);
+  --tone-soft: #f5ead2;
+}
+
+.link {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas:
+    "icon cue"
+    "icon action";
+  column-gap: var(--space-4);
+  row-gap: var(--space-1);
+  align-items: center;
+  block-size: 100%;
+  min-block-size: 88px;
+  padding: var(--space-4) var(--space-5) var(--space-4) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: rgb(255 255 255 / 0.92);
+  box-shadow: var(--shadow-1);
+  text-decoration: none;
+  transition:
+    box-shadow var(--dur-base) var(--ease-out),
+    border-color var(--dur-base) var(--ease-out),
+    translate var(--dur-base) var(--ease-out);
+}
+
+.link:hover {
+  border-color: color-mix(in srgb, var(--tone) 40%, transparent);
+  box-shadow: var(--shadow-2);
+  translate: 0 -2px;
+}
+
+.link:active {
+  translate: 0 0;
+}
+
+.icon {
+  grid-area: icon;
+  display: grid;
+  place-items: center;
+  inline-size: 48px;
+  block-size: 48px;
+  border-radius: 14px;
+  background: var(--tone-soft);
+  color: var(--tone);
+}
+
+.cue {
+  grid-area: cue;
+  align-self: end;
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--color-heading);
+}
+
+.action {
+  grid-area: action;
+  align-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--tone);
+}
+
+.action svg {
+  transition: translate var(--dur-base) var(--ease-out);
+}
+
+.link:hover .action svg {
+  translate: 3px 0;
+}
+
+@media (min-width: 640px) {
+  .list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1080px) {
+  .list {
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+
+  .link {
+    min-block-size: 84px;
+    padding-block: var(--space-3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link:hover {
+    translate: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .link {
+    border-color: CanvasText;
+  }
+}

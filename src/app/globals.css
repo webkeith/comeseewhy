@@ -1,0 +1,269 @@
+@layer reset, tokens, base, utilities;
+
+@layer tokens {
+  :root {
+    --ivory: #f7f2e8;
+    --ivory-deep: #efe6d4;
+    --white: #ffffff;
+    --navy-900: #142238;
+    --navy-700: #1f3150;
+    --charcoal: #25282a;
+    --slate: #4f5458;
+    --green-600: #3b634d;
+    --green-50: #edf0ea;
+    --terracotta-500: #ad572b;
+    --terracotta-700: #9a4a22;
+    --gold-500: #c99a45;
+    --gold-300: #e0b866;
+    --gold-700: #8a6421;
+    --sand: #f3e4cb;
+
+    --color-background: var(--ivory);
+    --color-surface: var(--white);
+    --color-surface-sage: var(--green-50);
+    --color-surface-sand: var(--sand);
+    --color-surface-inverse: var(--navy-900);
+    --color-primary: var(--navy-900);
+    --color-primary-hover: var(--navy-700);
+    --color-on-primary: var(--white);
+    --color-heading: var(--navy-900);
+    --color-text: var(--charcoal);
+    --color-text-muted: var(--slate);
+    --color-accent: var(--terracotta-500);
+    --color-accent-text: var(--terracotta-700);
+    --color-support: var(--green-600);
+    --color-highlight: var(--gold-500);
+    --color-on-inverse: var(--ivory);
+    --color-on-inverse-muted: rgb(247 242 232 / 0.84);
+    --color-highlight-on-inverse: var(--gold-300);
+    --color-border: rgb(20 34 56 / 0.12);
+    --color-border-strong: rgb(20 34 56 / 0.26);
+    --color-focus: #1d5fd1;
+
+    --font-heading: var(--font-fraunces), "Iowan Old Style", Georgia, serif;
+    --font-body: var(--font-work-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
+
+    --text-xs: 0.8125rem;
+    --text-sm: 0.9375rem;
+    --text-base: 1rem;
+    --text-md: 1.0625rem;
+    --text-lg: clamp(1.125rem, 1.05rem + 0.35vw, 1.3rem);
+    --text-h3: clamp(1.25rem, 1.15rem + 0.45vw, 1.5rem);
+    --text-h2: clamp(2rem, 1.55rem + 2.1vw, 3.3rem);
+    --text-display: clamp(2.75rem, 1.9rem + 4vw, 4.75rem);
+
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.5rem;
+    --space-6: 2rem;
+    --space-7: 3rem;
+    --space-8: 4rem;
+    --section-y: clamp(4.5rem, 3rem + 6vw, 8rem);
+
+    --container: 1200px;
+    --gutter: clamp(1.25rem, 0.8rem + 2.2vw, 2.5rem);
+    --measure: 68ch;
+
+    --radius-sm: 10px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --radius-pill: 999px;
+
+    --shadow-1: 0 1px 2px rgb(20 34 56 / 0.06), 0 2px 8px -2px rgb(20 34 56 / 0.06);
+    --shadow-2: 0 2px 4px rgb(20 34 56 / 0.05), 0 18px 40px -18px rgb(20 34 56 / 0.28);
+
+    --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+    --dur-fast: 160ms;
+    --dur-base: 240ms;
+
+    --header-h: 72px;
+    --z-header: 40;
+  }
+}
+
+@layer reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  body,
+  h1,
+  h2,
+  h3,
+  h4,
+  p,
+  figure,
+  ul,
+  ol {
+    margin: 0;
+  }
+
+  ul,
+  ol {
+    padding: 0;
+    list-style: none;
+  }
+
+  img,
+  svg {
+    display: block;
+    max-width: 100%;
+  }
+
+  button {
+    font: inherit;
+    color: inherit;
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: calc(var(--header-h) + var(--space-4));
+    color-scheme: light;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    min-height: 100dvh;
+    background: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: var(--text-md);
+    line-height: 1.65;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    color: var(--color-heading);
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+    font-variation-settings: "SOFT" 50;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  a,
+  button,
+  summary {
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background: var(--gold-300);
+    color: var(--navy-900);
+  }
+}
+
+@layer utilities {
+  .container {
+    width: 100%;
+    max-width: calc(var(--container) + var(--gutter) * 2);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    font-family: var(--font-body);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-accent-text);
+  }
+
+  .eyebrow::before {
+    content: "";
+    inline-size: 1.75rem;
+    block-size: 1px;
+    background: currentColor;
+  }
+
+  .visually-hidden {
+    position: absolute !important;
+    inline-size: 1px;
+    block-size: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .skip-link {
+    position: absolute;
+    inset-inline-start: var(--space-4);
+    inset-block-start: -100px;
+    z-index: 100;
+    padding: var(--space-3) var(--space-5);
+    border-radius: var(--radius-pill);
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .skip-link:focus {
+    inset-block-start: var(--space-4);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports ((animation-timeline: view()) and (animation-range: entry)) {
+      @keyframes reveal-up {
+        from {
+          opacity: 0;
+          translate: 0 16px;
+        }
+      }
+
+      .reveal {
+        animation: reveal-up auto var(--ease-out) backwards;
+        animation-timeline: view();
+        animation-range: entry 0% entry 40%;
+      }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
