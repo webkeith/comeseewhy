@@ -164,7 +164,7 @@ The build is set to noindex until launch: every page sends `<meta name="robots" 
 | File | Purpose |
 |---|---|
 | `ManuscriptHero.tsx` | Layout, scroll-driven zoom, page turning (click a page, or the keyboard-only Previous / Next passage buttons), mobile passage and card deck, and the CSS book used as the fallback and click target |
-| `ManuscriptHero.module.css` | Midnight navy ground, oak table, glow, glass controls, motion |
+| `ManuscriptHero.module.css` | Navy radial backdrop, text scrim, fallback CSS table and beam, cards, motion |
 | `manuscriptContent.ts` | All copy and data: headline, nine spreads (five books, four themes), insights, cross-references, optional audio and intro video |
 | `manuscriptFonts.ts` | Self-hosted Cormorant Garamond and Plus Jakarta Sans (hero only) |
 | `scene/createManuscriptScene.ts` | Three.js renderer, camera, render loop, page-texture cache, `show` / `turn` / `setZoom` / `dispose` |
@@ -175,11 +175,14 @@ The build is set to noindex until launch: every page sends `<meta name="robots" 
 | `scene/turningPage.ts` | The 48×48 page that bends through a turn |
 | `scene/pageBlocks.ts` | `PageBlock_Left` / `PageBlock_Right`, deckled and stained |
 | `scene/leatherCover.ts` | `CoverGroup`: boards and spine |
-| `scene/tableShadowCatcher.ts` | Transparent plane that drops the book's shadow onto the CSS oak table |
-| `scene/dustMotes.ts` | Additive gold dust points |
-| `scene/manuscriptLighting.ts` | Golden key light with soft shadows, navy hemisphere fill, reading bounce |
+| `scene/oakTabletop.ts` | `OakTabletop`: wide plane with the horizontal oak plank texture, receives the book's shadow |
+| `scene/lightBeams.ts` | Three additive light-beam planes along the key light |
+| `scene/dustMotes.ts` | Additive gold dust points drifting inside the beam |
+| `scene/manuscriptLighting.ts` | Golden key light from the upper left with soft shadows, navy hemisphere fill, reading bounce |
 
 On screens 992px and wider the hero pins under the header for about 80vh of scrolling while the camera moves in on the book; on smaller screens the book zooms as it passes through the viewport. With reduced motion there is no pin and no zoom.
+
+The environment is layered bottom to top: the CSS navy radial backdrop, the transparent WebGL canvas (oak tabletop, book, light beams, dust) spanning the full hero, a left-side scrim for text contrast, then the HTML content. `scene/tableShadowCatcher.ts` is no longer used and can be deleted.
 
 Textures live in `public/textures/manuscript/`. `page-left.webp` and `page-right.webp` are the supplied parchment pages with the generated placeholder text removed and the white surround cut to transparency, so the deckled outline is real. To swap in new art, replace a file and keep its name. Without WebGL, or with Save-Data on, the CSS book shows instead.
 

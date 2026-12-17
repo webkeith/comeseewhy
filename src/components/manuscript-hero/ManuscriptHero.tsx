@@ -230,6 +230,7 @@ export function ManuscriptHero() {
       await document.fonts.load(`500 46px ${serif}`).catch(() => undefined);
       if (cancelled) return;
       scene = await createManuscriptScene(host, {
+        anchor: stageRef.current ?? host,
         serif: `${serif}, Georgia, serif`,
         reducedMotion: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
         onReady: () => !cancelled && setWebgl(true),
@@ -297,6 +298,23 @@ export function ManuscriptHero() {
     };
   }, [webgl]);
 
+  useEffect(() => {
+    const pin = pinRef.current;
+    const stage = stageRef.current;
+    if (!pin || !stage) return;
+    const place = () => {
+      const pinRect = pin.getBoundingClientRect();
+      const rect = stage.getBoundingClientRect();
+      pin.style.setProperty("--band-top", `${Math.round(rect.top - pinRect.top - rect.height * 0.3)}px`);
+      pin.style.setProperty("--band-height", `${Math.round(rect.height * 1.7)}px`);
+    };
+    const observer = new ResizeObserver(place);
+    observer.observe(pin);
+    observer.observe(stage);
+    place();
+    return () => observer.disconnect();
+  }, []);
+
   const startExploring = () => {
     if (window.matchMedia("(min-width: 992px)").matches) return next();
     const deck = document.getElementById(`${uid}-deck`);
@@ -309,12 +327,14 @@ export function ManuscriptHero() {
 
   return (
     <section ref={sectionRef} className={`${styles.hero} ${cormorant.variable} ${jakarta.variable}`} aria-labelledby={`${uid}-title`}>
-      <div ref={pinRef} className={styles.pin}>
+      <div ref={pinRef} className={styles.pin} data-webgl={webgl ? "" : undefined}>
         <div className={styles.backdrop} aria-hidden="true">
           <span className={styles.beam} />
           <span className={styles.table} />
           <span className={styles.glow} />
         </div>
+        <div ref={canvasRef} className={styles.canvas} data-ready={webgl ? "" : undefined} aria-hidden="true" />
+        <div className={styles.scrim} aria-hidden="true" />
 
         <div className={styles.inner}>
           <div className={styles.copy}>
@@ -339,7 +359,6 @@ export function ManuscriptHero() {
           <div className={styles.explorer}>
             <div ref={stageRef} className={styles.stage} data-webgl={webgl ? "" : undefined}>
               <div className={styles.zoomer}>
-                <div ref={canvasRef} className={styles.canvas} aria-hidden="true" />
                 <div className={styles.scene}>
                   <div className={styles.book} role="group" aria-label={`${current.reference}, ${manuscript.translation}`}>
                     <span className={styles.cover} aria-hidden="true" />

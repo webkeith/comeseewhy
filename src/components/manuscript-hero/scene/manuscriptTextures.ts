@@ -4,6 +4,7 @@ const BASE = "/textures/manuscript/";
 
 export type ManuscriptTextures = {
   leather: Texture;
+  oak: Texture;
   pageEdge: Texture;
   dust: Texture;
   pageLeft: HTMLImageElement;
@@ -46,14 +47,15 @@ function dustSprite(): CanvasTexture {
 
 export async function loadManuscriptTextures(anisotropy: number): Promise<ManuscriptTextures> {
   const loader = new TextureLoader();
-  const [leather, pageEdge, pageLeft, pageRight] = await Promise.all([
+  const [leather, oak, pageEdge, pageLeft, pageRight] = await Promise.all([
     loader.loadAsync(`${BASE}leather-cover.webp`),
+    loader.loadAsync(`${BASE}oak-table.webp`),
     loader.loadAsync(`${BASE}page-block-edge.webp`),
     loadImage(`${BASE}page-left.webp`),
     loadImage(`${BASE}page-right.webp`),
   ]);
 
-  for (const texture of [leather, pageEdge]) {
+  for (const texture of [leather, oak, pageEdge]) {
     texture.wrapS = texture.wrapT = RepeatWrapping;
     prepareAlbedo(texture, anisotropy);
   }
@@ -62,12 +64,14 @@ export async function loadManuscriptTextures(anisotropy: number): Promise<Manusc
 
   return {
     leather,
+    oak,
     pageEdge,
     dust,
     pageLeft,
     pageRight,
     dispose() {
       leather.dispose();
+      oak.dispose();
       pageEdge.dispose();
       dust.dispose();
     },

@@ -1,4 +1,6 @@
-import { DirectionalLight, Group, HemisphereLight, SpotLight } from "three";
+import { DirectionalLight, Group, HemisphereLight, SpotLight, Vector3 } from "three";
+
+export const KEY_LIGHT = { origin: new Vector3(-3.5, 3.1, -0.5), target: new Vector3(0.15, 0, 0.15) };
 
 export function createManuscriptLighting(shadowSize: number) {
   const group = new Group();
@@ -7,21 +9,21 @@ export function createManuscriptLighting(shadowSize: number) {
   const fill = new HemisphereLight("#1c3352", "#0e1b2b", 3.2);
   fill.name = "NavyHemisphereFill";
 
-  const key = new SpotLight("#ffe0a3", 24, 11, 0.62, 0.9, 1.5);
+  const key = new SpotLight("#ffe0a3", 34, 13, 0.66, 0.85, 1.5);
   key.name = "GoldenKeyLight";
-  key.position.set(1.7, 2.9, -1.5);
-  key.target.position.set(0, 0, 0.1);
+  key.position.copy(KEY_LIGHT.origin);
+  key.target.position.copy(KEY_LIGHT.target);
   key.castShadow = true;
   key.shadow.mapSize.set(shadowSize, shadowSize);
-  key.shadow.camera.near = 1.2;
-  key.shadow.camera.far = 7;
+  key.shadow.camera.near = 1.4;
+  key.shadow.camera.far = 9;
   key.shadow.bias = -0.0005;
   key.shadow.normalBias = 0.014;
   key.shadow.radius = 6;
 
-  const read = new DirectionalLight("#ffe9c4", 0.7);
+  const read = new DirectionalLight("#ffe9c4", 0.6);
   read.name = "ReadingBounce";
-  read.position.set(-0.6, 2.4, 2.2);
+  read.position.set(0.5, 2.4, 2.2);
 
   group.add(fill, key, key.target, read);
 

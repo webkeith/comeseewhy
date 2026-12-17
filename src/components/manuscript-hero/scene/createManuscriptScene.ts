@@ -1,14 +1,15 @@
-import { ACESFilmicToneMapping, Group, PCFShadowMap, PerspectiveCamera, SRGBColorSpace, Scene, WebGLRenderer, type CanvasTexture } from "three";
+import { ACESFilmicToneMapping, Group, PCFShadowMap, PerspectiveCamera, SRGBColorSpace, Scene, Vector3, WebGLRenderer, type CanvasTexture } from "three";
 import type { Spread } from "../manuscriptContent";
 import { createActivePages } from "./activePages";
 import { PAGE } from "./bookShape";
 import { createDustMotes } from "./dustMotes";
 import { createLeatherCover } from "./leatherCover";
-import { createManuscriptLighting } from "./manuscriptLighting";
+import { createLightBeams } from "./lightBeams";
+import { KEY_LIGHT, createManuscriptLighting } from "./manuscriptLighting";
 import { loadManuscriptTextures } from "./manuscriptTextures";
 import { createPageBlocks } from "./pageBlocks";
 import { createPageTexture } from "./pageCanvasTexture";
-import { createTableShadowCatcher } from "./tableShadowCatcher";
+import { createOakTabletop } from "./oakTabletop";
 import { createTurningPage } from "./turningPage";
 
 export type ManuscriptScene = {
@@ -18,7 +19,7 @@ export type ManuscriptScene = {
   dispose: () => void;
 };
 
-type Options = { serif: string; reducedMotion: boolean; onReady: () => void; onFailure: () => void };
+type Options = { anchor: HTMLElement; serif: string; reducedMotion: boolean; onReady: () => void; onFailure: () => void };
 
 const CACHE_LIMIT = 4;
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
@@ -59,11 +60,12 @@ export async function createManuscriptScene(container: HTMLElement, options: Opt
   const blocks = createPageBlocks(textures.pageEdge);
   const pages = createActivePages();
   const turning = createTurningPage();
-  const table = createTableShadowCatcher();
-  const dust = createDustMotes(textures.dust);
+  const table = createOakTabletop(textures.oak);
+  const beams = createLightBeams(KEY_LIGHT.origin, KEY_LIGHT.target, new Vector3(0, 0.6, 0.8));
+  const dust = createDustMotes(textures.dust, KEY_LIGHT.origin, KEY_LIGHT.target);
   const lighting = createManuscriptLighting(1024);
   book.add(cover.group, blocks.group, pages.left, pages.right, turning.group);
-  scene.add(book, table.mesh, dust.points, lighting.group);
+  scene.add(table.mesh, book, beams.group, dust.points, lighting.group);
 
   const cache = new Map<string, { left: CanvasTexture; right: CanvasTexture }>();
   const texturesFor = (spread: Spread) => {
@@ -121,7 +123,7 @@ export async function createManuscriptScene(container: HTMLElement, options: Opt
 
   let zoom = 0;
   const frameCamera = () => {
-    const stage = container.parentElement ?? container;
+    const stage = options.anchor;
     const stageRect = stage.getBoundingClientRect();
     const rect = container.getBoundingClientRect();
     if (!rect.width || !stageRect.width) return;
@@ -130,11 +132,11 @@ export async function createManuscriptScene(container: HTMLElement, options: Opt
     const scale = 1 + zoom * 0.24;
     const distance = Math.max(span / 2 / (Math.tan((camera.fov * Math.PI) / 360) * camera.aspect), 2.6) / scale;
     const offsetX = ((stageRect.left + stageRect.width / 2 - (rect.left + rect.width / 2)) / stageRect.width) * worldPerStage;
-    const offsetZ = ((stageRect.top + stageRect.height / 2 - (rect.top + rect.height / 2)) / stageRect.width) * worldPerStage * 1.25;
+    const offsetZ = (((stageRect.top + stageRect.height / 2 - (rect.top + rect.height / 2)) / stageRect.width) * worldPerStage) / 0.64;
     const nudge = stageRect.width / stageRect.height > 1.42 ? 0.08 : 0;
     const x = (nudge - offsetX) / scale - zoom * 0.03;
     const z = 0.06 - offsetZ / scale;
-    const lift = 0.76 + zoom * 0.07;
+    const lift = 0.6 + zoom * 0.12;
     const reach = Math.sqrt(Math.max(0.05, 1 - lift * lift));
     camera.position.set(x, distance * lift, z + distance * reach);
     camera.lookAt(x, 0.05, z);
@@ -156,6 +158,7 @@ export async function createManuscriptScene(container: HTMLElement, options: Opt
   container.appendChild(renderer.domElement);
   const resizeObserver = new ResizeObserver(resize);
   resizeObserver.observe(container);
+  resizeObserver.observe(options.anchor);
   const viewObserver = new IntersectionObserver(([entry]) => {
     inView = entry.isIntersecting;
     if (inView) request();
@@ -232,6 +235,7 @@ export async function createManuscriptScene(container: HTMLElement, options: Opt
       pages.dispose();
       turning.dispose();
       table.dispose();
+      beams.dispose();
       dust.dispose();
       lighting.dispose();
       textures.dispose();
