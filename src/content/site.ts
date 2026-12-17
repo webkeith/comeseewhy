@@ -155,6 +155,8 @@ export const hope = {
   ] satisfies Link[],
 };
 
+export const subpageHero = { verse: { text: "Come and see", reference: "John 1:39" } };
+
 export type TruthCard = { title: string; body: string; href: string; image: ImageAsset };
 
 const truthImage = (file: string): ImageAsset => ({ src: `${CDN}/${file}`, alt: "", width: 800, height: 600 });

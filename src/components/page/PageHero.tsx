@@ -4,7 +4,10 @@ import { familyLabel } from "@/lib/pages";
 import { sanitizeInline } from "@/lib/sanitize";
 import { Button } from "../Button";
 import { SmartLink } from "../SmartLink";
+import { WoodHero } from "./WoodHero";
 import styles from "./PageHero.module.css";
+
+const woodPaths = /^\/(learn|hope|gospel)(\/|$)/;
 
 function crumbsFor(page: CrawledPage): LinkItem[] {
   const parent = familyLabel[page.family];
@@ -17,6 +20,7 @@ function crumbsFor(page: CrawledPage): LinkItem[] {
 export function PageHero({ page }: { page: CrawledPage }) {
   const { hero } = page;
   const crumbs = crumbsFor(page);
+  if (woodPaths.test(page.path)) return <WoodHero crumbs={crumbs} hero={hero} />;
 
   return (
     <header className={styles.hero} data-family={page.family} data-has-image={hero.image ? "" : undefined}>

@@ -89,7 +89,8 @@ const weatheredSteelTexture = () => {
   return texture;
 };
 
-export function createOilLamp() {
+export function createOilLamp(options: { metalColor?: string; glowSize?: number; glowOpacity?: number } = {}) {
+  const glowOpacity = options.glowOpacity ?? 1;
   const group = new Group();
   group.name = "OilLamp";
   const geometries: BufferGeometry[] = [];
@@ -99,7 +100,7 @@ export function createOilLamp() {
   };
 
   const steelMap = weatheredSteelTexture();
-  const steel = new MeshStandardMaterial({ map: steelMap, color: "#6f695f", roughness: 0.9, metalness: 0.3, emissive: "#4a2408", emissiveIntensity: 0 });
+  const steel = new MeshStandardMaterial({ map: steelMap, color: options.metalColor ?? "#6f695f", roughness: 0.9, metalness: 0.3, emissive: "#4a2408", emissiveIntensity: 0 });
   const wire = new MeshStandardMaterial({ color: "#4a3b2a", roughness: 0.8, metalness: 0.4, emissive: "#4a2408", emissiveIntensity: 0 });
   const brass = new MeshStandardMaterial({ color: "#7d6836", roughness: 0.5, metalness: 0.6 });
   const soot = new MeshBasicMaterial({ color: "#0d0b08" });
@@ -342,7 +343,7 @@ export function createOilLamp() {
   const glow = new Sprite(glowMaterial);
   glow.name = "Lantern_Glow";
   glow.position.y = LAMP.flameHeight + 0.06;
-  glow.scale.set(1.1, 1.1, 1);
+  glow.scale.setScalar(options.glowSize ?? 1.1);
   glow.renderOrder = 4;
 
   const light = new PointLight("#ffb261", LAMP.lightIntensity, 7, 1.7);
@@ -362,7 +363,7 @@ export function createOilLamp() {
       flameMaterial.opacity = level;
       flame.visible = level > 0.01;
       flame.scale.set(0.07 * (0.9 + 0.1 * flicker), 0.13 * (0.55 + 0.45 * level) * flicker, 1);
-      glowMaterial.opacity = level * (0.85 + 0.15 * flicker);
+      glowMaterial.opacity = glowOpacity * level * (0.85 + 0.15 * flicker);
       glow.visible = level > 0.01;
       glass.emissiveIntensity = 0.28 * lit;
       steel.emissiveIntensity = 0.12 * lit;

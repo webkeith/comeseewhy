@@ -7,7 +7,7 @@ import { SmartLink } from "../../SmartLink";
 import { ContentsRail } from "../ContentsRail";
 import { IndexRows } from "../IndexRows";
 import { JsonLd } from "../JsonLd";
-import { PageIntro } from "../PageIntro";
+import { WoodHero } from "../../page/WoodHero";
 import { Prose } from "../Prose";
 import styles from "./LearnArticleLayout.module.css";
 
@@ -30,7 +30,7 @@ export function LearnArticleLayout({ page }: { page: CrawledPage }) {
       <JsonLd data={breadcrumbLd(page, crumbs)} />
 
       <article>
-        <PageIntro crumbs={crumbs} hero={page.hero} />
+        <WoodHero crumbs={crumbs} hero={page.hero} />
 
         <div className={`container ${styles.grid}`}>
           {rail.length > 2 && <ContentsRail items={rail} label="On this page" />}

@@ -125,3 +125,26 @@ The environment is layered bottom to top: a dark CSS wood backdrop (also the mob
 Textures live in `public/textures/manuscript/`. `page-left.webp` and `page-right.webp` are the supplied parchment pages with the generated placeholder text removed and the white surround cut to transparency, so the deckled outline is real. To swap in new art, replace a file and keep its name. While the scene loads only the wood and the copy show, then the canvas fades in and the light warms up. The CSS book appears only if WebGL fails or Save-Data is on. The lamp beside the book is a toggle button ("Lamp") positioned over the 3D lamp: on adds the flame light, off dims the scene but keeps the pages readable.
 
 The hero's headline, intro, questions, body, buttons and closing line come from `hero` in `src/content/site.ts`, which matches the live homepage. To add recorded audio for a passage, set `audio: "/audio/john-1.mp3"` on that spread in `manuscriptContent.ts`; without it the browser's built-in speech reads the passage. Scripture text is King James Version, typed from memory: check it against a printed or licensed KJV before launch.
+
+## Learn, Hope and Gospel page hero (wood wall, Three.js)
+
+Every route under `/learn`, `/hope` and `/gospel` uses `src/components/page/WoodHero.tsx` (server: breadcrumb, title, lead, buttons, the "Come and see · John 1:39" line from `subpageHero.verse`) with `src/components/wood-hero/WoodHeroStage.tsx` (client) for the scene. The scene is built from the supplied assets and loads lazily; while it loads the hero is plain dark, then the canvas fades in.
+
+| File | Role |
+|---|---|
+| `wood-hero/WoodHeroStage.tsx` | Lazy loader, anchor box the camera frames to, "Lamp" toggle button, fallback switch |
+| `scene/createWoodHeroScene.ts` | Renderer, camera framed to the anchor, pointer parallax, loop, dispose |
+| `scene/woodHeroTextures.ts` | Loads wall, frame, shelf and the page's picture |
+| `scene/timberWall.ts` | `TimberWall`: tiled `public/textures/timber-wall.webp` with a relief map |
+| `scene/carvedFrame.ts` | `CarvedFrame`: `frame.webp` on a displaced, cut-out plane (relief from `frame-relief.webp`) over an oak body that casts the shadow |
+| `scene/framedPicture.ts` | `FramedPicture`: the page's hero image, cover-cropped to the opening |
+| `scene/mantleShelf.ts` | `MantleShelf`: box textured from `shelf.webp` |
+| `scene/lanternLighting.ts` | The only light: a warm shadow-casting point light at the lantern, plus a faint night ambient. The picture keeps a low self-glow so it stays visible with the lamp off |
+| `scene/wallDust.ts` | `WallDust`: motes drifting in the lamplight |
+| reused from `manuscript-hero/scene/` | `oilLamp.ts` (the lantern; clicking it dims the light to 30% and back, it never goes fully dark here) |
+
+Without WebGL, with Save-Data on, or if the scene fails, the hero shows the same composition from the image files (`GildedFrame.tsx`, `shelf.webp`, `hurricane-lantern.webp`).
+
+## Navigation scroll
+
+`<html>` carries `data-scroll-behavior="smooth"`. The site sets `scroll-behavior: smooth` in CSS, and without that attribute Next.js animates the scroll back to the top on every route change, so a new page first appeared at the previous page's scroll position.

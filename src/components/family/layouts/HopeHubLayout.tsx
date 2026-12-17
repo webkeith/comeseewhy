@@ -3,7 +3,7 @@ import type { Block, CrawledPage } from "@/lib/pages";
 import { slug } from "@/lib/structure";
 import { breadcrumbLd, hasLd } from "@/lib/structuredData";
 import { JsonLd } from "../JsonLd";
-import { PageIntro } from "../PageIntro";
+import { WoodHero } from "../../page/WoodHero";
 import { Prose } from "../Prose";
 import { SectionBody } from "../SectionBody";
 import { SplitSection } from "../SplitSection";
@@ -21,7 +21,7 @@ export function HopeHubLayout({ page }: { page: CrawledPage }) {
   return (
     <>
       {!hasLd(page, "BreadcrumbList") && <JsonLd data={breadcrumbLd(page, crumbs)} />}
-      <PageIntro crumbs={crumbs} hero={page.hero} />
+      <WoodHero crumbs={crumbs} hero={page.hero} />
 
       {page.sections.map((section, i) => {
         const heading = headingOf(section.blocks);

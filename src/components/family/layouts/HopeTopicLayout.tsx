@@ -1,5 +1,4 @@
 import { ArrowRight } from "lucide-react";
-import Image from "next/image";
 import { crumbsFor } from "@/lib/crumbs";
 import type { Block, CrawledPage } from "@/lib/pages";
 import { answerText, groupBy, type Group } from "@/lib/structure";
@@ -7,7 +6,7 @@ import { articleLd, breadcrumbLd, faqLd } from "@/lib/structuredData";
 import { SmartLink } from "../../SmartLink";
 import { IndexRows } from "../IndexRows";
 import { JsonLd } from "../JsonLd";
-import { PageIntro } from "../PageIntro";
+import { WoodHero } from "../../page/WoodHero";
 import { Prose } from "../Prose";
 import { QuestionList } from "../QuestionList";
 import { ScriptureSpread, splitVerse } from "../ScriptureSpread";
@@ -53,7 +52,7 @@ export function HopeTopicLayout({ page, related }: { page: CrawledPage; related:
       {questions.length > 0 && <JsonLd data={faqLd(questions)} />}
 
       <article className={styles.page}>
-        <PageIntro crumbs={crumbs} hero={page.hero} width="reading" />
+        <WoodHero crumbs={crumbs} hero={page.hero} />
 
         <div className={`container ${styles.flow}`}>
           <div className={styles.column}>
@@ -80,12 +79,6 @@ export function HopeTopicLayout({ page, related }: { page: CrawledPage; related:
               </nav>
             )}
           </div>
-
-          {page.hero.image && (
-            <figure className={styles.photo}>
-              <Image src={page.hero.image.src} alt={page.hero.image.alt} fill sizes="(min-width: 1100px) 1024px, 92vw" priority />
-            </figure>
-          )}
 
           {groups.map((group) => (
             <HopeSection key={group.id} group={group} />

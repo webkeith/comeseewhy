@@ -6,7 +6,7 @@ import { ContentsRail } from "../ContentsRail";
 import { Html } from "../Html";
 import { JsonLd } from "../JsonLd";
 import { NextStep } from "../NextStep";
-import { PageIntro } from "../PageIntro";
+import { WoodHero } from "../../page/WoodHero";
 import { Prose } from "../Prose";
 import { ScriptureSpread } from "../ScriptureSpread";
 import { SectionBody } from "../SectionBody";
@@ -79,7 +79,7 @@ export function GospelLayout({ page }: { page: CrawledPage }) {
   return (
     <>
       {!hasLd(page, "BreadcrumbList") && <JsonLd data={breadcrumbLd(page, crumbs)} />}
-      <PageIntro crumbs={crumbs} hero={page.hero} />
+      <WoodHero crumbs={crumbs} hero={page.hero} />
 
       <div className={`container ${styles.grid}`} id="gospel-explained">
         <ContentsRail items={rail} label="The Gospel, step by step" />
