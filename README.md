@@ -156,3 +156,31 @@ Shared pieces: `PageIntro`, `Prose`, `ContentsRail`, `ScriptureSpread`, `Support
 ## Search indexing (off by default)
 
 The build is set to noindex until launch: every page sends `<meta name="robots" content="noindex, nofollow">` and an `X-Robots-Tag: noindex, nofollow` header, `robots.txt` disallows all crawlers, and `sitemap.xml` is empty. To allow indexing at launch, set `NEXT_PUBLIC_ALLOW_INDEXING=true` in the production environment and rebuild.
+
+## Homepage hero: interactive manuscript
+
+`src/components/manuscript-hero/` is the current homepage hero (rendered from `src/app/page.tsx`). The earlier lens hero is still in `src/components/Hero.tsx` and `book-hero/`, unused.
+
+| File | Purpose |
+|---|---|
+| `ManuscriptHero.tsx` | Layout, scroll-driven zoom, page turning (click a page, or the keyboard-only Previous / Next passage buttons), mobile passage and card deck, and the CSS book used as the fallback and click target |
+| `ManuscriptHero.module.css` | Midnight navy ground, oak table, glow, glass controls, motion |
+| `manuscriptContent.ts` | All copy and data: headline, nine spreads (five books, four themes), insights, cross-references, optional audio and intro video |
+| `manuscriptFonts.ts` | Self-hosted Cormorant Garamond and Plus Jakarta Sans (hero only) |
+| `scene/createManuscriptScene.ts` | Three.js renderer, camera, render loop, page-texture cache, `show` / `turn` / `setZoom` / `dispose` |
+| `scene/manuscriptTextures.ts` | Loads the leather, page-edge and parchment images; sRGB and anisotropy; dust sprite |
+| `scene/pageCanvasTexture.ts` | Draws the real passage onto the aged parchment for each page |
+| `scene/bookShape.ts` | Shared dimensions, spine arch, parchment ripple, hash noise |
+| `scene/activePages.ts` | `ActivePage_Left` / `ActivePage_Right`, 48×48 curved sheets |
+| `scene/turningPage.ts` | The 48×48 page that bends through a turn |
+| `scene/pageBlocks.ts` | `PageBlock_Left` / `PageBlock_Right`, deckled and stained |
+| `scene/leatherCover.ts` | `CoverGroup`: boards and spine |
+| `scene/tableShadowCatcher.ts` | Transparent plane that drops the book's shadow onto the CSS oak table |
+| `scene/dustMotes.ts` | Additive gold dust points |
+| `scene/manuscriptLighting.ts` | Golden key light with soft shadows, navy hemisphere fill, reading bounce |
+
+On screens 992px and wider the hero pins under the header for about 80vh of scrolling while the camera moves in on the book; on smaller screens the book zooms as it passes through the viewport. With reduced motion there is no pin and no zoom.
+
+Textures live in `public/textures/manuscript/`. `page-left.webp` and `page-right.webp` are the supplied parchment pages with the generated placeholder text removed and the white surround cut to transparency, so the deckled outline is real. To swap in new art, replace a file and keep its name. Without WebGL, or with Save-Data on, the CSS book shows instead.
+
+To add recorded audio for a passage, set `audio: "/audio/john-1.mp3"` on that spread; without it the browser's built-in speech reads the passage. The "Watch Intro" button appears once `manuscript.introVideo.src` is set to a video file or embed URL. Scripture text is King James Version, typed from memory: check it against a printed or licensed KJV before launch.
