@@ -12,20 +12,31 @@ export function ContentsRail({ items, label }: { items: RailItem[]; label: strin
   useEffect(() => {
     const targets = items.map((item) => document.getElementById(item.id)).filter((el): el is HTMLElement => !!el);
     if (!targets.length) return;
-    const visible = new Set<string>();
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) visible.add(entry.target.id);
-          else visible.delete(entry.target.id);
-        }
-        const first = items.find((item) => visible.has(item.id));
-        if (first) setActive(first.id);
-      },
-      { rootMargin: "-18% 0px -62% 0px" },
-    );
-    targets.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const line = Math.max(140, window.innerHeight * 0.3);
+      let current = targets[0].id;
+      for (const target of targets) {
+        if (target.getBoundingClientRect().top <= line) current = target.id;
+        else break;
+      }
+      const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      const last = targets[targets.length - 1];
+      if (atEnd && last.getBoundingClientRect().top < window.innerHeight) current = last.id;
+      setActive(current);
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    update();
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, [items]);
 
   const list = (

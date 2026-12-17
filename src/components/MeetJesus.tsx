@@ -1,9 +1,12 @@
 import { meetJesus } from "@/content/site";
+import { gospelView } from "@/lib/gospelView";
 import { Button } from "./Button";
+import { SmartLink } from "./SmartLink";
 import styles from "./MeetJesus.module.css";
 
 export function MeetJesus() {
   const [lineOne, lineTwo] = meetJesus.headline;
+  const view = gospelView();
 
   return (
     <section id="gospel" className={styles.section} aria-labelledby="jesus-title">
@@ -28,23 +31,44 @@ export function MeetJesus() {
         </div>
       </div>
 
-      <div className="container">
-        <div className={`${styles.steps} reveal`}>
-          <h3 id="gospel-steps-title" className={styles.stepsTitle}>
-            {meetJesus.gospelLabel}
-          </h3>
-          <ol className={styles.stepList} aria-labelledby="gospel-steps-title">
-            {meetJesus.gospelSteps.map((step, i) => (
-              <li key={step}>
-                <span className={styles.stepNum} aria-hidden="true">
-                  {i + 1}
-                </span>
-                <span className={styles.stepLabel}>{step}</span>
-              </li>
-            ))}
-          </ol>
+      {view && (
+        <div className="container">
+          <div className={`${styles.story} reveal`}>
+            <header className={styles.storyHead}>
+              <h3 id="gospel-steps-title" className={styles.storyTitle}>
+                {view.title}
+              </h3>
+              {view.intro && <p className={styles.storyIntro}>{view.intro}</p>}
+            </header>
+
+            <ol className={styles.acts} aria-labelledby="gospel-steps-title">
+              {view.acts.map((act, i) => (
+                <li key={act.title} className={styles.act} data-center={i === 1 ? "" : undefined}>
+                  <p className={styles.actLabel}>
+                    {act.eyebrow && <span className={styles.actEyebrow}>{act.eyebrow.toLowerCase()}</span>}
+                    <span className={styles.actTitle}>{act.title}</span>
+                  </p>
+                  <ol className={styles.beats}>
+                    {act.steps.map((step) => (
+                      <li key={step.number} className={styles.beat}>
+                        <span className={styles.beatNum} aria-hidden="true">
+                          {step.number}
+                        </span>
+                        <span className={styles.beatText}>
+                          <SmartLink href={step.href} className={styles.beatLink}>
+                            {step.title}
+                          </SmartLink>
+                          <span className={styles.beatLine}>{step.line}</span>
+                        </span>
+                      </li>
+                    ))}
+                  </ol>
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
-      </div>
+      )}
     </section>
   );
 }

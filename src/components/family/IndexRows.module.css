@@ -70,7 +70,6 @@
 
 a.link:hover .title {
   text-decoration: underline;
-  text-decoration-color: var(--gold-500);
   text-decoration-thickness: 1.5px;
   text-underline-offset: 0.2em;
 }

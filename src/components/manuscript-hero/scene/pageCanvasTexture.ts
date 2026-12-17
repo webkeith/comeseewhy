@@ -73,29 +73,35 @@ function drawRight(ctx: CanvasRenderingContext2D, spread: Spread, serif: string)
   const width = 730;
   runningHead(ctx, spread.reference, x, 150, width, serif);
 
-  ctx.font = `400 84px Georgia, "Times New Roman", serif`;
-  ctx.fillStyle = RUBRIC;
-  ctx.fillText(spread.meaning.term, x, 290);
-
-  ctx.font = `italic 500 38px ${serif}`;
+  ctx.font = `italic 500 34px ${serif}`;
   ctx.fillStyle = UMBER;
-  ctx.fillText(`${spread.meaning.translit} · ${spread.meaning.gloss}`, x, 356);
+  ctx.fillText(manuscript.cards.source, x, 236);
 
-  ctx.font = `600 39px ${serif}`;
-  ctx.fillStyle = INK;
-  let y = 440;
-  for (const line of wrap(ctx, spread.meaning.body, () => width)) {
+  ctx.font = `600 56px ${serif}`;
+  ctx.fillStyle = RUBRIC;
+  let y = 318;
+  for (const line of wrap(ctx, spread.source.title, () => width).slice(0, 4)) {
     ctx.fillText(line, x, y);
-    y += 52;
+    y += 66;
   }
 
-  y = Math.max(y + 40, 880);
-  ctx.fillStyle = UMBER;
-  ctx.fillRect(x, y, width, 1.5);
-  ctx.font = `italic 500 34px ${serif}`;
-  for (const ref of spread.crossRefs) {
-    y += 54;
-    ctx.fillText(ref.ref, x, y);
+  ctx.font = `600 38px ${serif}`;
+  ctx.fillStyle = INK;
+  y += 22;
+  for (const line of wrap(ctx, spread.source.lead, () => width).slice(0, 9)) {
+    ctx.fillText(line, x, y);
+    y += 51;
+  }
+
+  if (spread.also.length) {
+    y = Math.max(y + 34, 900);
+    ctx.fillStyle = UMBER;
+    ctx.fillRect(x, y, width, 1.5);
+    ctx.font = `italic 500 34px ${serif}`;
+    for (const ref of spread.also) {
+      y += 52;
+      ctx.fillText(ref, x, y);
+    }
   }
 }
 

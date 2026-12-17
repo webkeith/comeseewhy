@@ -94,7 +94,6 @@
   color: var(--color-on-inverse);
   font-weight: 600;
   text-decoration: underline;
-  text-decoration-color: rgb(224 184 102 / 0.7);
   text-underline-offset: 0.3em;
 }
 

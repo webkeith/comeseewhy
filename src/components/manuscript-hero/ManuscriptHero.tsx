@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, BookOpen, Landmark, Link2, Pause, Play, Sparkles, Volume2 } from "lucide-react";
+import { ArrowRight, BookOpen, Link2, Pause, Play, Sparkles, Volume2 } from "lucide-react";
 import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { hero } from "@/content/site";
 import { SmartLink } from "../SmartLink";
@@ -9,15 +9,13 @@ import { cormorant } from "./manuscriptFonts";
 import type { LampPlacement, ManuscriptScene } from "./scene/createManuscriptScene";
 import styles from "./ManuscriptHero.module.css";
 
-type HotspotId = "meaning" | "context" | "audio" | "crossRefs";
+type CardId = "source" | "audio" | "also";
 type Turn = { from: number; to: number; dir: 1 | -1 };
 
-const hotspotOrder: HotspotId[] = ["meaning", "context", "audio", "crossRefs"];
-const hotspotIcon: Record<HotspotId, ReactNode> = {
-  meaning: <BookOpen size={18} strokeWidth={1.7} aria-hidden="true" focusable="false" />,
-  context: <Landmark size={18} strokeWidth={1.7} aria-hidden="true" focusable="false" />,
+const cardIcon: Record<CardId, ReactNode> = {
+  source: <BookOpen size={18} strokeWidth={1.7} aria-hidden="true" focusable="false" />,
   audio: <Volume2 size={18} strokeWidth={1.7} aria-hidden="true" focusable="false" />,
-  crossRefs: <Link2 size={18} strokeWidth={1.7} aria-hidden="true" focusable="false" />,
+  also: <Link2 size={18} strokeWidth={1.7} aria-hidden="true" focusable="false" />,
 };
 
 const indexOf = (id: string) => spreads.findIndex((s) => s.id === id);
@@ -48,18 +46,18 @@ function RightPage({ spread }: { spread: Spread }) {
   return (
     <div className={styles.sheet}>
       <p className={styles.running}>{spread.reference}</p>
-      <p className={styles.term} lang="el">
-        {spread.meaning.term}
-      </p>
       <p className={styles.gloss}>
-        <em>{spread.meaning.translit}</em> · {spread.meaning.gloss}
+        <em>{manuscript.cards.source}</em>
       </p>
-      <p className={styles.verseSmall}>{spread.meaning.body}</p>
-      <ul className={styles.refs}>
-        {spread.crossRefs.map((c) => (
-          <li key={c.ref}>{c.ref}</li>
-        ))}
-      </ul>
+      <p className={styles.term}>{spread.source.title}</p>
+      <p className={styles.verseSmall}>{spread.source.lead}</p>
+      {spread.also.length > 0 && (
+        <ul className={styles.refs}>
+          {spread.also.map((ref) => (
+            <li key={ref}>{ref}</li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 }
@@ -130,27 +128,16 @@ function useNarration() {
   return { playing, supported, toggle, stop };
 }
 
-function Insight({ id, spread, narration }: { id: HotspotId; spread: Spread; narration: ReturnType<typeof useNarration> }) {
-  if (id === "meaning")
+function Insight({ id, spread, narration }: { id: CardId; spread: Spread; narration: ReturnType<typeof useNarration> }) {
+  if (id === "source")
     return (
       <>
-        <p className={styles.cardTerm}>
-          <span lang="el">{spread.meaning.term}</span> <em>{spread.meaning.translit}</em>
-        </p>
-        <p className={styles.cardGloss}>{spread.meaning.gloss}</p>
-        <p>{spread.meaning.body}</p>
-      </>
-    );
-  if (id === "context")
-    return (
-      <>
-        <p>{spread.context.body}</p>
-        {spread.context.link && (
-          <SmartLink href={spread.context.link.href} className={styles.cardLink}>
-            {spread.context.link.label}
-            <ArrowRight size={15} strokeWidth={1.8} aria-hidden="true" focusable="false" />
-          </SmartLink>
-        )}
+        <p className={styles.cardGloss}>{spread.source.title}</p>
+        <p>{spread.source.lead}</p>
+        <SmartLink href={spread.source.href} className={styles.cardLink}>
+          {spread.source.topic === spread.source.title ? "Read this page" : spread.source.topic}
+          <ArrowRight size={15} strokeWidth={1.8} aria-hidden="true" focusable="false" />
+        </SmartLink>
       </>
     );
   if (id === "audio")
@@ -166,12 +153,11 @@ function Insight({ id, spread, narration }: { id: HotspotId; spread: Spread; nar
     );
   return (
     <ul className={styles.cardRefs}>
-      {spread.crossRefs.map((c) => (
-        <li key={c.ref}>
-          <a href={passageUrl(c.ref)} target="_blank" rel="noopener noreferrer">
-            {c.ref}
+      {spread.also.map((ref) => (
+        <li key={ref}>
+          <a href={passageUrl(ref)} target="_blank" rel="noopener noreferrer">
+            {ref}
           </a>
-          <span>{c.note}</span>
         </li>
       ))}
     </ul>
@@ -180,7 +166,7 @@ function Insight({ id, spread, narration }: { id: HotspotId; spread: Spread; nar
 
 export function ManuscriptHero() {
   const uid = useId();
-  const [index, setIndex] = useState(indexOf("john"));
+  const [index, setIndex] = useState(indexOf(manuscript.opening));
   const [turn, setTurn] = useState<Turn | null>(null);
   const [status, setStatus] = useState<"loading" | "ready" | "fallback">("loading");
   const [lampOn, setLampOn] = useState(true);
@@ -260,7 +246,7 @@ export function ManuscriptHero() {
       });
       if (cancelled) return scene?.dispose();
       sceneRef.current = scene;
-      scene?.show(spreads[indexOf("john")]);
+      scene?.show(spreads[indexOf(manuscript.opening)]);
     };
     const hasIdle = "requestIdleCallback" in window;
     const run = () => void start().catch(() => !cancelled && setStatus("fallback"));
@@ -439,11 +425,11 @@ export function ManuscriptHero() {
             </div>
 
             <div id={`${uid}-deck`} className={styles.deck} tabIndex={-1} role="group" aria-label={`Notes on ${current.reference}`}>
-              {hotspotOrder.map((id) => (
+              {(current.also.length ? (["source", "audio", "also"] as CardId[]) : (["source", "audio"] as CardId[])).map((id) => (
                 <article key={id} className={styles.card}>
                   <div className={styles.cardHead}>
-                    {hotspotIcon[id]}
-                    <h2>{manuscript.hotspots[id]}</h2>
+                    {cardIcon[id]}
+                    <h2>{manuscript.cards[id]}</h2>
                   </div>
                   <div className={styles.cardBody}>
                     <Insight id={id} spread={current} narration={narration} />

@@ -41,7 +41,6 @@
 .crumbs a:hover {
   color: var(--navy-900);
   text-decoration: underline;
-  text-decoration-color: var(--gold-500);
 }
 
 .crumbs [aria-current] {
@@ -82,7 +81,6 @@
 .lead a,
 .note a {
   color: inherit;
-  text-decoration-color: var(--gold-500);
 }
 
 .actions {

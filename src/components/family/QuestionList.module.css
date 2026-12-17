@@ -41,7 +41,6 @@
 .item summary:hover h3,
 .item summary:hover h4 {
   text-decoration: underline;
-  text-decoration-color: var(--gold-500);
   text-underline-offset: 0.2em;
 }
 

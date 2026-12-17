@@ -1,254 +1,184 @@
-export type CrossRef = { ref: string; note: string };
-
 export type Spread = {
   id: string;
-  kind: "book" | "theme";
   label: string;
   reference: string;
   passage: string[];
-  meaning: { term: string; translit: string; gloss: string; body: string };
-  context: { body: string; link?: { label: string; href: string } };
-  crossRefs: CrossRef[];
+  source: { topic: string; title: string; href: string; lead: string };
+  also: string[];
   audio?: string;
 };
 
 export const manuscript = {
-  translation: "King James Version",
+  translation: "NKJV",
   hint: "Click to Explore & Turn Pages",
-  hotspots: {
-    meaning: "Uncover Meaning",
-    context: "Historical Context",
+  opening: "psalm34",
+  cards: {
+    source: "Where this appears",
     audio: "Listen to Audio",
-    crossRefs: "Cross-References",
+    also: "Also on this page",
   },
 };
 
 export const passageUrl = (ref: string) =>
-  `https://www.biblegateway.com/passage/?search=${encodeURIComponent(ref.replace(/–/g, "-"))}&version=KJV`;
+  `https://www.biblegateway.com/passage/?search=${encodeURIComponent(ref.replace(/–/g, "-"))}&version=NKJV`;
 
 export const spreads: Spread[] = [
   {
+    id: "genesis",
+    label: "Genesis",
+    reference: "Genesis 1:1",
+    passage: [
+      "In the beginning God created the heavens and the earth."
+    ],
+    source: {
+      topic: "Does the universe’s beginning point beyond the universe?",
+      title: "Does the universe’s beginning point beyond the universe?",
+      href: "/learn/beginning-of-universe",
+      lead: "Cosmology gives us a remarkable history of the early universe. Whether that history points to a Creator requires another careful step."
+    },
+    also: []
+  },
+  {
+    id: "psalm19",
+    label: "Psalms",
+    reference: "Psalm 19:1",
+    passage: [
+      "The heavens declare the glory of God; And the firmament shows His handiwork."
+    ],
+    source: {
+      topic: "Does the fine-tuning of the universe provide evidence for design?",
+      title: "Does the fine-tuning of the universe provide evidence for design?",
+      href: "/learn/fine-tuning-universe",
+      lead: "The universe allows stars, chemistry, and living observers to exist. Does that fact support design, and how strong are the alternatives?"
+    },
+    also: []
+  },
+  {
+    id: "psalm34",
+    label: "Psalms",
+    reference: "Psalm 34:18",
+    passage: [
+      "The LORD is near to those who have a broken heart, And saves such as have a contrite spirit."
+    ],
+    source: {
+      topic: "Find Hope for What You're Facing",
+      title: "Find Hope for What You're Facing",
+      href: "/hope",
+      lead: "If you’re anxious, grieving, lonely, ashamed, or carrying something hard to explain, you are welcome here. Start with what you’re facing. You’ll find Scripture in context, practical next steps, and ways to get support."
+    },
+    also: []
+  },
+  {
     id: "matthew",
-    kind: "book",
     label: "Matthew",
-    reference: "Matthew 11:28–30",
+    reference: "Matthew 6:34",
     passage: [
-      "Come unto me, all ye that labour and are heavy laden, and I will give you rest.",
-      "Take my yoke upon you, and learn of me; for I am meek and lowly in heart: and ye shall find rest unto your souls.",
-      "For my yoke is easy, and my burden is light.",
+      "Therefore do not worry about tomorrow, for tomorrow will worry about its own things.",
+      "Sufficient for the day is its own trouble."
     ],
-    meaning: {
-      term: "ζυγός",
-      translit: "zygos",
-      gloss: "yoke",
-      body: "A yoke is the wooden beam that joins two working animals so they pull together. Jesus uses the picture for learning from him: to take his yoke is to walk and work alongside him.",
+    source: {
+      topic: "Anxiety",
+      title: "What Does the Bible Say About Anxiety?",
+      href: "/hope/anxiety",
+      lead: "The Bible invites us to bring our worries to God because He cares for us. Jesus directs us to the Father's care, and Philippians 4:6–7 teaches us to pray about the things weighing on our hearts. You can come to Him with your anxiety still present."
     },
-    context: {
-      body: "Jewish teachers of the period spoke of taking on the “yoke” of God’s law and of a teacher’s instruction. Jesus’ first hearers would have recognised the image, and noticed that he invites people to himself.",
-      link: { label: "Find Hope", href: "/hope" },
-    },
-    crossRefs: [
-      { ref: "Jeremiah 6:16", note: "Rest for your souls" },
-      { ref: "Isaiah 55:1–3", note: "An invitation to come" },
-      { ref: "1 John 5:3", note: "His commandments are not grievous" },
-    ],
+    also: [
+      "Philippians 4:6–7",
+      "1 Peter 5:7",
+      "Psalm 56:3"
+    ]
   },
   {
-    id: "mark",
-    kind: "book",
-    label: "Mark",
-    reference: "Mark 1:14–15",
-    passage: [
-      "Now after that John was put in prison, Jesus came into Galilee, preaching the gospel of the kingdom of God,",
-      "And saying, The time is fulfilled, and the kingdom of God is at hand: repent ye, and believe the gospel.",
-    ],
-    meaning: {
-      term: "εὐαγγέλιον",
-      translit: "euangelion",
-      gloss: "gospel, good news",
-      body: "The word means a good announcement. Mark opens his book with it (Mark 1:1) and here places it on Jesus’ own lips.",
-    },
-    context: {
-      body: "Mark sets this just after John the Baptist is arrested. Jesus begins preaching in Galilee, the northern region where he grew up.",
-      link: { label: "Understand the Gospel", href: "/gospel" },
-    },
-    crossRefs: [
-      { ref: "Mark 1:1", note: "The beginning of the gospel" },
-      { ref: "Isaiah 52:7", note: "The one who brings good tidings" },
-      { ref: "Matthew 4:17", note: "The same message in Matthew" },
-    ],
-  },
-  {
-    id: "luke",
-    kind: "book",
-    label: "Luke",
-    reference: "Luke 15:20",
-    passage: [
-      "And he arose, and came to his father. But when he was yet a great way off, his father saw him, and had compassion, and ran, and fell on his neck, and kissed him.",
-    ],
-    meaning: {
-      term: "σπλαγχνίζομαι",
-      translit: "splanchnizomai",
-      gloss: "to be moved with compassion",
-      body: "The verb comes from a word for the inner organs, so it describes being moved deep within. The Gospels use it for Jesus’ own response to people in need, for example in Matthew 9:36.",
-    },
-    context: {
-      body: "Jesus tells this parable after Pharisees and scribes complain that he welcomes sinners and eats with them (Luke 15:1–2). The father who runs to meet his son is his answer.",
-      link: { label: "Can God forgive me?", href: "/learn/can-god-forgive-me" },
-    },
-    crossRefs: [
-      { ref: "Luke 15:1–2", note: "Why Jesus told the parable" },
-      { ref: "Psalm 103:13", note: "As a father pitieth his children" },
-      { ref: "Isaiah 55:7", note: "He will abundantly pardon" },
-    ],
-  },
-  {
-    id: "john",
-    kind: "book",
+    id: "john10",
     label: "John",
-    reference: "John 1:1–5",
+    reference: "John 10:11",
     passage: [
-      "In the beginning was the Word, and the Word was with God, and the Word was God.",
-      "The same was in the beginning with God.",
-      "All things were made by him; and without him was not any thing made that was made.",
-      "In him was life; and the life was the light of men.",
-      "And the light shineth in darkness; and the darkness comprehended it not.",
+      "I am the good shepherd. The good shepherd gives His life for the sheep."
     ],
-    meaning: {
-      term: "λόγος",
-      translit: "logos",
-      gloss: "word",
-      body: "Logos means word, message or reason. John uses it as a title for Jesus: the one through whom God speaks and through whom all things were made.",
+    source: {
+      topic: "Church Hurt",
+      title: "What Does the Bible Say About Church Hurt?",
+      href: "/hope/church-hurt",
+      lead: "Jesus sees people who have been wounded by those entrusted with their care. He is the Good Shepherd who gives His life for His sheep. You can bring Him your hurt and seek trustworthy support."
     },
-    context: {
-      body: "John’s opening words echo the first line of Genesis, “In the beginning.” Readers who knew the Hebrew Scriptures would hear the creation account behind this passage.",
-      link: { label: "Who is Jesus?", href: "/learn/who-is-jesus" },
-    },
-    crossRefs: [
-      { ref: "Genesis 1:1–3", note: "In the beginning" },
-      { ref: "Colossians 1:16–17", note: "All things created by him" },
-      { ref: "Hebrews 1:1–3", note: "God has spoken by his Son" },
-    ],
+    also: [
+      "Mark 10:43",
+      "1 Timothy 5:21"
+    ]
   },
   {
-    id: "romans",
-    kind: "book",
+    id: "romans3",
+    label: "Romans",
+    reference: "Romans 3:23",
+    passage: [
+      "For all have sinned and fall short of the glory of God."
+    ],
+    source: {
+      topic: "What Is the Gospel?",
+      title: "What Is the Gospel?",
+      href: "/gospel",
+      lead: "The gospel is the good news of Jesus Christ. He is God the Son, who became human, died for our sins, and rose bodily from the dead. By grace, God forgives and gives new life to those who turn from sin and trust in Jesus."
+    },
+    also: [
+      "1 Corinthians 15:17",
+      "Ephesians 2:8–9"
+    ]
+  },
+  {
+    id: "john6",
+    label: "John",
+    reference: "John 6:37",
+    passage: [
+      "All that the Father gives Me will come to Me, and the one who comes to Me I will by no means cast out."
+    ],
+    source: {
+      topic: "Feeling Unforgivable",
+      title: "Feeling Unforgivable: Biblical Hope & Help",
+      href: "/hope/feeling-unforgivable",
+      lead: "Jesus came to save sinners, and His invitation to come to Him is real. Feeling unforgivable is a painful place to be, but fear alone is not the measure of His mercy."
+    },
+    also: [
+      "Mark 3:28",
+      "Mark 3:29",
+      "Mark 3:30",
+      "1 Timothy 1:13"
+    ]
+  },
+  {
+    id: "ephesians",
+    label: "Ephesians",
+    reference: "Ephesians 2:8–9",
+    passage: [
+      "For by grace you have been saved through faith, and that not of yourselves; it is the gift of God, not of works, lest anyone should boast."
+    ],
+    source: {
+      topic: "What Is the Gospel?",
+      title: "What Is the Gospel?",
+      href: "/gospel",
+      lead: "The gospel is the good news of Jesus Christ. He is God the Son, who became human, died for our sins, and rose bodily from the dead. By grace, God forgives and gives new life to those who turn from sin and trust in Jesus."
+    },
+    also: [
+      "Romans 3:23",
+      "1 Corinthians 15:17"
+    ]
+  },
+  {
+    id: "romans8",
     label: "Romans",
     reference: "Romans 8:38–39",
     passage: [
-      "For I am persuaded, that neither death, nor life, nor angels, nor principalities, nor powers, nor things present, nor things to come,",
-      "Nor height, nor depth, nor any other creature, shall be able to separate us from the love of God, which is in Christ Jesus our Lord.",
+      "For I am persuaded that neither death nor life, nor angels nor principalities nor powers, nor things present nor things to come, nor height nor depth, nor any other created thing, shall be able to separate us from the love of God which is in Christ Jesus our Lord."
     ],
-    meaning: {
-      term: "πέπεισμαι",
-      translit: "pepeismai",
-      gloss: "I am persuaded",
-      body: "Paul writes this in the Greek perfect tense, which describes a settled state: he has been convinced and remains so.",
+    source: {
+      topic: "Feeling Abandoned by God",
+      title: "Feeling Abandoned by God: Biblical Hope & Help",
+      href: "/hope/feeling-abandoned-by-god",
+      lead: "Maybe you are still praying, and the hardest part is the silence afterward. Psalm 13 gives you words for that very place. Its writer asks how long he will feel forgotten and keeps speaking directly to God."
     },
-    context: {
-      body: "Paul wrote this letter to Christians in Rome, a church he had not yet visited (Romans 1:10–13). Chapter 8 closes with this list of things that cannot separate believers from God’s love.",
-      link: { label: "Find Hope", href: "/hope" },
-    },
-    crossRefs: [
-      { ref: "John 10:28–29", note: "No one shall pluck them out of my hand" },
-      { ref: "Psalm 139:7–10", note: "Whither shall I go from thy spirit?" },
-      { ref: "Romans 5:8", note: "God commendeth his love toward us" },
-    ],
-  },
-  {
-    id: "hope",
-    kind: "theme",
-    label: "Hope",
-    reference: "Romans 15:13",
-    passage: [
-      "Now the God of hope fill you with all joy and peace in believing, that ye may abound in hope, through the power of the Holy Ghost.",
-    ],
-    meaning: {
-      term: "ἐλπίς",
-      translit: "elpis",
-      gloss: "hope",
-      body: "In the New Testament, hope is confident expectation resting on what God has promised, rather than wishful thinking.",
-    },
-    context: {
-      body: "Just before this verse Paul quotes Isaiah’s promise about the root of Jesse, in whom the nations will trust (Romans 15:12). His prayer for hope follows from it.",
-      link: { label: "Find Hope", href: "/hope" },
-    },
-    crossRefs: [
-      { ref: "Isaiah 11:10", note: "The root of Jesse" },
-      { ref: "Hebrews 6:19", note: "An anchor of the soul" },
-      { ref: "1 Peter 1:3", note: "A lively hope by the resurrection" },
-    ],
-  },
-  {
-    id: "truth",
-    kind: "theme",
-    label: "Truth",
-    reference: "John 14:6",
-    passage: ["Jesus saith unto him, I am the way, the truth, and the life: no man cometh unto the Father, but by me."],
-    meaning: {
-      term: "ἀλήθεια",
-      translit: "alētheia",
-      gloss: "truth",
-      body: "John’s Gospel uses this word often. Here Jesus does not only say that he teaches the truth; he says “I am” the truth.",
-    },
-    context: {
-      body: "Jesus says this at his last meal with the disciples, in reply to Thomas, who has just said they do not know the way (John 14:5).",
-      link: { label: "Explore the Evidence", href: "/learn" },
-    },
-    crossRefs: [
-      { ref: "John 8:31–32", note: "The truth shall make you free" },
-      { ref: "John 18:37", note: "To bear witness unto the truth" },
-      { ref: "1 Timothy 2:5", note: "One mediator between God and men" },
-    ],
-  },
-  {
-    id: "jesus",
-    kind: "theme",
-    label: "Jesus",
-    reference: "John 1:14",
-    passage: [
-      "And the Word was made flesh, and dwelt among us, (and we beheld his glory, the glory as of the only begotten of the Father,) full of grace and truth.",
-    ],
-    meaning: {
-      term: "σκηνόω",
-      translit: "skēnoō",
-      gloss: "to dwell, to pitch a tent",
-      body: "The verb is related to the word for a tent. It recalls the tabernacle, the tent where God’s presence dwelt among Israel.",
-    },
-    context: {
-      body: "In Exodus, the glory of the Lord filled the tabernacle (Exodus 40:34). John says that the disciples saw that glory in Jesus.",
-      link: { label: "Understand the Gospel", href: "/gospel" },
-    },
-    crossRefs: [
-      { ref: "Exodus 40:34", note: "The glory filled the tabernacle" },
-      { ref: "Philippians 2:6–8", note: "Made in the likeness of men" },
-      { ref: "Colossians 1:19", note: "In him should all fulness dwell" },
-    ],
-  },
-  {
-    id: "timeline",
-    kind: "theme",
-    label: "Timeline",
-    reference: "1 Corinthians 15:3–5",
-    passage: [
-      "For I delivered unto you first of all that which I also received, how that Christ died for our sins according to the scriptures;",
-      "And that he was buried, and that he rose again the third day according to the scriptures:",
-      "And that he was seen of Cephas, then of the twelve:",
-    ],
-    meaning: {
-      term: "παραδίδωμι",
-      translit: "paradidōmi",
-      gloss: "to hand on, to deliver",
-      body: "“Delivered” and “received” are the ordinary terms for passing on a tradition. Paul says he is handing on what was handed to him.",
-    },
-    context: {
-      body: "Paul sets out the events in order: Christ died, was buried, rose on the third day, and was seen.",
-      link: { label: "How early did Christians proclaim Jesus’ death and resurrection?", href: "/learn/early-christian-creeds" },
-    },
-    crossRefs: [
-      { ref: "Isaiah 53:5–6", note: "Wounded for our transgressions" },
-      { ref: "Luke 24:44–46", note: "It behoved Christ to suffer and to rise" },
-      { ref: "Acts 2:23–24", note: "Whom God hath raised up" },
-    ],
-  },
+    also: [
+      "Psalm 13:2",
+      "Psalm 88:14",
+      "Mark 15:34"
+    ]
+  }
 ];

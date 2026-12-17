@@ -26,7 +26,6 @@
 .prose :where(p, li, dd, td, th, figcaption) a {
   color: var(--ink-strong);
   text-decoration: underline;
-  text-decoration-color: var(--gold-500);
   text-decoration-thickness: 1.5px;
   text-underline-offset: 0.22em;
 }
@@ -247,7 +246,6 @@
 .links a {
   color: var(--ink-strong);
   text-decoration: underline;
-  text-decoration-color: var(--gold-500);
   text-underline-offset: 0.3em;
   display: inline-flex;
   align-items: center;
