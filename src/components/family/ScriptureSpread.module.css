@@ -19,7 +19,7 @@
 
 .verse blockquote {
   margin: 0;
-  font-family: var(--font-heading);
+  font-family: var(--font-serif);
   font-size: clamp(1.3rem, 1.1rem + 0.9vw, 1.7rem);
   font-style: italic;
   line-height: 1.4;

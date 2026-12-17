@@ -57,4 +57,22 @@ Radius 10 / 16 / 24 / pill. Shadows: `--shadow-1` rest, `--shadow-2` hover. Moti
 - Browser surfaces themed: selection, caret, accent colour, scrollbar, underline offset.
 
 ## Homepage hero (interactive manuscript)
-Midnight navy (`#0E1B2B`) with a dark wood table along the bottom third and a warm glow behind the book. Cormorant Garamond small-caps headline in warm ivory (`#F6F3EB`), Plus Jakarta Sans body and controls in parchment (`#D2CFC8`); these two fonts are used in the hero only. Antique gold (`#E6B85C`) for the primary button, active tab, ribbons and hotspot rings; dark glass pills with a gold hairline for badges and controls. The book is a Three.js model built from the supplied textures (aged parchment pages, deckled page blocks, distressed leather) under a warm key light with a navy fill, sitting on a 3D oak tabletop with horizontal planks and a crisp far edge against a navy radial backdrop (`#18283A` to `#0B131E`), with soft light beams and dust from the upper left; a CSS book and table are the fallback. The hero pins while scrolling and the camera moves in on the book; clicking a page turns it. There are no hotspots, ribbons, scrubber or zoom button. Under 992px the hotspots become a swipeable card deck and the passage is repeated in readable type below the book.
+Midnight navy (`#0E1B2B`) with a dark wood table along the bottom third and a warm glow behind the book. The hero uses the site's own fonts: Work Sans for the tracked uppercase headline, body and buttons, and Fraunces italic for the questions and closing line. Cormorant Garamond is used only for the text on the book's pages. Antique gold (`#E6B85C`) for the primary button, active tab, ribbons and hotspot rings; dark glass pills with a gold hairline for badges and controls. The book is a Three.js model built from the supplied textures (aged parchment pages, deckled page blocks, distressed leather) under a warm key light with a navy fill, sitting on a 3D oak tabletop that fills the whole hero, with irregular plank seams, a dark vignette at the edges and behind the text, and soft light beams and dust from the upper left; a CSS book on dark wood is the fallback, shown only when WebGL fails or Save-Data is on (nothing stands in while the scene loads; it fades in when ready). A brass oil lamp sits beside the book and can be clicked to switch on and off. The copy is the live homepage's hero text. The hero pins while scrolling and the camera moves in on the book; clicking a page turns it. There are no hotspots, ribbons, scrubber or zoom button. Under 992px the hotspots become a swipeable card deck and the passage is repeated in readable type below the book.
+
+## Brand guideline (applied)
+Palette: Midnight Navy `#142238`, Warm Ivory `#F7F2E8`, Burnished Gold `#C99A45`, Terracotta `#B65F46`, Muted Sage `#738271`, Charcoal `#25282A`. These are the values of `--navy-900`, `--ivory`, `--gold-500`, `--terracotta-500`, `--sage-500` and `--charcoal` in `globals.css`. Sage at `#738271` is for fills and rules; text and links on ivory use the deeper `--green-600` (`#4F5F4D`) so they pass contrast. The wordmark is uppercase, widely tracked sans in navy. The tagline "Find hope. Explore truth. Meet Jesus." is set in tracked uppercase sans with "Meet Jesus." in gold. Not yet applied: the CSW monogram (needs the logo files) and the guideline's display typeface (it is not named in the guideline; the hero headline and header wordmark use Work Sans).
+
+## Type hierarchy
+
+Headings use Fraunces 600 in Midnight Navy `#142238` (Warm Ivory on dark surfaces), including the hero headline. `--font-heading` points at `--font-serif` (Fraunces), which also sets italic Scripture, quotes and prayers. Work Sans is the body, UI and wordmark face. One scale in `globals.css`, set on the elements so every page gets it:
+
+| Level | Token | Size (390px → 1344px+) | Line height | Tracking |
+|---|---|---|---|---|
+| h1 | `--text-h1` | 2.125rem → 3.5rem | 1.08 | -0.022em |
+| h2 | `--text-h2` | 1.625rem → 2.375rem | 1.14 | -0.018em |
+| h3 | `--text-h3` | 1.25rem → 1.5rem | 1.25 | -0.01em |
+| h4 | `--text-h4` | 1.125rem | 1.3 | -0.005em |
+| h5 | `--text-h5` | 1rem | 1.35 | 0 |
+| h6 | `--text-h6` | 0.875rem | 1.4 | 0.01em |
+
+Sizes are rem-based `clamp()` values (max under 2.5x min, so text still scales with browser zoom), line heights are unitless, and headings use `text-wrap: balance`. Headings stay in sentence case; the tracked uppercase is reserved for the hero tagline and the wordmark. Components take the tokens instead of setting their own heading sizes.

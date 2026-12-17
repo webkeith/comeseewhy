@@ -13,11 +13,6 @@ export type Spread = {
 };
 
 export const manuscript = {
-  headline: ["Find Hope.", "Explore Truth.", "Meet Jesus."],
-  lede: "An interactive journey through the ancient scriptures. Turn pages, uncover historical context, and discover timeless truth.",
-  primary: "Start Exploring",
-  secondary: "Watch Intro",
-  introVideo: { src: "", title: "Come See Why introduction" },
   translation: "King James Version",
   hint: "Click to Explore & Turn Pages",
   hotspots: {

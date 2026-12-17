@@ -19,7 +19,7 @@ export function PageHero({ page }: { page: CrawledPage }) {
   const crumbs = crumbsFor(page);
 
   return (
-    <header className={styles.hero} data-family={page.family}>
+    <header className={styles.hero} data-family={page.family} data-has-image={hero.image ? "" : undefined}>
       <div className={`container ${styles.inner}`} data-has-image={hero.image ? "" : undefined}>
         <div className={styles.copy}>
           <nav aria-label="Breadcrumb" className={styles.breadcrumb}>
@@ -53,12 +53,12 @@ export function PageHero({ page }: { page: CrawledPage }) {
             </div>
           )}
         </div>
-        {hero.image && (
-          <figure className={styles.media}>
-            <Image unoptimized={hero.image.src.endsWith(".svg")} src={hero.image.src} alt={hero.image.alt} fill priority sizes="(min-width: 900px) 40vw, 92vw" />
-          </figure>
-        )}
       </div>
+      {hero.image && (
+        <figure className={styles.media}>
+          <Image unoptimized={hero.image.src.endsWith(".svg")} src={hero.image.src} alt={hero.image.alt} fill priority sizes="(min-width: 900px) 52vw, 100vw" />
+        </figure>
+      )}
     </header>
   );
 }

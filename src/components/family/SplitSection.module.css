@@ -23,9 +23,8 @@
 
 .title {
   max-inline-size: 16ch;
-  font-size: clamp(1.8rem, 1.45rem + 1.6vw, 2.75rem);
-  font-weight: 400;
-  line-height: 1.08;
+  font-size: var(--text-h2);
+  font-weight: 600;
   scroll-margin-top: calc(var(--header-h) + var(--space-5));
 }
 
@@ -39,9 +38,8 @@
 
 .section[data-size="document"] .title {
   max-inline-size: 20ch;
-  font-size: clamp(1.3rem, 1.2rem + 0.5vw, 1.6rem);
-  font-weight: 500;
-  line-height: 1.2;
+  font-size: var(--text-h3);
+  font-weight: 600;
 }
 
 .body {

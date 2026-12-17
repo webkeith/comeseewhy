@@ -30,7 +30,7 @@
 
 .title {
   margin-block: 0 var(--space-5);
-  font-size: clamp(2rem, 1.6rem + 1.8vw, 3.1rem);
+  font-size: var(--text-h2);
 }
 
 .body {

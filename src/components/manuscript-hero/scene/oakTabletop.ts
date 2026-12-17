@@ -1,6 +1,6 @@
 import { Mesh, MeshStandardMaterial, PlaneGeometry, type Texture } from "three";
 
-export const TABLE = { width: 44, far: -1.02, near: 9, plankTile: 2.7 };
+export const TABLE = { width: 60, far: -34, near: 9, plankTile: 5.4 };
 
 export function createOakTabletop(oakMap: Texture) {
   const depth = TABLE.near - TABLE.far;

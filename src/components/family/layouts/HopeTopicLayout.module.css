@@ -76,9 +76,8 @@
 
 .h2 {
   margin-block-end: var(--space-4);
-  font-size: clamp(1.7rem, 1.4rem + 1.3vw, 2.4rem);
-  font-weight: 400;
-  line-height: 1.12;
+  font-size: var(--text-h2);
+  font-weight: 600;
   scroll-margin-top: calc(var(--header-h) + var(--space-5));
 }
 
@@ -92,9 +91,8 @@
 .h3 {
   max-inline-size: 34ch;
   margin-block-end: var(--space-4);
-  font-size: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
-  font-weight: 500;
-  line-height: 1.25;
+  font-size: var(--text-h3);
+  font-weight: 600;
   scroll-margin-top: calc(var(--header-h) + var(--space-5));
 }
 
@@ -106,7 +104,7 @@
 }
 
 .section[data-kind="prayer"] p:last-child {
-  font-family: var(--font-heading);
+  font-family: var(--font-serif);
   font-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.35rem);
   line-height: 1.6;
   color: var(--navy-900);
@@ -148,8 +146,8 @@
 }
 
 .more h2 {
-  font-size: clamp(1.6rem, 1.35rem + 1vw, 2.1rem);
-  font-weight: 400;
+  font-size: var(--text-h2);
+  font-weight: 600;
 }
 
 .all {

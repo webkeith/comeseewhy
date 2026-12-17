@@ -1,7 +1,6 @@
 import { ArticleCards } from "@/components/ArticleCards";
 import { ClosingInvitation } from "@/components/ClosingInvitation";
-import { DawnStory } from "@/components/dawn-story/DawnStory";
-import { Hero } from "@/components/Hero";
+import { ManuscriptHero } from "@/components/manuscript-hero/ManuscriptHero";
 import { HopeSection } from "@/components/HopeSection";
 import { LumenAndTestimonies } from "@/components/LumenAndTestimonies";
 import { MeetJesus } from "@/components/MeetJesus";
@@ -21,8 +20,7 @@ export default function HomePage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <Hero />
-      <DawnStory />
+      <ManuscriptHero />
       <VisitorPaths />
       <HopeSection />
       <TruthSection />

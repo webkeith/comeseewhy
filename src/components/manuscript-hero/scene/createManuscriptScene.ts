@@ -10,16 +10,31 @@ import { loadManuscriptTextures } from "./manuscriptTextures";
 import { createPageBlocks } from "./pageBlocks";
 import { createPageTexture } from "./pageCanvasTexture";
 import { createOakTabletop } from "./oakTabletop";
+import { createOilLamp } from "./oilLamp";
 import { createTurningPage } from "./turningPage";
 
 export type ManuscriptScene = {
   show: (spread: Spread) => void;
   turn: (from: Spread, to: Spread, direction: 1 | -1, duration: number) => void;
   setZoom: (amount: number) => void;
+  setLamp: (on: boolean) => void;
   dispose: () => void;
 };
 
-type Options = { anchor: HTMLElement; serif: string; reducedMotion: boolean; onReady: () => void; onFailure: () => void };
+export type LampPlacement = { left: number; top: number; width: number; height: number };
+
+type Options = {
+  anchor: HTMLElement;
+  serif: string;
+  reducedMotion: boolean;
+  onReady: () => void;
+  onFailure: () => void;
+  onLampPlace: (placement: LampPlacement) => void;
+};
+
+const LAMP_FADE_MS = 420;
+const INTRO_MS = 1400;
+const KEY_WITHOUT_LAMP = 0.58;
 
 const CACHE_LIMIT = 4;
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
@@ -64,8 +79,9 @@ export async function createManuscriptScene(container: HTMLElement, options: Opt
   const beams = createLightBeams(KEY_LIGHT.origin, KEY_LIGHT.target, new Vector3(0, 0.6, 0.8));
   const dust = createDustMotes(textures.dust, KEY_LIGHT.origin, KEY_LIGHT.target);
   const lighting = createManuscriptLighting(1024);
+  const lamp = createOilLamp();
   book.add(cover.group, blocks.group, pages.left, pages.right, turning.group);
-  scene.add(table.mesh, book, beams.group, dust.points, lighting.group);
+  scene.add(table.mesh, book, lamp.group, beams.group, dust.points, lighting.group);
 
   const cache = new Map<string, { left: CanvasTexture; right: CanvasTexture }>();
   const texturesFor = (spread: Spread) => {
@@ -95,10 +111,29 @@ export async function createManuscriptScene(container: HTMLElement, options: Opt
   let flip: { start: number; duration: number; direction: 1 | -1; to: Spread } | null = null;
   let shown = "";
 
+  let lampTarget = 1;
+  let lampLevel = 1;
+  let intro = options.reducedMotion ? 1 : 0;
+  let introStart = 0;
+  let last = 0;
+
   const draw = () => {
     frame = 0;
     if (disposed) return;
     const now = performance.now();
+    const delta = last ? Math.min(80, now - last) : 16;
+    last = now;
+    if (introStart && intro < 1) intro = Math.min(1, (now - introStart) / INTRO_MS);
+    if (lampLevel !== lampTarget) {
+      const step = options.reducedMotion ? 1 : delta / LAMP_FADE_MS;
+      lampLevel = lampTarget > lampLevel ? Math.min(lampTarget, lampLevel + step) : Math.max(lampTarget, lampLevel - step);
+    }
+    const seconds = now / 1000;
+    const flicker = options.reducedMotion ? 1 : 1 + 0.045 * Math.sin(seconds * 9.3) + 0.03 * Math.sin(seconds * 21.7 + 1.3) + 0.02 * Math.sin(seconds * 37.1);
+    const warm = ease(intro);
+    lamp.setLevel(lampLevel * warm, flicker);
+    lighting.setKeyLevel((KEY_WITHOUT_LAMP + (1 - KEY_WITHOUT_LAMP) * lampLevel) * (0.3 + 0.7 * warm));
+    const settling = intro < 1 || lampLevel !== lampTarget;
     if (flip) {
       const t = Math.min(1, (now - flip.start) / flip.duration);
       const p = ease(t);
@@ -115,7 +150,8 @@ export async function createManuscriptScene(container: HTMLElement, options: Opt
     }
     if (!options.reducedMotion) dust.update(now / 1000);
     renderer.render(scene, camera);
-    if (flip || (!options.reducedMotion && inView && !document.hidden)) request();
+    if (flip || settling || (!options.reducedMotion && inView && !document.hidden)) request();
+    else last = 0;
   };
   const request = () => {
     if (!frame && !disposed) frame = requestAnimationFrame(draw);
@@ -141,7 +177,36 @@ export async function createManuscriptScene(container: HTMLElement, options: Opt
     camera.position.set(x, distance * lift, z + distance * reach);
     camera.lookAt(x, 0.05, z);
     camera.updateProjectionMatrix();
+    camera.updateMatrixWorld();
+
+    const rightRoom = ((rect.right - stageRect.right) / stageRect.width) * worldPerStage + worldPerStage / 2 - 1.2;
+    if (rightRoom > 0.62) {
+      lamp.group.position.set(1.2 + Math.min(0.46, rightRoom * 0.5), 0, -0.02);
+      lamp.group.scale.setScalar(1);
+    } else {
+      lamp.group.position.set(1.0, 0, -0.93);
+      lamp.group.scale.setScalar(0.8);
+    }
+    lamp.group.updateMatrixWorld();
+    const { top, foot, radius } = lamp.bounds();
+    const toStage = (point: Vector3) => {
+      projected.copy(point).project(camera);
+      return {
+        x: rect.left + ((projected.x + 1) / 2) * rect.width - stageRect.left,
+        y: rect.top + ((1 - projected.y) / 2) * rect.height - stageRect.top,
+      };
+    };
+    const a = toStage(top);
+    const b = toStage(foot);
+    edge.copy(foot).setX(foot.x + radius);
+    const c = toStage(edge);
+    const half = Math.max(22, Math.abs(c.x - b.x) * 1.25);
+    const lampTop = Math.min(a.y, b.y) - 6;
+    const lampHeight = Math.max(44, Math.abs(b.y - a.y) + half * 0.7 + 6);
+    options.onLampPlace({ left: b.x - half, top: lampTop, width: half * 2, height: lampHeight });
   };
+  const projected = new Vector3();
+  const edge = new Vector3();
 
   const resize = () => {
     const width = container.clientWidth;
@@ -190,7 +255,13 @@ export async function createManuscriptScene(container: HTMLElement, options: Opt
       request();
       if (!announced) {
         announced = true;
-        requestAnimationFrame(() => requestAnimationFrame(options.onReady));
+        requestAnimationFrame(() =>
+          requestAnimationFrame(() => {
+            introStart = performance.now();
+            request();
+            options.onReady();
+          }),
+        );
       }
     },
     turn(from, to, direction, duration) {
@@ -218,6 +289,10 @@ export async function createManuscriptScene(container: HTMLElement, options: Opt
       frameCamera();
       request();
     },
+    setLamp(on) {
+      lampTarget = on ? 1 : 0;
+      request();
+    },
     dispose() {
       disposed = true;
       cancelAnimationFrame(frame);
@@ -238,6 +313,7 @@ export async function createManuscriptScene(container: HTMLElement, options: Opt
       beams.dispose();
       dust.dispose();
       lighting.dispose();
+      lamp.dispose();
       textures.dispose();
       renderer.dispose();
       renderer.domElement.remove();

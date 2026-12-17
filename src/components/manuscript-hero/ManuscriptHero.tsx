@@ -1,11 +1,12 @@
 "use client";
 
-import { ArrowRight, BookOpen, Landmark, Link2, Pause, Play, Sparkles, Volume2, X } from "lucide-react";
+import { ArrowRight, BookOpen, Landmark, Link2, Pause, Play, Sparkles, Volume2 } from "lucide-react";
 import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { hero } from "@/content/site";
 import { SmartLink } from "../SmartLink";
 import { manuscript, passageUrl, spreads, type Spread } from "./manuscriptContent";
-import { cormorant, jakarta } from "./manuscriptFonts";
-import type { ManuscriptScene } from "./scene/createManuscriptScene";
+import { cormorant } from "./manuscriptFonts";
+import type { LampPlacement, ManuscriptScene } from "./scene/createManuscriptScene";
 import styles from "./ManuscriptHero.module.css";
 
 type HotspotId = "meaning" | "context" | "audio" | "crossRefs";
@@ -181,13 +182,24 @@ export function ManuscriptHero() {
   const uid = useId();
   const [index, setIndex] = useState(indexOf("john"));
   const [turn, setTurn] = useState<Turn | null>(null);
-  const [webgl, setWebgl] = useState(false);
+  const [status, setStatus] = useState<"loading" | "ready" | "fallback">("loading");
+  const [lampOn, setLampOn] = useState(true);
+  const webgl = status === "ready";
+  const lampRef = useRef<HTMLButtonElement>(null);
+  const lampPlace = useRef<LampPlacement | null>(null);
+  const placeLamp = useCallback(() => {
+    const button = lampRef.current;
+    const placement = lampPlace.current;
+    if (!button || !placement) return;
+    button.style.transform = `translate(${placement.left.toFixed(1)}px, ${placement.top.toFixed(1)}px)`;
+    button.style.inlineSize = `${placement.width.toFixed(1)}px`;
+    button.style.blockSize = `${placement.height.toFixed(1)}px`;
+  }, []);
   const sectionRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const pinRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLDivElement>(null);
   const sceneRef = useRef<ManuscriptScene | null>(null);
-  const dialogRef = useRef<HTMLDialogElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const narration = useNarration();
   const { stop } = narration;
@@ -220,7 +232,10 @@ export function ManuscriptHero() {
     const host = canvasRef.current;
     if (!host) return;
     const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-    if (connection?.saveData) return;
+    if (connection?.saveData) {
+      setStatus("fallback");
+      return;
+    }
     let cancelled = false;
     let scene: ManuscriptScene | null = null;
     const start = async () => {
@@ -233,10 +248,14 @@ export function ManuscriptHero() {
         anchor: stageRef.current ?? host,
         serif: `${serif}, Georgia, serif`,
         reducedMotion: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-        onReady: () => !cancelled && setWebgl(true),
+        onReady: () => !cancelled && setStatus("ready"),
         onFailure: () => {
           sceneRef.current = null;
-          setWebgl(false);
+          if (!cancelled) setStatus("fallback");
+        },
+        onLampPlace: (placement) => {
+          lampPlace.current = placement;
+          placeLamp();
         },
       });
       if (cancelled) return scene?.dispose();
@@ -244,7 +263,8 @@ export function ManuscriptHero() {
       scene?.show(spreads[indexOf("john")]);
     };
     const hasIdle = "requestIdleCallback" in window;
-    const idle = hasIdle ? window.requestIdleCallback(() => void start(), { timeout: 1200 }) : window.setTimeout(() => void start(), 200);
+    const run = () => void start().catch(() => !cancelled && setStatus("fallback"));
+    const idle = hasIdle ? window.requestIdleCallback(run, { timeout: 1200 }) : window.setTimeout(run, 200);
     return () => {
       cancelled = true;
       if (hasIdle) window.cancelIdleCallback(idle);
@@ -260,6 +280,12 @@ export function ManuscriptHero() {
     if (turn) scene.turn(spreads[turn.from], spreads[turn.to], turn.dir, TURN_MS);
     else scene.show(spreads[index]);
   }, [turn, index, webgl]);
+
+  useEffect(() => {
+    if (!webgl) return;
+    placeLamp();
+    sceneRef.current?.setLamp(lampOn);
+  }, [lampOn, webgl, placeLamp]);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -315,22 +341,10 @@ export function ManuscriptHero() {
     return () => observer.disconnect();
   }, []);
 
-  const startExploring = () => {
-    if (window.matchMedia("(min-width: 992px)").matches) return next();
-    const deck = document.getElementById(`${uid}-deck`);
-    deck?.scrollIntoView({ block: "center", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-    deck?.focus({ preventScroll: true });
-  };
-
-  const video = manuscript.introVideo;
-  const isFile = /\.(mp4|webm|ogg)(\?|$)/i.test(video.src);
-
   return (
-    <section ref={sectionRef} className={`${styles.hero} ${cormorant.variable} ${jakarta.variable}`} aria-labelledby={`${uid}-title`}>
+    <section ref={sectionRef} className={`${styles.hero} ${cormorant.variable}`} aria-labelledby={`${uid}-title`}>
       <div ref={pinRef} className={styles.pin} data-webgl={webgl ? "" : undefined}>
         <div className={styles.backdrop} aria-hidden="true">
-          <span className={styles.beam} />
-          <span className={styles.table} />
           <span className={styles.glow} />
         </div>
         <div ref={canvasRef} className={styles.canvas} data-ready={webgl ? "" : undefined} aria-hidden="true" />
@@ -338,26 +352,33 @@ export function ManuscriptHero() {
 
         <div className={styles.inner}>
           <div className={styles.copy}>
+            <p className={styles.eyebrow}>{hero.eyebrow}</p>
             <h1 id={`${uid}-title`} className={styles.title}>
-              {manuscript.headline.map((line) => (
+              {hero.headline.map((line) => (
                 <span key={line}>{line}</span>
               ))}
             </h1>
-            <p className={styles.lede}>{manuscript.lede}</p>
+            <p className={styles.lede}>{hero.lede}</p>
+            <ul className={styles.questions}>
+              {hero.questions.map((question) => (
+                <li key={question}>{question}</li>
+              ))}
+            </ul>
+            <p className={styles.body}>{hero.body}</p>
             <div className={styles.actions}>
-              <button type="button" className={styles.primary} onClick={startExploring}>
-                {manuscript.primary}
-              </button>
-              {video.src && (
-                <button type="button" className={styles.secondary} onClick={() => dialogRef.current?.showModal()}>
-                  {manuscript.secondary}
-                </button>
-              )}
+              <SmartLink href={hero.primary.href} className={styles.primary}>
+                {hero.primary.label}
+                <ArrowRight size={18} strokeWidth={1.9} aria-hidden="true" focusable="false" />
+              </SmartLink>
+              <SmartLink href={hero.secondary.href} className={styles.secondary}>
+                {hero.secondary.label}
+              </SmartLink>
             </div>
+            <p className={styles.note}>{hero.note}</p>
           </div>
 
           <div className={styles.explorer}>
-            <div ref={stageRef} className={styles.stage} data-webgl={webgl ? "" : undefined}>
+            <div ref={stageRef} className={styles.stage} data-webgl={webgl ? "" : undefined} data-fallback={status === "fallback" ? "" : undefined}>
               <div className={styles.zoomer}>
                 <div className={styles.scene}>
                   <div className={styles.book} role="group" aria-label={`${current.reference}, ${manuscript.translation}`}>
@@ -383,6 +404,18 @@ export function ManuscriptHero() {
                   </div>
                 </div>
               </div>
+              {webgl && (
+                <button
+                  ref={lampRef}
+                  type="button"
+                  className={styles.lamp}
+                  aria-pressed={lampOn}
+                  title={lampOn ? "Turn the lamp off" : "Turn the lamp on"}
+                  onClick={() => setLampOn((on) => !on)}
+                >
+                  <span className="visually-hidden">Lamp</span>
+                </button>
+              )}
               <div className={styles.pager}>
                 <button type="button" onClick={previous} disabled={index === 0}>
                   Previous passage
@@ -427,16 +460,6 @@ export function ManuscriptHero() {
         </div>
       </div>
 
-      {video.src && (
-        <dialog ref={dialogRef} className={styles.dialog} aria-label={video.title} onClose={(e) => e.currentTarget.querySelector("video")?.pause()}>
-          <form method="dialog">
-            <button type="submit" className={styles.close} aria-label="Close video">
-              <X size={20} strokeWidth={1.8} aria-hidden="true" focusable="false" />
-            </button>
-          </form>
-          {isFile ? <video src={video.src} controls playsInline preload="none" /> : <iframe src={video.src} title={video.title} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen loading="lazy" />}
-        </dialog>
-      )}
     </section>
   );
 }

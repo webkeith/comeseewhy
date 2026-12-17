@@ -9,17 +9,18 @@
     --navy-700: #1f3150;
     --charcoal: #25282a;
     --slate: #4f5458;
-    --green-600: #3b634d;
+    --sage-500: #738271;
+    --green-600: #4f5f4d;
     --green-50: #edf0ea;
-    --terracotta-500: #ad572b;
-    --terracotta-700: #9a4a22;
+    --terracotta-500: #b65f46;
+    --terracotta-700: #974a35;
     --gold-500: #c99a45;
     --gold-300: #e0b866;
     --gold-700: #7a5719;
     --sand: #f3e4cb;
 
     --tint-cream: #fbf8f2;
-    --tint-sage: #e8efe7;
+    --tint-sage: #e7ebe3;
     --tint-mist: #e7edf3;
     --tint-oat: #f5eee1;
     --tint-blush: #f6e7de;
@@ -51,7 +52,8 @@
     --color-border-strong: rgb(20 34 56 / 0.26);
     --color-focus: #1d5fd1;
 
-    --font-heading: var(--font-fraunces), "Iowan Old Style", Georgia, serif;
+    --font-serif: var(--font-fraunces), "Iowan Old Style", Georgia, serif;
+    --font-heading: var(--font-serif);
     --font-body: var(--font-work-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
 
     --text-xs: 0.8125rem;
@@ -59,9 +61,13 @@
     --text-base: 1rem;
     --text-md: 1.0625rem;
     --text-lg: clamp(1.125rem, 1.05rem + 0.35vw, 1.3rem);
+    --text-h6: 0.875rem;
+    --text-h5: 1rem;
+    --text-h4: 1.125rem;
     --text-h3: clamp(1.25rem, 1.15rem + 0.45vw, 1.5rem);
-    --text-h2: clamp(2rem, 1.55rem + 2.1vw, 3.3rem);
-    --text-display: clamp(2.75rem, 1.9rem + 4vw, 4.75rem);
+    --text-h2: clamp(1.625rem, 1.3rem + 1.4vw, 2.375rem);
+    --text-h1: clamp(2.125rem, 1.45rem + 2.7vw, 3.5rem);
+    --text-display: clamp(2.5rem, 1.7rem + 3.4vw, 4.25rem);
 
     --space-1: 0.25rem;
     --space-2: 0.5rem;
@@ -163,14 +169,49 @@
   h1,
   h2,
   h3,
-  h4 {
+  h4,
+  h5,
+  h6 {
     font-family: var(--font-heading);
     font-weight: 600;
     color: var(--color-heading);
-    line-height: 1.1;
-    letter-spacing: -0.015em;
     text-wrap: balance;
-    font-variation-settings: "SOFT" 50;
+    font-variation-settings: normal;
+  }
+
+  h1 {
+    font-size: var(--text-h1);
+    line-height: 1.08;
+    letter-spacing: -0.022em;
+  }
+
+  h2 {
+    font-size: var(--text-h2);
+    line-height: 1.14;
+    letter-spacing: -0.018em;
+  }
+
+  h3 {
+    font-size: var(--text-h3);
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+
+  h4 {
+    font-size: var(--text-h4);
+    line-height: 1.3;
+    letter-spacing: -0.005em;
+  }
+
+  h5 {
+    font-size: var(--text-h5);
+    line-height: 1.35;
+  }
+
+  h6 {
+    font-size: var(--text-h6);
+    line-height: 1.4;
+    letter-spacing: 0.01em;
   }
 
   p {

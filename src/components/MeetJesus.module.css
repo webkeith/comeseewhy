@@ -26,7 +26,7 @@
 }
 
 .title {
-  font-size: clamp(2.3rem, 1.7rem + 2.6vw, 3.8rem);
+  font-size: var(--text-h2);
 }
 
 .title em {

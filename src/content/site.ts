@@ -167,6 +167,7 @@ export const truth = {
     "Explore the historical testimony about Jesus, how the Bible was preserved, and the relationship between science and faith. We explain our reasons, consider serious objections, and link to sources you can read for yourself. You can investigate honestly and take your time. We are glad you are here.",
   ],
   cta: { label: "Explore the Questions", href: "/learn" },
+  featureCta: "Explore topic",
   cards: [
     { title: "Does God Exist?", body: "Explore the major arguments and evidence surrounding God's existence.", href: "/learn/does-god-exist", image: truthImage("6a86f4222a046655d8f94ff5_does-god-exist.png") },
     { title: "Jesus & History", body: "Get to know Jesus through the ancient sources about His life, death, and resurrection.", href: "/learn/jesus-history", image: truthImage("6a86f422610a44a2490717a6_jesus-history.png") },

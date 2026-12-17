@@ -9,10 +9,3 @@ export const cormorant = localFont({
   display: "swap",
   fallback: ["Georgia", "serif"],
 });
-
-export const jakarta = localFont({
-  src: [{ path: "../../fonts/plus-jakarta-sans-latin-wght-normal.woff2", style: "normal", weight: "200 800" }],
-  variable: "--font-manuscript-sans",
-  display: "swap",
-  fallback: ["system-ui", "sans-serif"],
-});

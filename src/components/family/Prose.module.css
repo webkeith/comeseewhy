@@ -43,13 +43,13 @@
 }
 
 .h2 {
-  font-size: clamp(1.6rem, 1.35rem + 1vw, 2.1rem);
-  font-weight: 500;
+  font-size: var(--text-h2);
+  font-weight: 600;
 }
 
 .h3 {
   font-size: var(--text-h3);
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .h4 {
@@ -86,7 +86,7 @@
 
 .verse blockquote {
   margin: 0;
-  font-family: var(--font-heading);
+  font-family: var(--font-serif);
   font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
   font-style: italic;
   line-height: 1.45;
@@ -157,7 +157,7 @@
   margin-block-end: var(--space-1);
   font-family: var(--font-heading);
   font-size: 1.2rem;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.3;
   color: var(--ink-strong);
 }
@@ -181,7 +181,7 @@
 .points dt {
   font-family: var(--font-heading);
   font-size: 1.25rem;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.25;
   color: var(--ink-strong);
 }
