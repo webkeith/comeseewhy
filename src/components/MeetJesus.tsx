@@ -41,17 +41,18 @@ export function MeetJesus() {
               {view.intro && <p className={styles.storyIntro}>{view.intro}</p>}
             </header>
 
-            <ol className={styles.acts} aria-labelledby="gospel-steps-title">
+            <ol className={styles.acts} role="list" aria-labelledby="gospel-steps-title">
               {view.acts.map((act, i) => (
-                <li key={act.title} className={styles.act} data-center={i === 1 ? "" : undefined}>
+                <li key={i} className={styles.act} data-center={i === 1 ? "" : undefined}>
                   <p className={styles.actLabel}>
                     {act.eyebrow && <span className={styles.actEyebrow}>{act.eyebrow.toLowerCase()}</span>}
                     <span className={styles.actTitle}>{act.title}</span>
                   </p>
-                  <ol className={styles.beats}>
+                  <ol className={styles.beats} role="list">
                     {act.steps.map((step) => (
                       <li key={step.number} className={styles.beat}>
-                        <span className={styles.beatNum} aria-hidden="true">
+                        <span className={styles.beatNum}>
+                          <span className="visually-hidden">Step </span>
                           {step.number}
                         </span>
                         <span className={styles.beatText}>

@@ -31,10 +31,16 @@ export function gospelView(): { title: string; intro: string; acts: GospelAct[] 
     else if (block.type === "heading" && block.number) {
       const anchor = anchors.get(block.number);
       steps.push({ number: block.number, title: block.text, line: "", href: anchor ? `/gospel#${anchor}` : "/gospel" });
-    } else if (block.type === "p" && steps.length) steps[steps.length - 1].line += plain(block.html);
+    } else if (block.type === "p" && steps.length) {
+      const last = steps[steps.length - 1];
+      last.line = [last.line, plain(block.html)].filter(Boolean).join(" ");
+    }
     else if (block.type === "p") intro = plain(block.html);
   }
-  if (steps.length !== 9) return null;
+  if (steps.length !== 9) {
+    console.warn(`[gospelView] expected 9 steps on /gospel, found ${steps.length}; the homepage "Gospel in one view" is hidden.`);
+    return null;
+  }
 
   const acts: GospelAct[] = ACTS.map((pattern, i) => {
     const section = page.sections.find((s) => pattern.test(s.cls));

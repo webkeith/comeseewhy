@@ -43,12 +43,13 @@ export async function createWoodHeroScene(container: HTMLElement, options: Optio
   renderer.toneMappingExposure = 1;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = PCFShadowMap;
+  renderer.shadowMap.autoUpdate = false;
   renderer.setClearColor(0x000000, 0);
   renderer.domElement.setAttribute("aria-hidden", "true");
 
   let textures;
   try {
-    textures = await loadWoodHeroTextures(options.picture, renderer.capabilities.getMaxAnisotropy());
+    textures = await loadWoodHeroTextures(options.picture, Math.min(4, renderer.capabilities.getMaxAnisotropy()));
   } catch {
     renderer.dispose();
     options.onFailure();
@@ -167,6 +168,7 @@ export async function createWoodHeroScene(container: HTMLElement, options: Optio
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
     frameCamera();
+    renderer.shadowMap.needsUpdate = true;
     request();
   };
 
@@ -191,8 +193,8 @@ export async function createWoodHeroScene(container: HTMLElement, options: Optio
     request();
   };
   if (fine) window.addEventListener("pointermove", onPointer, { passive: true });
-  const onLost = (event: Event) => {
-    event.preventDefault();
+  const onLost = () => {
+    scene3d.dispose();
     options.onFailure();
   };
   renderer.domElement.addEventListener("webglcontextlost", onLost);
@@ -207,12 +209,13 @@ export async function createWoodHeroScene(container: HTMLElement, options: Optio
     }),
   );
 
-  return {
+  const scene3d: WoodHeroScene = {
     setLamp(on) {
       lampTarget = on ? 1 : 0;
       request();
     },
     dispose() {
+      if (disposed) return;
       disposed = true;
       cancelAnimationFrame(frameId);
       resizeObserver.disconnect();
@@ -232,4 +235,5 @@ export async function createWoodHeroScene(container: HTMLElement, options: Optio
       renderer.domElement.remove();
     },
   };
+  return scene3d;
 }

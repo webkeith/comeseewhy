@@ -55,7 +55,7 @@ export async function createManuscriptScene(container: HTMLElement, options: Opt
   renderer.setClearColor(0x000000, 0);
   renderer.domElement.setAttribute("aria-hidden", "true");
 
-  const anisotropy = renderer.capabilities.getMaxAnisotropy();
+  const anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
   let textures;
   try {
     textures = await loadManuscriptTextures(anisotropy);
@@ -212,7 +212,7 @@ export async function createManuscriptScene(container: HTMLElement, options: Opt
     const width = container.clientWidth;
     const height = container.clientHeight;
     if (!width || !height) return;
-    renderer.setPixelRatio(Math.min((window.devicePixelRatio || 1) * 1.1, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
     frameCamera();
@@ -231,8 +231,8 @@ export async function createManuscriptScene(container: HTMLElement, options: Opt
   viewObserver.observe(container);
   const onVisibility = () => request();
   document.addEventListener("visibilitychange", onVisibility);
-  const onLost = (event: Event) => {
-    event.preventDefault();
+  const onLost = () => {
+    scene3d.dispose();
     options.onFailure();
   };
   renderer.domElement.addEventListener("webglcontextlost", onLost);
@@ -240,7 +240,7 @@ export async function createManuscriptScene(container: HTMLElement, options: Opt
   resize();
   let announced = false;
 
-  return {
+  const scene3d: ManuscriptScene = {
     show(spread) {
       if (flip && flip.to.id === spread.id) return;
       flip = null;
@@ -294,6 +294,7 @@ export async function createManuscriptScene(container: HTMLElement, options: Opt
       request();
     },
     dispose() {
+      if (disposed) return;
       disposed = true;
       cancelAnimationFrame(frame);
       resizeObserver.disconnect();
@@ -319,4 +320,5 @@ export async function createManuscriptScene(container: HTMLElement, options: Opt
       renderer.domElement.remove();
     },
   };
+  return scene3d;
 }

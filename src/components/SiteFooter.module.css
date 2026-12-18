@@ -66,6 +66,32 @@
   text-underline-offset: 0.25em;
 }
 
+.col .heading {
+  text-shadow:
+    0 -1px 0 rgb(2 8 18 / 0.85),
+    0 1px 0 rgb(255 240 205 / 0.16);
+}
+
+.col .link {
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: 0.035em;
+  color: rgb(214 220 230 / 0.92);
+  text-shadow:
+    0 -1px 0 rgb(2 8 18 / 0.95),
+    -1px 0 0 rgb(2 8 18 / 0.5),
+    0 1px 0 rgb(255 255 255 / 0.2),
+    1px 1px 0 rgb(255 255 255 / 0.08),
+    0 0 6px rgb(2 8 18 / 0.55);
+  transition: color var(--dur-slow) var(--ease-out);
+}
+
+.col .link:hover {
+  color: var(--gold-300);
+  text-decoration: none;
+}
+
 .bottom {
   display: flex;
   flex-wrap: wrap;

@@ -8,7 +8,7 @@ export function createCarvedFrame(frameMap: Texture, reliefMap: Texture) {
   group.name = "CarvedFrame";
   const { width, height, depth } = FRAME;
 
-  const faceGeometry = new PlaneGeometry(width, height, 220, 180);
+  const faceGeometry = new PlaneGeometry(width, height, 110, 90);
   const faceMaterial = new MeshStandardMaterial({
     map: frameMap,
     alphaTest: 0.5,

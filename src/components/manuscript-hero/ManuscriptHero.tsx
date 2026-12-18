@@ -18,7 +18,7 @@ const cardIcon: Record<CardId, ReactNode> = {
   also: <Link2 size={18} strokeWidth={1.7} aria-hidden="true" focusable="false" />,
 };
 
-const indexOf = (id: string) => spreads.findIndex((s) => s.id === id);
+const indexOf = (id: string) => Math.max(0, spreads.findIndex((s) => s.id === id));
 const TURN_MS = 900;
 
 function LeftPage({ spread }: { spread: Spread }) {
@@ -143,7 +143,7 @@ function Insight({ id, spread, narration }: { id: CardId; spread: Spread; narrat
   if (id === "audio")
     return (
       <>
-        <button type="button" className={styles.play} onClick={() => narration.toggle(spread)} aria-pressed={narration.playing} disabled={!narration.supported}>
+        <button type="button" className={styles.play} onClick={() => narration.toggle(spread)} disabled={!narration.supported}>
           {narration.playing ? <Pause size={18} aria-hidden="true" focusable="false" /> : <Play size={18} aria-hidden="true" focusable="false" />}
           {narration.playing ? "Pause" : "Play"} {spread.reference}
         </button>
@@ -218,7 +218,9 @@ export function ManuscriptHero() {
     const host = canvasRef.current;
     if (!host) return;
     const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-    if (connection?.saveData) {
+    const device = navigator as Navigator & { deviceMemory?: number };
+    const lowPower = (device.deviceMemory ?? 8) <= 2 || (navigator.hardwareConcurrency ?? 8) <= 2;
+    if (connection?.saveData || lowPower) {
       setStatus("fallback");
       return;
     }
@@ -403,7 +405,7 @@ export function ManuscriptHero() {
                 </button>
               )}
               <div className={styles.pager}>
-                <button type="button" onClick={previous} disabled={index === 0}>
+                <button type="button" onClick={previous} aria-disabled={index === 0 || undefined}>
                   Previous passage
                 </button>
                 <button type="button" onClick={next}>

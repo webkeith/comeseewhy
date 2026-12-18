@@ -25,6 +25,13 @@
   display: contents;
 }
 
+.static {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  justify-items: start;
+}
+
 .anchor {
   position: relative;
   inline-size: 100%;

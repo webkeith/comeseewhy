@@ -1,5 +1,5 @@
 import { ArrowRight } from "lucide-react";
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import { subpageHero } from "@/content/site";
 import type { Hero, LinkItem } from "@/lib/pages";
 import { sanitizeInline } from "@/lib/sanitize";
@@ -11,6 +11,13 @@ import styles from "./WoodHero.module.css";
 type Props = { crumbs: LinkItem[]; hero: Hero; title?: string };
 
 export function WoodHero({ crumbs, hero, title }: Props) {
+  const image = hero.image;
+  const picture = !image
+    ? null
+    : image.src.endsWith(".svg")
+      ? image.src
+      : getImageProps({ src: image.src, alt: "", width: 540, height: 405, quality: 75 }).props.src;
+
   return (
     <header className={styles.hero} data-has-image={hero.image ? "" : undefined}>
       <div className={styles.wall} aria-hidden="true">
@@ -47,7 +54,7 @@ export function WoodHero({ crumbs, hero, title }: Props) {
 
         <div className={styles.art}>
           <WoodHeroStage
-            picture={hero.image?.src ?? null}
+            picture={picture}
             fallback={
               <>
                 {hero.image && (
